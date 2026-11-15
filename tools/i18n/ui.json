@@ -1,0 +1,26 @@
+{
+ "en": {
+  "language": "Language",
+  "legalNote": ""
+ },
+ "it": {
+  "language": "Lingua",
+  "legalNote": "Questa è una traduzione di cortesia. In caso di differenze tra questa versione e quella <a href=\"/{page}\" hreflang=\"en\" lang=\"en\">in inglese</a>, prevale la versione inglese."
+ },
+ "fr": {
+  "language": "Langue",
+  "legalNote": "Cette traduction est fournie à titre indicatif. En cas de différence entre cette version et la <a href=\"/{page}\" hreflang=\"en\" lang=\"en\">version anglaise</a>, la version anglaise prévaut."
+ },
+ "de": {
+  "language": "Sprache",
+  "legalNote": "Dies ist eine unverbindliche Übersetzung. Bei Abweichungen zwischen dieser Fassung und der <a href=\"/{page}\" hreflang=\"en\" lang=\"en\">englischen Fassung</a> ist die englische Fassung maßgeblich."
+ },
+ "es": {
+  "language": "Idioma",
+  "legalNote": "Esta traducción se ofrece por cortesía. Si hay diferencias entre esta versión y la <a href=\"/{page}\" hreflang=\"en\" lang=\"en\">versión en inglés</a>, prevalece la versión en inglés."
+ },
+ "pt-BR": {
+  "language": "Idioma",
+  "legalNote": "Esta tradução é fornecida por cortesia. Em caso de diferença entre esta versão e a <a href=\"/{page}\" hreflang=\"en\" lang=\"en\">versão em inglês</a>, prevalece a versão em inglês."
+ }
+}

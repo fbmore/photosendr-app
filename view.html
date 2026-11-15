@@ -324,12 +324,12 @@
   <div id="content"><div class="state">Loading photos, videos and files…</div></div>
 
   <footer>
-    Shared with <a href="index.html">PhotoSendr</a> — photos, videos and files to your favorite people, in a tap.
-    Links expire automatically.
+    <span id="footShared">Shared with <a href="index.html">PhotoSendr</a> — photos, videos and files to your favorite people, in a tap.
+    Links expire automatically.</span>
     <div class="fnote">
-      Files in this share were uploaded by the person who sent you this link and are
+      <span id="footNote">Files in this share were uploaded by the person who sent you this link and are
       stored in Apple's iCloud (CloudKit). PhotoSendr keeps no copy of them; the only
-      thing it runs is a small service for view counts, downloads and print orders.
+      thing it runs is a small service for view counts, downloads and print orders.</span>
       <a id="reportLink" href="mailto:hello@photosendr.com?subject=Report%20a%20shared%20PhotoSendr%20link">Report this share</a>
     </div>
   </footer>
@@ -490,7 +490,10 @@
     fmtLabel:'Size', fmtFinish:'Finish', fmtMatte:'Matte', fmtGlossy:'Glossy',
     fmt1015:'10x15 cm', fmt1515:'15x15 cm', fmt1520:'15x20 cm', fmt0515:'5x15 cm',
     printDropped1:'1 photo was skipped because it’s no longer in the share.',
-    printDroppedN:'{n} photos were skipped because they’re no longer in the share.'
+    printDroppedN:'{n} photos were skipped because they’re no longer in the share.',
+    homeLabel:'PhotoSendr home', docTitle:'Shared via PhotoSendr', emptyShare:'Nothing in this share yet.',
+    footerShared:'Shared with {app} — photos, videos and files to your favorite people, in a tap. Links expire automatically.',
+    footerNote:'Files in this share were uploaded by the person who sent you this link and are stored in Apple’s iCloud (CloudKit). PhotoSendr keeps no copy of them; the only thing it runs is a small service for view counts, downloads and print orders.'
   };
   var L10N = {
     it: {
@@ -555,7 +558,10 @@
       fmtLabel:'Formato', fmtFinish:'Finitura', fmtMatte:'Opaca', fmtGlossy:'Lucida',
       fmt1015:'10x15 cm', fmt1515:'15x15 cm', fmt1520:'15x20 cm', fmt0515:'5x15 cm',
       printDropped1:'1 foto è stata saltata perché non è più nella condivisione.',
-      printDroppedN:'{n} foto sono state saltate perché non sono più nella condivisione.'
+      printDroppedN:'{n} foto sono state saltate perché non sono più nella condivisione.',
+      homeLabel:'Home di PhotoSendr', docTitle:'Condiviso con PhotoSendr', emptyShare:'Non c’è ancora niente in questa condivisione.',
+      footerShared:'Condiviso con {app} — foto, video e file per le persone a cui tieni, con un tocco. I link scadono da soli.',
+      footerNote:'I file di questa condivisione sono stati caricati dalla persona che ti ha mandato il link e si trovano nell’iCloud di Apple (CloudKit). PhotoSendr non ne conserva copie; gestisce solo un piccolo servizio per il conteggio delle visualizzazioni, i download e gli ordini di stampe.'
     },
     fr: {
       viewer:'Visionneuse', close:'Fermer', prev:'Précédent', next:'Suivant',
@@ -619,7 +625,10 @@
       fmtLabel:'Format', fmtFinish:'Finition', fmtMatte:'Mat', fmtGlossy:'Brillant',
       fmt1015:'10x15 cm', fmt1515:'15x15 cm', fmt1520:'15x20 cm', fmt0515:'5x15 cm',
       printDropped1:'1 photo a été ignorée car elle n’est plus dans le partage.',
-      printDroppedN:'{n} photos ont été ignorées car elles ne sont plus dans le partage.'
+      printDroppedN:'{n} photos ont été ignorées car elles ne sont plus dans le partage.',
+      homeLabel:'Accueil PhotoSendr', docTitle:'Partagé avec PhotoSendr', emptyShare:'Ce partage est encore vide.',
+      footerShared:'Partagé avec {app} — photos, vidéos et fichiers pour vos proches, en un geste. Les liens expirent tout seuls.',
+      footerNote:'Les fichiers de ce partage ont été téléversés par la personne qui vous a envoyé ce lien et sont stockés dans iCloud d’Apple (CloudKit). PhotoSendr n’en garde aucune copie ; il ne fait tourner qu’un petit service pour le nombre de vues, les téléchargements et les commandes de tirages.'
     },
     de: {
       viewer:'Fotoanzeige', close:'Schließen', prev:'Zurück', next:'Weiter',
@@ -683,7 +692,10 @@
       fmtLabel:'Format', fmtFinish:'Oberfläche', fmtMatte:'Matt', fmtGlossy:'Glänzend',
       fmt1015:'10x15 cm', fmt1515:'15x15 cm', fmt1520:'15x20 cm', fmt0515:'5x15 cm',
       printDropped1:'1 Foto wurde übersprungen, weil es nicht mehr in der Freigabe ist.',
-      printDroppedN:'{n} Fotos wurden übersprungen, weil sie nicht mehr in der Freigabe sind.'
+      printDroppedN:'{n} Fotos wurden übersprungen, weil sie nicht mehr in der Freigabe sind.',
+      homeLabel:'PhotoSendr-Startseite', docTitle:'Geteilt mit PhotoSendr', emptyShare:'In dieser Freigabe ist noch nichts.',
+      footerShared:'Geteilt mit {app} — Fotos, Videos und Dateien für deine Liebsten, mit einem Tippen. Links laufen von selbst ab.',
+      footerNote:'Die Dateien dieser Freigabe hat die Person hochgeladen, die dir diesen Link geschickt hat; sie liegen in Apples iCloud (CloudKit). PhotoSendr behält keine Kopie davon; es betreibt nur einen kleinen Dienst für Aufrufzahlen, Downloads und Abzugsbestellungen.'
     },
     es: {
       viewer:'Visor de fotos', close:'Cerrar', prev:'Anterior', next:'Siguiente',
@@ -747,12 +759,166 @@
       fmtLabel:'Tamaño', fmtFinish:'Acabado', fmtMatte:'Mate', fmtGlossy:'Brillante',
       fmt1015:'10x15 cm', fmt1515:'15x15 cm', fmt1520:'15x20 cm', fmt0515:'5x15 cm',
       printDropped1:'Se omitió 1 foto porque ya no está en el enlace.',
-      printDroppedN:'Se omitieron {n} fotos porque ya no están en el enlace.'
+      printDroppedN:'Se omitieron {n} fotos porque ya no están en el enlace.',
+      homeLabel:'Inicio de PhotoSendr', docTitle:'Compartido con PhotoSendr', emptyShare:'Todavía no hay nada en este enlace.',
+      footerShared:'Compartido con {app} — fotos, vídeos y archivos para tu gente, con un toque. Los enlaces caducan solos.',
+      footerNote:'Los archivos de este enlace los subió la persona que te lo envió y están guardados en iCloud de Apple (CloudKit). PhotoSendr no guarda ninguna copia; solo mantiene un pequeño servicio para el recuento de visitas, las descargas y los pedidos de copias.'
+    },
+    'pt-BR': {
+      viewer:'Visualizador de fotos',
+      close:'Fechar',
+      prev:'Anterior',
+      next:'Próxima',
+      photoOf:'Foto {n} de {total}',
+      videoOf:'Vídeo {n} de {total}',
+      pdfOf:'PDF {n} de {total}, {pages} páginas',
+      pageOf:'Página {n} de {total}',
+      pdfLoading:'Carregando o PDF…',
+      pdfError:'Não foi possível mostrar este PDF — use Baixar para salvá-lo',
+      downloadPdf:'Baixar PDF',
+      downloadAll:'Baixar tudo ({n})',
+      downloadAllPhotos:'Baixar todas as fotos ({n})',
+      nPhotos1:'1 foto',
+      nPhotosN:'{n} fotos',
+      nPdf1:'1 PDF',
+      nPdfN:'{n} PDFs',
+      and:' e ',
+      nVideos1:'1 vídeo',
+      nVideosN:'{n} vídeos',
+      nFiles1:'1 arquivo',
+      nFilesN:'{n} arquivos',
+      nAudio1:'1 clipe de áudio',
+      nAudioN:'{n} clipes de áudio',
+      zipHas:'O zip contém {items}.',
+      zipVideo1:'O vídeo é grande demais para o zip — salve-o com o botão Baixar embaixo dele.',
+      zipVideoN:'Os {n} vídeos são grandes demais para o zip — salve cada um com o botão Baixar embaixo dele.',
+      dismiss:'Fechar',
+      play:'Iniciar apresentação',
+      pause:'Pausar apresentação',
+      fullscreen:'Tela cheia',
+      exitFullscreen:'Sair da tela cheia',
+      download:'Baixar',
+      interval:'Segundos por foto',
+      loadError:'Não foi possível carregar esta foto',
+      slideshowStarted:'Apresentação em andamento',
+      slideshowPaused:'Apresentação pausada',
+      slideshowBtn:'Apresentação',
+      downloading:'Baixando…',
+      downloadFailed:'Não foi possível baixar — toque para tentar de novo',
+      copyLink:'Copiar link',
+      copied:'Link copiado',
+      copyFailed:'Copie o link abaixo',
+      copyLinkTo:'Copiar link ({kind})',
+      linkField:'Link para este item',
+      titleSuffix:' — compartilhado com o PhotoSendr',
+      from:'De {name}',
+      saveToPhotos:'Salvar nas Fotos',
+      saveToPhotosN:'Salvar nas Fotos ({n})',
+      shareItem:'Compartilhar…',
+      sharePhotos:'Compartilhar fotos…',
+      shareReady:'Pronto — toque de novo para salvar',
+      shareFailed:'Não foi possível compartilhar — use Baixar',
+      preparingN:'Preparando… {done}/{total}',
+      loading:'Carregando fotos, vídeos e arquivos…',
+      missingId:'Falta o ID do compartilhamento neste link.',
+      expiredOr:'<b>Este link expirou</b><br>ou o compartilhamento foi removido.',
+      renderError:'<b>Algo deu errado ao mostrar este compartilhamento.</b><br>Tente de novo.',
+      expired:'<b>Este link expirou.</b>',
+      sharedWithYou:'Compartilhado com você',
+      videoN:'Vídeo {n}',
+      downloadVideo:'Baixar vídeo',
+      downloadFile:'Baixar',
+      linkExpires:'o link expira em {date}',
+      zipFail:'Não foi possível preparar o zip — toque nas fotos para salvá-las uma por uma',
+      report:'Denunciar este compartilhamento',
+      kindPhoto:'foto',
+      kindVideo:'vídeo',
+      kindPdf:'PDF',
+      print:'Imprimir na Walgreens',
+      printSub:'Impressões 4x6 para retirar numa loja Walgreens.',
+      printNotice:'As fotos que você selecionar serão enviadas à Walgreens.',
+      printCropHint:'As bordas sombreadas são cortadas numa impressão 4x6.',
+      mailCropHint:'As bordas sombreadas são cortadas na impressão em {fmt}.',
+      printSelectAll:'Selecionar todas',
+      printSelectNone:'Desmarcar todas',
+      printCount:'{n} de {total} selecionadas',
+      printContinue:'Continuar na Walgreens ({n})',
+      printContinueAnyway:'Continuar na Walgreens',
+      printCancel:'Cancelar',
+      printPreparing:'Preparando…',
+      printLowRes:'Resolução baixa para {size} — a impressão pode sair borrada',
+      printTooSmall:'Pequena demais para imprimir em {size}',
+      fmtSize:'Tamanho',
+      printPhotoN:'Foto {n}',
+      printErrExpired:'Este link expirou, então não pode ser impresso.',
+      printErrBusy:'Pedidos de impressão demais para este compartilhamento. Tente de novo daqui a uma hora.',
+      printErrNone:'Nenhuma destas fotos está mais no compartilhamento.',
+      printErrFailed:'Não foi possível falar com a Walgreens. Tente de novo.',
+      mail:'Impressões pelo correio',
+      mailSub:'Impressões de 10x15 cm, enviadas da França para o mundo todo.',
+      mailNotice:'Suas fotos e seu endereço de entrega serão enviados à Familink, nossa parceira de impressão na França.',
+      mailGo:'Pedir impressões ({n})',
+      mailPlacing:'Fazendo o pedido…',
+      mailDone:'Pedido feito. Referência {ref}.',
+      mailSandbox:'Modo de teste — nada é impresso nem enviado.',
+      mailPriceLine:'{n} impressões · {total} com frete',
+      mailPayGo:'Pagar {total}',
+      mailPriceLineTax:'{n} impressões · {total} com frete, mais imposto sobre vendas onde se aplicar',
+      mailPayGoTax:'Ir para o pagamento',
+      mailSubPD:'Fotos impressas em quatro tamanhos, enviadas a você dentro dos EUA.',
+      mailNoticePD:'Suas fotos e seu endereço de entrega serão enviados à Prodigi, nossa parceira de impressão.',
+      mailPayNoticePD:'O pagamento e o endereço de entrega ficam a cargo da Stripe na próxima etapa. Suas fotos vão para a Prodigi, nossa parceira de impressão.',
+      printUnavailable:'Não é possível pedir impressões desta galeria agora. As impressões só são enviadas para endereços nos EUA.',
+      mailFromUS:'Impressas e enviadas por um laboratório nos EUA.',
+      mailFromFR:'Impressas e enviadas da França.',
+      mailPayNotice:'O pagamento e o endereço de entrega ficam a cargo da Stripe na próxima etapa. Suas fotos vão para a Familink, nossa parceira de impressão na França.',
+      mailErrPayment:'Não foi possível iniciar o pagamento. Tente de novo.',
+      mailErrAddress:'Preencha o endereço de entrega.',
+      mailErrLimit:'Este compartilhamento atingiu o limite de pedidos de hoje.',
+      mailErrFailed:'Não foi possível fazer o pedido. Tente de novo.',
+      addrLegend:'Endereço de entrega',
+      addrFirst:'Nome',
+      addrLast:'Sobrenome',
+      addrLine1:'Endereço',
+      addrLine2:'Complemento (opcional)',
+      addrCity:'Cidade',
+      addrPost:'CEP',
+      addrState:'Estado ou região (opcional)',
+      addrCountry:'Código do país (2 letras)',
+      fmtLabel:'Tamanho',
+      fmtFinish:'Acabamento',
+      fmtMatte:'Fosco',
+      fmtGlossy:'Brilhante',
+      fmt1015:'10x15 cm',
+      fmt1515:'15x15 cm',
+      fmt1520:'15x20 cm',
+      fmt0515:'5x15 cm',
+      printDropped1:'1 foto foi ignorada porque não está mais no compartilhamento.',
+      printDroppedN:'{n} fotos foram ignoradas porque não estão mais no compartilhamento.',
+      homeLabel:'Página inicial do PhotoSendr',
+      docTitle:'Compartilhado pelo PhotoSendr',
+      emptyShare:'Ainda não há nada neste compartilhamento.',
+      footerShared:'Compartilhado com o {app} — fotos, vídeos e arquivos para quem você ama, num toque. Os links expiram automaticamente.',
+      footerNote:'Os arquivos deste compartilhamento foram enviados pela pessoa que mandou este link para você e estão guardados no iCloud da Apple (CloudKit). O PhotoSendr não guarda nenhuma cópia deles; a única coisa que ele mantém é um pequeno serviço para visualizações, downloads e pedidos de impressão.'
     }
   };
-  var LANG = (navigator.language || 'en').toLowerCase().slice(0, 2);
+  // ?lang=xx (for testing) wins, then the browser's languages in order;
+  // English if none of them is one we have. Any Portuguese gets pt-BR.
+  var LANG = (function(){
+    function pick(l){
+      l = String(l || '').toLowerCase();
+      if(l.slice(0, 2) === 'en') return 'en';
+      if(l.slice(0, 2) === 'pt') return 'pt-BR';
+      return L10N[l.slice(0, 2)] ? l.slice(0, 2) : null;
+    }
+    var q = pick((location.search.match(/[?&]lang=([\w-]+)/) || [])[1]);
+    if(q) return q;
+    var prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+    for(var i = 0; i < prefs.length; i++){ var c = pick(prefs[i]); if(c) return c; }
+    return 'en';
+  })();
   var STR = Object.assign({}, BASE, L10N[LANG] || {});
-  if(L10N[LANG]) document.documentElement.lang = LANG;
+  document.documentElement.lang = LANG;
   function t(k, v){ return STR[k].replace(/\{(\w+)\}/g, function(_, n){ return v[n]; }); }
   // The static shell (loading line, report link) was authored in English;
   // swap it as soon as the language is known, before any network wait.
@@ -761,6 +927,20 @@
     if(st) st.textContent = STR.loading;
     var rl = document.getElementById('reportLink');
     if(rl) rl.textContent = STR.report;
+    document.title = STR.docTitle;
+    var br = document.querySelector('header .brand');
+    if(br) br.setAttribute('aria-label', STR.homeLabel);
+    var fs = document.getElementById('footShared');
+    if(fs){
+      var parts = STR.footerShared.split('{app}');
+      var a = fs.querySelector('a');
+      if(LANG !== 'en') a.href = '/' + LANG.toLowerCase() + '/';
+      fs.textContent = parts[0];
+      fs.appendChild(a);
+      fs.appendChild(document.createTextNode(parts[1] || ''));
+    }
+    var fn = document.getElementById('footNote');
+    if(fn) fn.textContent = STR.footerNote;
   })();
 
   // Minimal line icons (24-unit grid). Decorative: the button carries the label.
@@ -862,7 +1042,7 @@
     // Real filenames for imported files (5.1+). Absent on every earlier
     // share, which keeps deriving its names from the share title.
     var names = (f.itemNames && f.itemNames.value) || [];
-    if(!items.length){ state('Nothing in this share yet.'); return; }
+    if(!items.length){ state(STR.emptyShare); return; }
     // Optional personal touch written by newer app builds: text only, capped.
     var senderName = cleanText(f.senderName && f.senderName.value, 60);
     var message = cleanText(f.message && f.message.value, 600);
@@ -962,7 +1142,7 @@
         photoEntries.push({ url: url, name: name, label: given, index: i });
         viewables.push({ url: url, type: 'photo', name: name, index: i });
         html += '<button type="button" class="tile" data-v="'+(viewables.length-1)+'" aria-haspopup="dialog">'+
-                '<img src="'+(thumbURL || url)+'" alt="'+esc(given || ('Photo '+(i+1)))+'" loading="lazy" decoding="async">'+
+                '<img src="'+(thumbURL || url)+'" alt="'+esc(given || t('printPhotoN', { n: i+1 }))+'" loading="lazy" decoding="async">'+
                 '<span class="tag" hidden data-tag="'+(photoEntries.length-1)+'"></span></button>';
       }
     });
@@ -1084,7 +1264,7 @@
     if(vids) parts.push(vids===1 ? STR.nVideos1 : t('nVideosN', { n: vids }));
     if(fls) parts.push(fls===1 ? STR.nFiles1 : t('nFilesN', { n: fls }));
     if(auds) parts.push(auds===1 ? STR.nAudio1 : t('nAudioN', { n: auds }));
-    if(expiresAt) parts.push(t('linkExpires', { date: expiresAt.toLocaleDateString() }));
+    if(expiresAt) parts.push(t('linkExpires', { date: expiresAt.toLocaleDateString(LANG) }));
     content.querySelector('.meta').textContent = parts.join(' · ');
 
     S.viewables = viewables;

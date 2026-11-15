@@ -160,7 +160,8 @@
     poweredText:'Send photos and videos, and turn any screen into a photo frame.',
     getApp:'Scan to get the app', playHere:'Scan to play these photos on your screen',
     qrApp:'QR code to get PhotoSendr on the App Store', qrFrame:'QR code for this frame link',
-    badge:'Powered by PhotoSendr', close:'Close', frame:'Photo frame', photoOf:'Photo {n} of {total}'
+    badge:'Powered by PhotoSendr', close:'Close', frame:'Photo frame', photoOf:'Photo {n} of {total}',
+    docTitle:'PhotoSendr frame'
   };
   var LANG = {
     it:{ start:'Avvia', starting:'Avvio…', play:'Riproduci', pause:'Pausa', next:'Avanti', full:'Schermo intero', exitFull:'Esci da schermo intero',
@@ -176,7 +177,7 @@
       poweredText:'Invia foto e video, e trasforma qualsiasi schermo in una cornice.',
       getApp:'Inquadra per scaricare l’app', playHere:'Inquadra per vedere queste foto sul tuo schermo',
       qrApp:'Codice QR per scaricare PhotoSendr dall’App Store', qrFrame:'Codice QR per il link di questa cornice',
-      badge:'Con PhotoSendr', close:'Chiudi', frame:'Cornice', photoOf:'Foto {n} di {total}' },
+      badge:'Con PhotoSendr', close:'Chiudi', frame:'Cornice', photoOf:'Foto {n} di {total}', docTitle:'Cornice PhotoSendr' },
     fr:{ start:'Démarrer', starting:'Démarrage…', play:'Lecture', pause:'Pause', next:'Suivante', full:'Plein écran', exitFull:'Quitter le plein écran',
       nPhotos1:'1 photo', nPhotosN:'{n} photos',
       startText:'{items} de {from}. Touchez Démarrer et cet écran devient un cadre photo. Les nouvelles photos du lien arrivent toutes seules.',
@@ -190,7 +191,7 @@
       poweredText:'Envoyez photos et vidéos, et faites de n’importe quel écran un cadre photo.',
       getApp:'Scannez pour obtenir l’app', playHere:'Scannez pour afficher ces photos sur votre écran',
       qrApp:'Code QR pour obtenir PhotoSendr sur l’App Store', qrFrame:'Code QR du lien de ce cadre',
-      badge:'Avec PhotoSendr', close:'Fermer', frame:'Cadre photo', photoOf:'Photo {n} sur {total}' },
+      badge:'Avec PhotoSendr', close:'Fermer', frame:'Cadre photo', photoOf:'Photo {n} sur {total}', docTitle:'Cadre PhotoSendr' },
     de:{ start:'Starten', starting:'Wird gestartet…', play:'Abspielen', pause:'Pause', next:'Weiter', full:'Vollbild', exitFull:'Vollbild beenden',
       nPhotos1:'1 Foto', nPhotosN:'{n} Fotos',
       startText:'{items} von {from}. Tippe auf Starten, und dieser Bildschirm wird zum Bilderrahmen. Neue Fotos im Link kommen von selbst.',
@@ -204,7 +205,7 @@
       poweredText:'Fotos und Videos senden und jeden Bildschirm zum Bilderrahmen machen.',
       getApp:'Scannen, um die App zu laden', playHere:'Scannen, um diese Fotos auf deinem Bildschirm zu zeigen',
       qrApp:'QR-Code für PhotoSendr im App Store', qrFrame:'QR-Code für den Link dieses Rahmens',
-      badge:'Mit PhotoSendr', close:'Schließen', frame:'Bilderrahmen', photoOf:'Foto {n} von {total}' },
+      badge:'Mit PhotoSendr', close:'Schließen', frame:'Bilderrahmen', photoOf:'Foto {n} von {total}', docTitle:'PhotoSendr-Bilderrahmen' },
     es:{ start:'Empezar', starting:'Empezando…', play:'Reproducir', pause:'Pausa', next:'Siguiente', full:'Pantalla completa', exitFull:'Salir de pantalla completa',
       nPhotos1:'1 foto', nPhotosN:'{n} fotos',
       startText:'{items} de {from}. Toca Empezar y esta pantalla se convierte en un marco de fotos. Las fotos nuevas del enlace llegan solas.',
@@ -218,12 +219,58 @@
       poweredText:'Envía fotos y vídeos, y convierte cualquier pantalla en un marco de fotos.',
       getApp:'Escanea para conseguir la app', playHere:'Escanea para ver estas fotos en tu pantalla',
       qrApp:'Código QR para conseguir PhotoSendr en el App Store', qrFrame:'Código QR del enlace de este marco',
-      badge:'Con PhotoSendr', close:'Cerrar', frame:'Marco de fotos', photoOf:'Foto {n} de {total}' }
+      badge:'Con PhotoSendr', close:'Cerrar', frame:'Marco de fotos', photoOf:'Foto {n} de {total}', docTitle:'Marco PhotoSendr' },
+    'pt-BR':{
+      start:'Iniciar',
+      starting:'Iniciando…',
+      play:'Reproduzir',
+      pause:'Pausar',
+      next:'Próxima',
+      full:'Tela cheia',
+      exitFull:'Sair da tela cheia',
+      nPhotos1:'1 foto',
+      nPhotosN:'{n} fotos',
+      startText:'{items} de {from}. Toque em Iniciar e esta tela vira um porta-retrato. As fotos novas do link aparecem sozinhas.',
+      startTextNoFrom:'{items}. Toque em Iniciar e esta tela vira um porta-retrato. As fotos novas do link aparecem sozinhas.',
+      startFine:'Deixe esta tela ligada na tomada. Para começar direto da próxima vez, adicione esta página à Tela de Início.',
+      loading:'Carregando o porta-retrato…',
+      offTitle:'Este porta-retrato está desligado',
+      offText:'O link expirou ou foi desativado. Peça um novo a quem o enviou.',
+      emptyTitle:'Ainda não há nada para mostrar',
+      emptyText:'Ainda não há fotos neste link. Elas vão aparecer aqui quando forem adicionadas.',
+      errorTitle:'Não foi possível falar com o PhotoSendr',
+      errorText:'Verifique a conexão. O porta-retrato vai tentar de novo sozinho.',
+      missing:'Este link de porta-retrato está incompleto. Abra o link inteiro que você recebeu.',
+      poweredText:'Envie fotos e vídeos, e transforme qualquer tela num porta-retrato.',
+      getApp:'Escaneie para baixar o app',
+      playHere:'Escaneie para ver estas fotos na sua tela',
+      qrApp:'QR code para baixar o PhotoSendr na App Store',
+      qrFrame:'QR code do link deste porta-retrato',
+      badge:'Com PhotoSendr',
+      close:'Fechar',
+      frame:'Porta-retrato',
+      photoOf:'Foto {n} de {total}',
+      docTitle:'Porta-retrato PhotoSendr' }
   };
-  var lang = ((navigator.language || 'en').slice(0, 2)).toLowerCase();
+  // ?lang=xx (for testing) wins, then the browser's languages in order;
+  // English if none of them is one we have. Any Portuguese gets pt-BR.
+  var lang = (function(){
+    function pick(l){
+      l = String(l || '').toLowerCase();
+      if(l.slice(0, 2) === 'en') return 'en';
+      if(l.slice(0, 2) === 'pt') return 'pt-BR';
+      return LANG[l.slice(0, 2)] ? l.slice(0, 2) : null;
+    }
+    var q = pick((location.search.match(/[?&]lang=([\w-]+)/) || [])[1]);
+    if(q) return q;
+    var prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+    for(var i = 0; i < prefs.length; i++){ var c = pick(prefs[i]); if(c) return c; }
+    return 'en';
+  })();
   var STR = {}, k;
   for(k in BASE) STR[k] = (LANG[lang] && LANG[lang][k]) || BASE[k];
-  if(LANG[lang]) document.documentElement.lang = lang;
+  document.documentElement.lang = lang;
+  document.title = STR.docTitle;
   function t(key, v){ return STR[key].replace(/\{(\w+)\}/g, function(_, n){ return v && v[n] != null ? v[n] : ''; }); }
 
   var $ = function(id){ return document.getElementById(id); };
@@ -520,6 +567,7 @@
   // ---- Powered by PhotoSendr (free accounts only) -------------------------
   var badge = $('badge'), qrwrap = $('qrwrap'), qrTimer = null, badgeLoaded = false;
   badge.setAttribute('aria-label', STR.badge);
+  $('qrTitle').textContent = STR.badge;
   $('qrText').textContent = STR.poweredText;
   $('qrAppCap').textContent = STR.getApp;
   $('qrFrameCap').textContent = STR.playHere;

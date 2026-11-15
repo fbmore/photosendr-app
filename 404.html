@@ -15,6 +15,38 @@
 <body>
 <div id="msg"><p>Page not found. <a href="/">PhotoSendr home</a></p></div>
 <script>
+// Localized at runtime: one 404 page serves every path, so the language
+// comes from the path (/it/…), then ?lang=, then the browser's languages.
+(function(){
+  var T = {
+    en: { missing: 'Page not found.', home: 'PhotoSendr home', opening: 'Opening the share…', base: '/' },
+    it: { missing: 'Pagina non trovata.', home: 'Home di PhotoSendr', opening: 'Apertura della condivisione…', base: '/it/' },
+    fr: { missing: 'Page introuvable.', home: 'Accueil PhotoSendr', opening: 'Ouverture du partage…', base: '/fr/' },
+    de: { missing: 'Seite nicht gefunden.', home: 'PhotoSendr-Startseite', opening: 'Freigabe wird geöffnet…', base: '/de/' },
+    es: { missing: 'Página no encontrada.', home: 'Inicio de PhotoSendr', opening: 'Abriendo el contenido compartido…', base: '/es/' },
+    'pt-BR': { missing: 'Página não encontrada.', home: 'Início do PhotoSendr', opening: 'Abrindo o compartilhamento…', base: '/pt-br/' }
+  };
+  function pick(l){
+    l = String(l || '').toLowerCase();
+    if(l.slice(0, 2) === 'pt') return 'pt-BR';
+    return T[l.slice(0, 2)] ? l.slice(0, 2) : null;
+  }
+  var code = pick((location.pathname.match(/^\/(it|fr|de|es|pt-br)\//i) || [])[1])
+    || pick((location.search.match(/[?&]lang=([\w-]+)/) || [])[1]);
+  if(!code){
+    var prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+    for(var i = 0; i < prefs.length && !code; i++) code = pick(prefs[i]);
+  }
+  var s = T[code || 'en'];
+  document.documentElement.lang = code || 'en';
+  window.PS404 = s;
+  var msg = document.getElementById('msg');
+  msg.innerHTML = '';
+  var p = document.createElement('p'), a = document.createElement('a');
+  a.href = s.base; a.textContent = s.home;
+  p.appendChild(document.createTextNode(s.missing + ' ')); p.appendChild(a);
+  msg.appendChild(p);
+})();
 // Fallback while /v/* is served by GitHub Pages instead of the worker
 // (e.g. mid-DNS-propagation): forward share links to the hash-based viewer.
 (function(){
@@ -22,7 +54,7 @@
   if(m){
     // ?p=N deep-links to one item; the viewer reads it as #<id>/N.
     var p = parseInt((location.search.match(/[?&]p=(\d+)/) || [])[1], 10);
-    document.getElementById('msg').textContent = 'Opening the share…';
+    document.getElementById('msg').textContent = (window.PS404 || {}).opening || 'Opening the share…';
     location.replace('/view.html#' + m[1] + (p >= 1 ? '/' + p : ''));
   }
 })();
