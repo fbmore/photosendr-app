@@ -81,7 +81,7 @@
     <li><strong>Your sets</strong> — the photos and videos you add to your sets are kept in the app's private storage on your device so they're still there when you come back. Deleting an item or a set in the app removes it.</li>
     <li><strong>Your defaults</strong> — the recipient list, email subject, and message you save in Settings live on your device only.</li>
     <li><strong>Saved edits</strong> — when you tap Save, the edited photo is written back to your own photo library.</li>
-    <li><strong>Your cards</strong> — a card you make from a gallery is kept on your device so you can send it again or edit it later: the design and words you chose, copies of the photos on its front (or the artwork, if you made one), a small picture of the finished front, and the gallery address its code points to. Deleting a card in the app deletes all of it. Printing it yourself, emailing and sharing a card all happen from your device, through your own apps, and upload nothing. Two things you can choose do: a <a href="#permanent-links">permanent link</a>, and <a href="#printed-cards">ordering printed cards</a>.</li>
+    <li><strong>Your cards</strong> — a card you make from a gallery is kept on your device so you can send it again or edit it later: the design and words you chose, copies of the photos on its front (or the artwork, if you made one), a small picture of the finished front, and the gallery address its code points to. With iCloud backup on, the card is also kept in your own private iCloud, so it appears on your other devices signed in to the same Apple Account (see <a href="#backup">Backup</a>). Deleting a card in the app deletes all of it, there and on your other devices. Printing it yourself, emailing and sharing a card all happen from your device, through your own apps, and upload nothing. Two things you can choose do: a <a href="#permanent-links">permanent link</a>, and <a href="#printed-cards">ordering printed cards</a>.</li>
     <li><strong>Your share links</strong> — the list of links you've created is stored on your device so you can keep track of them and expire them: the address, the title, the expiry date, how many items went in it, which set it came from, and a few small thumbnails so the list can show you what you sent.</li>
   </ul>
   <p>The developer has no access to any of this.</p>
@@ -93,10 +93,10 @@
   <p>PhotoSendr keeps a copy of your sets in <strong>your own</strong> iCloud account, so they come back if you change phones, your other devices signed in to the same Apple Account keep the same sets, and a photo frame signed in to that account can show them.</p>
   <ul>
     <li><strong>Private to you.</strong> The copy lives in the private part of the app's iCloud container (<code>iCloud.com.fbmore.PhotoSendrV2</code>), which Apple keeps under your Apple Account. We can't see it, open it or count it, and it isn't the public database share links use.</li>
-    <li><strong>What's in it.</strong> Your sets' names and the order of their items, the photos, videos, scans and files in them with their thumbnails, and a note of which device backed up last, when, and with which version of the app. Not your recipients, your cards or your settings.</li>
+    <li><strong>What's in it.</strong> Your sets' names and the order of their items, the photos, videos, scans and files in them with their thumbnails, and a note of which device backed up last, when, and with which version of the app. Your cards, as described above. Not your recipients or your settings.</li>
     <li><strong>On by default, Wi-Fi only.</strong> Backups upload over Wi-Fi. They use mobile data only if you turn on <em>Use Mobile Data</em> in Settings › iCloud Backup, which warns you first. The backup counts against your iCloud storage.</li>
     <li><strong>Your choice.</strong> Turn it off in Settings › iCloud Backup. You can keep the iCloud copy or delete it there, at once and for good.</li>
-    <li><strong>Your devices.</strong> Your iPhone, iPad and Mac signed in to the same Apple Account read and update this same private copy, so a set you change on one changes on the others. Nothing passes through us. Turn it off on any device in Settings › iCloud › Sync Sets Between Devices.</li>
+    <li><strong>Your devices.</strong> Your iPhone, iPad and Mac signed in to the same Apple Account read and update this same private copy, so a set you change on one changes on the others, and a card you make on one appears on the others. Nothing passes through us. Turn it off on any device in Settings › iCloud › Sync Sets Between Devices.</li>
     <li><strong>Frames.</strong> A device in Frame Mode signed in to the same Apple Account reads the backup to show the sets you choose. What a frame shows and how it behaves stays on that device; it isn't backed up or synced.</li>
   </ul>
 
@@ -149,7 +149,7 @@
   </ul>
 
   <h2 id="printed-cards">Ordering printed cards</h2>
-  <p>From a card in the app you can order a pack of printed copies, posted to you. This is the one time a card leaves your device through PhotoSendr, and only when you tap <strong>Continue to Checkout</strong>.</p>
+  <p>From a card in the app you can order a pack of printed copies, posted to you. This is the one time a card goes anywhere other than your own iCloud through PhotoSendr, and only when you tap <strong>Continue to Checkout</strong>.</p>
   <ul>
     <li><strong>What's uploaded.</strong> The finished card, as one picture of its front and back — everything printed on it, including your photos, your words and its QR code — plus a small picture of the front for your order page and emails. It goes to our server, and from there to our printing partner, who prints and posts the pack.</li>
     <li><strong>How long we keep it.</strong> 90 days, so the printer can fetch it and we can answer questions about the order; then it is deleted. Nobody can open it without the order's own signed link, and it isn't used for anything else.</li>
