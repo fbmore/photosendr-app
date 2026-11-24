@@ -987,6 +987,8 @@
   var recordName = hashParts[0];
   var deepIndex = parseInt(hashParts[1], 10);
   var DEMO = /[?&]demo(=|&|$)/.test(location.search);
+  var TRACK = { id: null, t: '', sent: [] };   // see track()
+  var autoPrint = false;   // the app's ?print=1 opening the print sheet itself
   // ?demo&pitch — the marketing capture: gradient mock photos, icon-only
   // PDF and file cards, no sender note (5.0 cannot write one).
   var PITCH = DEMO && /[?&]pitch(=|&|$)/.test(location.search);
@@ -1291,6 +1293,8 @@
     // it is an opaque id, and the private label the sender gave it stays on
     // their device. Passing it on counts the open against that copy as well
     // as against the gallery.
+    TRACK.id = recordName;
+    TRACK.t = ((new URLSearchParams(location.search).get('t') || '').match(/^[A-Za-z0-9]{3,24}$/) || [''])[0];
     if(!DEMO){
       var tid = (new URLSearchParams(location.search).get('t') || '').match(/^[A-Za-z0-9]{3,24}$/);
       try {
@@ -1346,6 +1350,7 @@
   // NotAllowedError the files stay ready and the next tap shares instantly.
   function shareEntries(entries, btn, idleLabel, mime, title){
     if(btn.disabled) return;
+    track('save');
     function idle(){ setBtn(btn, idleLabel, 'share'); }
     function doShare(files){
       return navigator.share({ files: files, title: title }).then(idle).catch(function(e){
@@ -2079,8 +2084,23 @@
 
   // One item, saved as a file. The download attribute is ignored on
   // cross-origin links, so fetch (direct, then proxy) into a blob first.
+  // What a viewer does beyond looking — download one item, download all,
+  // save to Photos, open Order Prints — counted like a view: the share id,
+  // the action, and the recipient's opaque ?t= id if there is one. Nothing
+  // about the viewer. A beacon still goes out if the page is leaving.
+  function track(action){
+    if(!TRACK.id) return;
+    if(DEMO){ TRACK.sent.push(action); return; }
+    var url = 'https://photosendr-views.fbmore.workers.dev/act/' + encodeURIComponent(TRACK.id) +
+              '?a=' + action + (TRACK.t ? '&t=' + TRACK.t : '');
+    try {
+      if(!(navigator.sendBeacon && navigator.sendBeacon(url))) fetch(url, { method: 'POST', keepalive: true });
+    } catch(err) {}
+  }
+
   function downloadOne(entry, btn, mime, idleLabel){
     if(!entry || btn.disabled) return;
+    track('download');
     btn.disabled = true;
     setBtn(btn, STR.downloading, 'spinner', 'spin');
     fetchAsset(entry.url).then(function(buf){
@@ -2096,6 +2116,7 @@
 
   function downloadAll(entries, title, btn){
     if(btn.disabled) return;
+    track('downloadAll');
     btn.disabled = true;
     var orig = btn.textContent, files = [], done = 0;
     btn.textContent = t('preparingN', { done: 0, total: entries.length });
@@ -2179,7 +2200,8 @@
         // away, or say why it can't when printing isn't offered here.
         if(/[?&]print=1(&|$)/.test(location.search)){
           var mailBtn = dlrow.querySelector('[data-print-mode="familink"]');
-          if(mailBtn) mailBtn.click();
+          // The sender's own app opened this, so it isn't a viewer's click.
+          if(mailBtn){ autoPrint = true; mailBtn.click(); autoPrint = false; }
           else {
             var note = document.createElement('p');
             note.className = 'printnote'; note.setAttribute('role', 'status');
@@ -2194,7 +2216,10 @@
           b.querySelector('span').textContent = label;
           b.setAttribute('aria-haspopup', 'dialog');
           b.setAttribute('data-print-mode', mode);
-          b.addEventListener('click', function(){ openPrint(photos, b, mode, country); });
+          b.addEventListener('click', function(){
+            if(!autoPrint) track('print');
+            openPrint(photos, b, mode, country);
+          });
           dlrow.appendChild(b);
         }
       }).catch(function(){});
@@ -2567,7 +2592,7 @@
                        itemNames: { value: demoNames } } });
   }
 
-  if(DEMO){ window.__psViewer = { S: S, startShow: startShow, stopShow: stopShow, show: show }; renderDemo(); }
+  if(DEMO){ window.__psViewer = { S: S, tracked: TRACK.sent, startShow: startShow, stopShow: stopShow, show: show }; renderDemo(); }
   else lookup(0);
 })();
 </script>
