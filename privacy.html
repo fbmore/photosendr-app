@@ -64,7 +64,7 @@
   <img src="logo.png" alt="PhotoSendr" width="52" height="52" style="border-radius:13px;display:block;margin:20px 0 4px">
   <div class="kicker">PhotoSendr</div>
   <h1>Privacy Policy</h1>
-  <p class="muted">Last updated: 23 November 2026</p>
+  <p class="muted">Last updated: 27 November 2026</p>
   <!-- i18n:legal-note --><!-- /i18n:legal-note -->
 
   <p class="lead">PhotoSendr helps you send photos to the people who always want them — and it does almost all of it on your device. The app has no accounts and no analytics. Your photos leave your phone only when <strong>you</strong> send them, when <strong>you</strong> create an iCloud share link, and as a backup to <strong>your own</strong> iCloud, which only you can read and which keeps your sets the same on your iPhone, iPad and Mac.</p>
@@ -163,14 +163,22 @@
     <li><strong>How long we keep it.</strong> 90 days, so the printer can fetch it and we can answer questions about the order; then it is deleted. Nobody can open it without the order's own signed link, and it isn't used for anything else.</li>
     <li><strong>Payment and address.</strong> As for prints: <strong>Stripe</strong> collects your name and delivery address at checkout and passes them to the printer. We never see your payment card details, and we don't keep the address — only the country and, for US orders, the state.</li>
     <li><strong>What else we keep.</strong> For each order: the card size, paper and pack size, the delivery country, whether it succeeded, and the email address given at checkout — kept for 90 days to send order updates. Your card's name and its gallery stay on your device.</li>
+    <li><strong>Following an order in the app.</strong> The app keeps each order's random reference number on your device, with the card's name and a small picture of its front, and asks our server for that order's progress (printing, shipped, tracking) when you open Printed Card Orders. Nothing about you is sent with it.</li>
+  </ul>
+
+  <h2>Card files</h2>
+  <ul>
+    <li>You can export a card as a <strong>.photosendrcard</strong> file to give to someone else, who can open it in their own PhotoSendr and make it theirs. The file holds the card's design, words and photos, and you decide where it goes (AirDrop, Mail, Messages, Files). It is made on your device and never passes through our servers.</li>
+    <li>The file leaves out your card's gallery link and any permanent QR link: whoever opens it chooses one of their own shared links before they can send or print it.</li>
   </ul>
 
   <h2>Device permissions and why</h2>
   <ul>
     <li><strong>Camera</strong> — to take photos, record videos, and scan documents inside the app, only when you choose the camera or the scanner. Scanning uses Apple's on-device document camera; the resulting PDF stays on your device like everything else.</li>
+    <li><strong>Camera, for Frame Mode's sleep (optional)</strong> — if you turn on "Sleep when the room is dark", the front camera is used as a light meter while a frame is playing: the app reads only how bright the room is, then throws the picture away. No photo or video is kept, shown or sent anywhere.</li>
     <li><strong>Microphone</strong> — only while you're recording a video with the in-app camera, to capture its sound. Nothing is recorded in the background.</li>
     <li><strong>Photo library picking</strong> — uses Apple's system picker, which runs outside the app and needs no permission: the app receives only the photos and videos you pick.</li>
-    <li><strong>Photo library (read, optional)</strong> — the new-set welcome screen can show your three latest shots on its quick-pick button. That preview is the only thing read access is used for; it never leaves your device, and declining just shows an icon instead. Picking photos itself still needs no access.</li>
+    <li><strong>Photo library (read, optional)</strong> — used for two things: the new-set welcome screen can show your three latest shots on its quick-pick button, and Frame Mode can play the Photos albums you choose (Favorites, your albums, or shared albums you've joined). Album photos are read on your device and copied at screen size into the app's own storage for the frame; they are never uploaded. Declining just shows an icon instead and leaves albums out of Frame Mode. Picking photos itself still needs no access.</li>
     <li><strong>Photo library (add)</strong> — only to save edited photos back when you tap Save.</li>
     <li><strong>Contacts</strong> — none. Adding someone from Contacts uses Apple's contact picker, which runs outside the app and needs no permission: the app receives only the people you pick.</li>
     <li><strong>iCloud</strong> — to back up your sets to your own private iCloud (unless you turn it off), and when you create a share link, to upload that share to the app's public database.</li>
