@@ -37,6 +37,8 @@
 <link rel="alternate" hreflang="de" href="https://photosendr.com/de/privacy.html">
 <link rel="alternate" hreflang="es" href="https://photosendr.com/es/privacy.html">
 <link rel="alternate" hreflang="pt-BR" href="https://photosendr.com/pt-br/privacy.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://photosendr.com/zh-hant/privacy.html">
+<link rel="alternate" hreflang="vi" href="https://photosendr.com/vi/privacy.html">
 <link rel="alternate" hreflang="x-default" href="https://photosendr.com/privacy.html">
 <meta property="og:title" content="PhotoSendr — Informativa sulla privacy">
 <meta property="og:type" content="website">
@@ -47,6 +49,8 @@
 <meta property="og:locale:alternate" content="de_DE">
 <meta property="og:locale:alternate" content="es_ES">
 <meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="vi_VN">
 <link rel="stylesheet" href="/i18n.css">
 <script src="/i18n.js"></script>
 <!-- /i18n:head -->
@@ -59,12 +63,12 @@
 <div class="wrap">
   <div class="topbar">
   <nav><a href="./">← PhotoSendr</a></nav>
-  <!-- i18n:switcher --><nav class="lang" translate="no" aria-label="Lingua"><details><summary><svg class="langglobe" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>Italiano</span></summary><ul><li><a href="/privacy.html" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="/it/privacy.html" hreflang="it" lang="it" data-lang="it" aria-current="page">Italiano</a></li><li><a href="/fr/privacy.html" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/de/privacy.html" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="/es/privacy.html" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/pt-br/privacy.html" hreflang="pt-BR" lang="pt-BR" data-lang="pt-BR">Português (Brasil)</a></li></ul></details></nav><!-- /i18n:switcher -->
+  <!-- i18n:switcher --><nav class="lang" translate="no" aria-label="Lingua"><details><summary><svg class="langglobe" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>Italiano</span></summary><ul><li><a href="/privacy.html" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="/it/privacy.html" hreflang="it" lang="it" data-lang="it" aria-current="page">Italiano</a></li><li><a href="/fr/privacy.html" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/de/privacy.html" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="/es/privacy.html" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/pt-br/privacy.html" hreflang="pt-BR" lang="pt-BR" data-lang="pt-BR">Português (Brasil)</a></li><li><a href="/zh-hant/privacy.html" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-Hant">繁體中文</a></li><li><a href="/vi/privacy.html" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a></li></ul></details></nav><!-- /i18n:switcher -->
   </div>
   <img src="../logo.png" alt="PhotoSendr" width="52" height="52" style="border-radius:13px;display:block;margin:20px 0 4px">
   <div class="kicker">PhotoSendr</div>
   <h1>Informativa sulla privacy</h1>
-  <p class="muted">Ultimo aggiornamento: 6 novembre 2026</p>
+  <p class="muted">Ultimo aggiornamento: 27 novembre 2026</p>
   <!-- i18n:legal-note --><p class="muted legalnote">Questa è una traduzione di cortesia. In caso di differenze tra questa versione e quella <a href="/privacy.html" hreflang="en" lang="en">in inglese</a>, prevale la versione inglese.</p><!-- /i18n:legal-note -->
 
   <p class="lead">PhotoSendr ti aiuta a inviare foto alle persone che le vogliono sempre — e fa quasi tutto sul tuo dispositivo. L'app non ha account né strumenti di analisi. Le tue foto lasciano il telefono solo quando <strong>tu</strong> le invii, quando <strong>tu</strong> crei un link di condivisione iCloud, e come backup sul <strong>tuo</strong> iCloud, che solo tu puoi leggere e che mantiene uguali i tuoi set su iPhone, iPad e Mac.</p>
@@ -79,9 +83,11 @@
   <h2>Cosa viene salvato sul tuo dispositivo</h2>
   <ul>
     <li><strong>I tuoi set</strong> — le foto e i video che aggiungi ai tuoi set sono conservati nello spazio di archiviazione privato dell'app sul tuo dispositivo, così li ritrovi quando torni. Eliminare un elemento o un set nell'app lo rimuove.</li>
-    <li><strong>Le tue impostazioni predefinite</strong> — la lista dei destinatari, l'oggetto dell'email e il messaggio che salvi in Impostazioni restano solo sul tuo dispositivo.</li>
+    <li><strong>Le tue impostazioni predefinite</strong> — l'oggetto dell'email e il messaggio che salvi in Impostazioni restano solo sul tuo dispositivo.</li>
+    <li id="people"><strong>Persone</strong> — le persone a cui invii (Impostazioni → Persone): i loro nomi, come va intestata una busta per loro, indirizzi email, numeri di telefono, indirizzo postale, gruppi, una nota, e quali biglietti hai inviato loro e come. Le digiti tu o le scegli da Contatti. Persone è conservato sul tuo dispositivo e sincronizzato tra i tuoi dispositivi tramite il tuo iCloud privato (quando il Backup iCloud è attivo); lo sviluppatore non può vederlo. La tua scheda viene usata come indirizzo del mittente sulle buste.</li>
+    <li><strong>Stampa a casa</strong> — i biglietti, le foto, le buste e le etichette indirizzo che stampi da te vengono creati sul tuo dispositivo e vanno direttamente alla tua stampante tramite AirPrint, o in un PDF che salvi tu. Gli indirizzi che digiti o scegli per una stampa vengono usati solo per quella stampa. L'indirizzo del mittente che imposti lì è conservato nel tuo Portachiavi iCloud.</li>
     <li><strong>Modifiche salvate</strong> — quando tocchi Salva, la foto modificata viene scritta nella tua libreria foto.</li>
-    <li><strong>I tuoi biglietti</strong> — un biglietto creato da una galleria viene conservato sul tuo dispositivo così puoi inviarlo di nuovo o modificarlo in seguito: il design e le parole che hai scelto, copie delle foto sul fronte (o dell'immagine, se ne hai creata una), una piccola immagine del fronte finito e l'indirizzo della galleria a cui punta il codice. Con il backup su iCloud attivo, il biglietto viene conservato anche nel tuo iCloud privato, così compare sugli altri dispositivi collegati allo stesso Account Apple (vedi <a href="#backup">Backup</a>). Eliminare un biglietto nell'app elimina tutto questo, anche sugli altri dispositivi. Stamparlo da te, inviarlo per email e condividerlo avvengono dal tuo dispositivo, tramite le tue app, e non caricano nulla. Due opzioni che puoi scegliere invece caricano qualcosa: un <a href="#permanent-links">link permanente</a> e l'<a href="#printed-cards">ordine di biglietti stampati</a>.</li>
+    <li><strong>I tuoi biglietti</strong> — un biglietto creato da una galleria viene conservato sul tuo dispositivo così puoi inviarlo di nuovo o modificarlo in seguito: il design e le parole che hai scelto, copie delle foto sul fronte (o dell'immagine, se ne hai creata una), una piccola immagine del fronte finito e l'indirizzo della galleria a cui punta il codice. Con il backup iCloud attivo, il biglietto viene conservato anche nel tuo iCloud privato, così appare sugli altri tuoi dispositivi collegati allo stesso Account Apple (vedi <a href="#backup">Backup</a>). Eliminare un biglietto nell'app lo elimina per intero, lì e sugli altri tuoi dispositivi. Stamparlo da te, inviarlo per email e condividerlo avvengono dal tuo dispositivo, tramite le tue app, e non caricano nulla. Due opzioni che puoi scegliere invece caricano qualcosa: un <a href="#permanent-links">link permanente</a> e l'<a href="#printed-cards">ordine di biglietti stampati</a>.</li>
     <li><strong>I tuoi link di condivisione</strong> — la lista dei link che hai creato è salvata sul tuo dispositivo così puoi tenerne traccia e farli scadere: l'indirizzo, il titolo, la data di scadenza, quanti elementi conteneva, da quale set proviene e alcune piccole miniature così la lista può mostrarti cosa hai inviato.</li>
   </ul>
   <p>Lo sviluppatore non ha accesso a nulla di tutto ciò.</p>
@@ -93,10 +99,10 @@
   <p>PhotoSendr conserva una copia dei tuoi set nel <strong>tuo</strong> account iCloud, così tornano se cambi telefono, gli altri tuoi dispositivi collegati allo stesso Account Apple mantengono gli stessi set e una cornice digitale collegata a quell'account può mostrarli.</p>
   <ul>
     <li><strong>Privato per te.</strong> La copia si trova nella parte privata del contenitore iCloud dell'app (<code>iCloud.com.fbmore.PhotoSendrV2</code>), che Apple conserva sotto il tuo Account Apple. Noi non possiamo vederla, aprirla né contarla, e non è il database pubblico usato dai link di condivisione.</li>
-    <li><strong>Cosa contiene.</strong> I nomi dei tuoi set e l'ordine dei loro elementi, le foto, i video, le scansioni e i file che contengono con le relative miniature, e una nota su quale dispositivo ha eseguito l'ultimo backup, quando e con quale versione dell'app. I tuoi biglietti, come descritto sopra. Non i tuoi destinatari o le tue impostazioni.</li>
+    <li><strong>Cosa contiene.</strong> I nomi dei tuoi set e l'ordine dei loro elementi, le foto, i video, le scansioni e i file che contengono con le relative miniature, e una nota su quale dispositivo ha eseguito l'ultimo backup, quando e con quale versione dell'app. I tuoi biglietti, come descritto sopra. Le Persone si sincronizzano separatamente, sempre nel tuo iCloud privato. Non le tue impostazioni.</li>
     <li><strong>Attivo per impostazione predefinita, solo Wi-Fi.</strong> I backup vengono caricati tramite Wi-Fi. Usano i dati cellulare solo se attivi <em>Usa dati cellulare</em> in Impostazioni › Backup iCloud, che prima ti avvisa. Il backup occupa spazio del tuo iCloud.</li>
     <li><strong>A tua scelta.</strong> Disattivalo in Impostazioni › Backup iCloud. Lì puoi conservare la copia su iCloud o eliminarla, subito e definitivamente.</li>
-    <li><strong>I tuoi dispositivi.</strong> iPhone, iPad e Mac collegati allo stesso Account Apple leggono e aggiornano questa stessa copia privata, così un set che modifichi su uno cambia anche sugli altri, e un biglietto creato su uno compare sugli altri. Nulla passa da noi. Disattivalo su qualsiasi dispositivo in Impostazioni › iCloud › Sincronizza i set tra dispositivi.</li>
+    <li><strong>I tuoi dispositivi.</strong> I tuoi iPhone, iPad e Mac collegati allo stesso Account Apple leggono e aggiornano questa stessa copia privata, così un set che modifichi su uno cambia anche sugli altri, e un biglietto che crei su uno appare sugli altri. Nulla passa da noi. Disattivalo su qualsiasi dispositivo in Impostazioni › iCloud › Sincronizza i set tra dispositivi.</li>
     <li><strong>Cornici.</strong> Un dispositivo in Modalità cornice collegato allo stesso Account Apple legge il backup per mostrare i set che scegli. Cosa mostra una cornice e come si comporta resta su quel dispositivo; non viene incluso nel backup né sincronizzato.</li>
   </ul>
 
@@ -105,7 +111,7 @@
   <ul>
     <li><strong>Il controllo resta tuo.</strong> I link scadono da soli: dopo 7 giorni nella versione gratuita, o dopo i 7, 30 o 90 giorni che scegli con Pro. Puoi interrompere prima la condivisione di qualsiasi link da Impostazioni → Link condivisi; questo elimina le copie caricate.</li>
     <li><strong>Cosa viene caricato</strong> è esattamente ciò che hai scelto di condividere: i contenuti multimediali e i file, o il PDF, l'immagine di copertina per l'anteprima del link, un titolo, la data di scadenza e un'indicazione sì/no che dice se il mittente ha Pro (le pagine della versione gratuita mostrano un piccolo logo PhotoSendr). Nessun nome, email o identificativo viaggia con questi dati.</li>
-    <li><strong>Visualizzazioni.</strong> Per mostrarti quante volte un link è stato aperto, la pagina di visualizzazione contatta un piccolo servizio contatore che memorizza <em>solo</em> un ID casuale del link e un numero — nessun indirizzo IP, nessuna posizione, nessun cookie, nulla su chi guarda o su di te.</li>
+    <li><strong>Conteggi di visualizzazioni e download.</strong> Per mostrare quante volte un link è stato aperto, e quante volte le persone hanno scaricato una foto, le hanno scaricate tutte, le hanno salvate in Foto o hanno aperto Ordina stampe, la pagina di visualizzazione contatta un piccolo servizio contatore che memorizza <em>solo</em> un ID casuale del link e alcuni numeri — nessun indirizzo IP, nessuna posizione, nessun cookie, nulla su chi guarda o su di te. Quale foto è stata scaricata non viene registrato.</li>
     <li><strong>Download.</strong> I pulsanti di download della pagina scaricano i file direttamente dall'iCloud di Apple. Quando un browser blocca questo scaricamento diretto, i dati passano attraverso un piccolo relay che gestiamo su Cloudflare; trasmette il file e non memorizza nulla — nessuna copia, nessun log dei contenuti.</li>
     <li><strong>Segnalazioni.</strong> Ogni pagina condivisa ha un link "Segnala questa condivisione" che apre un'email indirizzata a noi contenente l'indirizzo del link, così possiamo eliminare da iCloud una condivisione segnalata. Riceviamo solo ciò che chi segnala sceglie di inviare.</li>
   </ul>
@@ -128,8 +134,8 @@
 
   <h2 id="assistants">Assistenti IA e Comandi Rapidi</h2>
   <ul>
-    <li><strong>Comandi Rapidi e Siri.</strong> Su iPhone, iPad e Mac, le azioni Crea set, Aggiungi al set e Condividi set come link fanno esattamente ciò che fanno gli stessi pulsanti dell'app, quando le esegui. Ciò che condividono va dove va sempre una condivisione: nel tuo iCloud, come link a una galleria.</li>
-    <li><strong>Assistenti IA sul Mac (disattivati finché non li attivi).</strong> In PhotoSendr per Mac, Impostazioni › Assistenti IA permette a un'app di assistente IA sullo stesso Mac, come Claude, di elencare, creare e riempire i tuoi set e di condividerne uno come link. PhotoSendr accetta queste connessioni solo dal tuo Mac, richiede la chiave di accesso mostrata in quella schermata, può aggiungere file solo dalle cartelle che scegli e ti chiede prima di condividere o eliminare qualcosa. Nulla passa da noi. Ciò che l'assistente legge (nomi dei set e degli elementi, link) va a quell'assistente, secondo la sua informativa sulla privacy, come qualsiasi cosa tu gli chieda.</li>
+    <li><strong>Comandi Rapidi e Siri.</strong> Su iPhone, iPad e Mac, le azioni Crea set, Aggiungi al set e Condividi set come link fanno esattamente ciò che fanno gli stessi pulsanti nell'app, quando le esegui. Ciò che condividono va dove va sempre una condivisione: sul tuo iCloud, come link della galleria.</li>
+    <li><strong>Assistenti IA sul Mac (disattivato a meno che tu non lo attivi).</strong> In PhotoSendr per Mac, Impostazioni › Assistenti IA consente a un'app di assistente IA sullo stesso Mac, come Claude, di elencare, creare e riempire i tuoi set e di condividerne uno come link. PhotoSendr accetta queste connessioni solo dal tuo Mac, richiede la chiave di accesso mostrata in quella schermata, può aggiungere file solo dalle cartelle che scegli tu e te lo chiede prima di condividere o eliminare qualsiasi cosa. Nulla passa da noi. Ciò che l'assistente legge (nomi dei set, nomi degli elementi, link) va a quell'assistente, secondo la sua informativa sulla privacy, come accadrebbe per qualsiasi cosa tu gli chieda.</li>
   </ul>
 
   <h2 id="permanent-links">Link permanenti per i biglietti (Pro)</h2>
@@ -155,28 +161,37 @@
   </ul>
 
   <h2 id="printed-cards">Ordinare biglietti stampati</h2>
-  <p>Da un biglietto nell'app puoi ordinare una confezione di copie stampate, spedite a te. È l'unico caso in cui un biglietto va altrove che nel tuo iCloud tramite PhotoSendr, e solo quando tocchi <strong>Vai al pagamento</strong>.</p>
+  <p>Da un biglietto nell'app puoi ordinare una confezione di copie stampate, spedite a te. È l'unico caso in cui un biglietto va, tramite PhotoSendr, in un posto diverso dal tuo iCloud, e solo quando tocchi <strong>Vai al pagamento</strong>.</p>
   <ul>
     <li><strong>Cosa viene caricato.</strong> Il biglietto finito, come un'unica immagine di fronte e retro — tutto ciò che vi è stampato, comprese le tue foto, le tue parole e il codice QR — più una piccola immagine del fronte per la pagina dell'ordine e le email. Va al nostro server e da lì al nostro partner di stampa, che stampa e spedisce la confezione.</li>
     <li><strong>Per quanto lo conserviamo.</strong> 90 giorni, così lo stampatore può recuperarlo e noi possiamo rispondere alle domande sull'ordine; poi viene eliminato. Nessuno può aprirlo senza il link firmato dell'ordine stesso, e non viene usato per nient'altro.</li>
     <li><strong>Pagamento e indirizzo.</strong> Come per le stampe: <strong>Stripe</strong> raccoglie nome e indirizzo di consegna al momento del pagamento e li passa allo stampatore. Non vediamo mai i dati della tua carta di pagamento e non conserviamo l'indirizzo — solo il paese e, per gli ordini negli USA, lo stato.</li>
     <li><strong>Cos'altro conserviamo.</strong> Per ogni ordine: il formato del biglietto, la carta e la dimensione della confezione, il paese di consegna, se è andato a buon fine e l'indirizzo email fornito al pagamento — conservati per 90 giorni per inviare aggiornamenti sull'ordine. Il nome del biglietto e la sua galleria restano sul tuo dispositivo.</li>
+    <li><strong>Seguire un ordine nell'app.</strong> L'app conserva sul tuo dispositivo il numero di riferimento casuale di ogni ordine, con il nome del biglietto e una piccola immagine del suo fronte, e chiede al nostro server lo stato di avanzamento di quell'ordine (in stampa, spedito, tracciamento) quando apri Ordini di biglietti stampati. Con la richiesta non viene inviato nulla che ti riguardi.</li>
+  </ul>
+
+  <h2>File dei biglietti</h2>
+  <ul>
+    <li>Puoi esportare un biglietto come file <strong>.photosendrcard</strong> da dare a qualcun altro, che può aprirlo nel proprio PhotoSendr e farlo suo. Il file contiene il design, le parole e le foto del biglietto, e sei tu a decidere dove va (AirDrop, Mail, Messaggi, File). Viene creato sul tuo dispositivo e non passa mai dai nostri server.</li>
+    <li>Il file non include il link della galleria del tuo biglietto né alcun link QR permanente: chi lo apre sceglie uno dei propri link condivisi prima di poterlo inviare o stampare.</li>
   </ul>
 
   <h2>Permessi del dispositivo e perché</h2>
   <ul>
     <li><strong>Fotocamera</strong> — per scattare foto, registrare video e scansionare documenti nell'app, solo quando scegli la fotocamera o lo scanner. La scansione usa la fotocamera per documenti di Apple, sul dispositivo; il PDF risultante resta sul tuo dispositivo come tutto il resto.</li>
+    <li><strong>Fotocamera, per il riposo della Modalità cornice (facoltativo)</strong> — se attivi "Riposo quando la stanza è buia", la fotocamera anteriore viene usata come misuratore di luce mentre una cornice è in riproduzione: l'app legge solo quanto è luminosa la stanza, poi scarta l'immagine. Nessuna foto o video viene conservato, mostrato o inviato da nessuna parte.</li>
     <li><strong>Microfono</strong> — solo mentre registri un video con la fotocamera dell'app, per acquisirne l'audio. Nulla viene registrato in background.</li>
     <li><strong>Scelta dalla libreria foto</strong> — usa il selettore di sistema di Apple, che gira fuori dall'app e non richiede alcun permesso: l'app riceve solo le foto e i video che scegli.</li>
-    <li><strong>Libreria foto (lettura, facoltativo)</strong> — la schermata di benvenuto di un nuovo set può mostrare i tuoi tre scatti più recenti sul pulsante di scelta rapida. Quell'anteprima è l'unico uso dell'accesso in lettura; non lascia mai il tuo dispositivo e, se lo neghi, viene mostrata semplicemente un'icona. La scelta delle foto in sé continua a non richiedere alcun accesso.</li>
+    <li><strong>Libreria foto (lettura, facoltativo)</strong> — usata per due cose: la schermata di benvenuto di un nuovo set può mostrare i tuoi tre scatti più recenti sul pulsante di scelta rapida, e la Modalità cornice può riprodurre gli album di Foto che scegli (Preferiti, i tuoi album o gli album condivisi a cui hai aderito). Le foto degli album vengono lette sul tuo dispositivo e copiate, alle dimensioni dello schermo, nello spazio di archiviazione dell'app per la cornice; non vengono mai caricate. Se neghi l'accesso, viene mostrata semplicemente un'icona e gli album restano fuori dalla Modalità cornice. La scelta delle foto in sé continua a non richiedere alcun accesso.</li>
     <li><strong>Libreria foto (aggiunta)</strong> — solo per salvare le foto modificate quando tocchi Salva.</li>
+    <li><strong>Contatti</strong> — nessuno. Aggiungere qualcuno da Contatti usa il selettore di contatti di Apple, che gira fuori dall'app e non richiede alcun permesso: l'app riceve solo le persone che scegli.</li>
     <li><strong>iCloud</strong> — per eseguire il backup dei tuoi set sul tuo iCloud privato (a meno che tu non lo disattivi) e, quando crei un link di condivisione, per caricare quella condivisione nel database pubblico dell'app.</li>
   </ul>
 
   <h2>Cosa <em>non</em> raccogliamo</h2>
   <ul>
     <li>Non è richiesto né raccolto alcun account, accesso, nome, email o numero di telefono.</li>
-    <li>Nessun SDK di analisi, tracciamento dell'utilizzo o pubblicità di alcun tipo nell'app. Gli unici numeri che conserviamo sono le visualizzazioni per link, i conteggi giornalieri delle scansioni per i link permanenti dei biglietti e i totali giornalieri delle stampe, tutti descritti sopra.</li>
+    <li>Nessun SDK di analisi, tracciamento dell'utilizzo o pubblicità di alcun tipo nell'app. Gli unici numeri che conserviamo sono i conteggi di visualizzazioni e download per link, i conteggi giornalieri delle scansioni per i link permanenti dei biglietti e i totali giornalieri delle stampe, tutti descritti sopra.</li>
     <li>Nessun dato sulla posizione.</li>
     <li>Le tue foto, gli indirizzi dei destinatari e i messaggi non vengono mai inviati allo sviluppatore. Le foto raggiungono un'azienda diversa da Apple solo in un ordine di stampa: le stampe ordinate da una pagina condivisa vanno al partner di stampa, non a noi; un ordine di biglietti stampati passa dal nostro server al partner di stampa, e lo eliminiamo dopo 90 giorni.</li>
     <li>Nessun nostro servizio di IA, e nessun prompt, foto o immagine generata inviati a un servizio del genere. La funzione facoltativa Image Playground è di Apple, si attiva solo quando la scegli e può essere ignorata del tutto.</li>

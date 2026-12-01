@@ -24,14 +24,17 @@
     fr: { missing: 'Page introuvable.', home: 'Accueil PhotoSendr', opening: 'Ouverture du partage…', base: '/fr/' },
     de: { missing: 'Seite nicht gefunden.', home: 'PhotoSendr-Startseite', opening: 'Freigabe wird geöffnet…', base: '/de/' },
     es: { missing: 'Página no encontrada.', home: 'Inicio de PhotoSendr', opening: 'Abriendo el contenido compartido…', base: '/es/' },
-    'pt-BR': { missing: 'Página não encontrada.', home: 'Início do PhotoSendr', opening: 'Abrindo o compartilhamento…', base: '/pt-br/' }
+    'pt-BR': { missing: 'Página não encontrada.', home: 'Início do PhotoSendr', opening: 'Abrindo o compartilhamento…', base: '/pt-br/' },
+    'zh-Hant': { missing: '找不到此頁面。', home: 'PhotoSendr 首頁', opening: '正在開啟分享內容…', base: '/zh-hant/' },
+    vi: { missing: 'Không tìm thấy trang.', home: 'Trang chủ PhotoSendr', opening: 'Đang mở nội dung chia sẻ…', base: '/vi/' }
   };
   function pick(l){
     l = String(l || '').toLowerCase();
     if(l.slice(0, 2) === 'pt') return 'pt-BR';
+    if(l.slice(0, 2) === 'zh') return 'zh-Hant';
     return T[l.slice(0, 2)] ? l.slice(0, 2) : null;
   }
-  var code = pick((location.pathname.match(/^\/(it|fr|de|es|pt-br)\//i) || [])[1])
+  var code = pick((location.pathname.match(/^\/(it|fr|de|es|pt-br|zh-hant|vi)\//i) || [])[1])
     || pick((location.search.match(/[?&]lang=([\w-]+)/) || [])[1]);
   if(!code){
     var prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];

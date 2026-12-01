@@ -22,5 +22,13 @@
  "pt-BR": {
   "language": "Idioma",
   "legalNote": "Esta tradução é fornecida por cortesia. Em caso de diferença entre esta versão e a <a href=\"/{page}\" hreflang=\"en\" lang=\"en\">versão em inglês</a>, prevalece a versão em inglês."
+ },
+ "zh-Hant": {
+  "language": "語言",
+  "legalNote": "本頁是為方便閱讀而提供的翻譯。若此版本與<a href=\"/{page}\" hreflang=\"en\" lang=\"en\">英文版</a>有任何出入，以英文版為準。"
+ },
+ "vi": {
+  "language": "Ngôn ngữ",
+  "legalNote": "Đây là bản dịch để tiện tham khảo. Nếu có khác biệt giữa bản này và <a href=\"/{page}\" hreflang=\"en\" lang=\"en\">bản tiếng Anh</a>, bản tiếng Anh sẽ được ưu tiên áp dụng."
  }
 }

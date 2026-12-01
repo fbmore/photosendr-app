@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PhotoSendr — Ảnh, video và tệp gửi đến những người thân thiết</title>
+<meta name="description" content="Chụp hoặc chọn ảnh, quét giấy tờ thành PDF, thêm video và tệp — chỉnh lại cho gọn rồi gửi đến những người luôn mong nhận: qua email, dưới dạng một tệp PDF duy nhất, một liên kết iCloud tự hết hạn, một tấm thiệp in được kèm mã mở toàn bộ, hoặc ảnh in thật gửi đến tận nhà. Không cần tài khoản, không theo dõi trong ứng dụng.">
+<link rel="icon" type="image/png" href="../logo.png">
+<link rel="apple-touch-icon" href="../logo.png">
+<style>
+  :root{
+    --ink:#ffffff; --muted:rgba(255,255,255,.5); --muted2:rgba(255,255,255,.7);
+    --canvas:#000000; --surface:rgba(255,255,255,.06); --surface2:rgba(255,255,255,.09);
+    --line:rgba(255,255,255,.1); --accent:#2b6acc;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--canvas);color:var(--ink);
+    font-family:ui-rounded,"SF Pro Rounded",-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;
+    line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:var(--ink);text-decoration:none}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+  svg{display:block}
+
+  /* hero */
+  header.hero{text-align:center;padding:96px 24px 72px;
+    background:radial-gradient(52% 40% at 50% 8%,rgba(43,106,204,.12),transparent 70%)}
+  .logo{width:132px;height:132px;margin:0 auto 26px;display:block;animation:floaty 5s ease-in-out infinite;
+    border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+  .logo svg{display:block}
+  .logo noscript img{border-radius:50%}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  h1{font-size:clamp(38px,7vw,64px);font-weight:300;letter-spacing:-.02em;margin:0 0 14px}
+  .tag{font-size:clamp(16px,2.3vw,20px);color:var(--muted2);font-weight:300;max-width:540px;margin:0 auto 30px;white-space:pre-line}
+  .ctarow{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .herovid{width:min(880px,92vw);margin:46px auto 0;display:block;border-radius:20px;
+    border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.7);background:#0b0f16}
+  .cta{display:inline-flex;gap:8px;align-items:center;background:#fff;color:#000;
+    font-weight:600;padding:13px 24px;border-radius:16px;font-size:16px}
+  .cta.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+  /* Apple's black badge: its own body is black with a grey hairline, which is
+     what Apple specifies over a dark background — no extra chrome around it. */
+  .appstore{display:inline-block;margin:30px auto 12px;line-height:0}
+  .appstore img{height:54px;width:auto;display:block}
+  .appstore:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:10px}
+  .storenote{margin:0 auto 24px;font-size:12.5px;font-weight:300;color:var(--muted)}
+
+  /* feature rows */
+  section.feat{padding:60px 0;border-top:1px solid var(--line)}
+  .feat .wrap{display:grid;grid-template-columns:1fr 300px;gap:56px;align-items:center}
+  .feat.flip .wrap{grid-template-columns:300px 1fr}
+  .feat.flip .copy{order:2}
+  .feat h2{font-size:clamp(26px,3.6vw,34px);font-weight:600;letter-spacing:-.01em;margin:0 0 14px;line-height:1.12;text-wrap:balance}
+  .feat p{color:var(--muted2);font-size:17px;font-weight:300;margin:0 0 18px;text-wrap:pretty}
+  .bul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+  .bul li{display:flex;gap:11px;align-items:center;color:var(--muted2);font-size:15px}
+  .bul li svg{width:17px;height:17px;flex:0 0 auto;opacity:.85}
+  @media(max-width:760px){
+    .feat .wrap,.feat.flip .wrap{grid-template-columns:1fr;gap:30px;justify-items:center}
+    .feat.flip .copy{order:0}.feat .copy{text-align:center}
+    .feat .bul{align-items:center}
+  }
+
+  /* phone */
+  .phone{width:288px;height:600px;border-radius:44px;background:#050505;
+    border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.7),inset 0 0 0 5px #000;
+    padding:14px;position:relative}
+  .phone .notch{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:104px;height:24px;background:#000;border-radius:99px;z-index:5}
+  .screen{width:100%;height:100%;border-radius:32px;background:#000;overflow:hidden;position:relative;display:flex;flex-direction:column}
+  .screen .st{display:flex;justify-content:space-between;align-items:center;padding:15px 22px 4px;font-size:12px;color:#fff;font-weight:600}
+  .screen .st svg{width:34px;height:12px;opacity:.9}
+  .screen .body{flex:1;display:flex;flex-direction:column;align-items:center;padding:26px 22px 22px;text-align:center}
+  .obTitle{font-size:21px;font-weight:600;letter-spacing:-.01em;margin:0 0 10px}
+  .obSub{font-size:12.5px;color:var(--muted);font-weight:300;line-height:1.5}
+  .obSub span{display:block}
+
+  /* photo grid mock */
+  .pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;margin-top:26px}
+  .pgrid i{aspect-ratio:1;border-radius:12px;display:block;background:var(--surface);
+    opacity:0;transform:scale(.7);animation:tile 6s ease-in-out infinite}
+  .pgrid i.g1{background:linear-gradient(135deg,#e8d84a,#3fae6d,#4a90d9);animation-delay:0s}
+  .pgrid i.g2{background:linear-gradient(120deg,#e8c94a,#d97fb5,#b58ad9);animation-delay:.3s}
+  .pgrid i.g3{background:linear-gradient(160deg,#8fd94a,#e8a44a,#d95c5c);animation-delay:.6s}
+  .pgrid i.g4{background:linear-gradient(140deg,#4ad9c1,#4a7bd9,#8a5cd9);animation-delay:.9s}
+  .pgrid i.g5{background:linear-gradient(150deg,#d9b04a,#d9634a,#c14ad9);animation-delay:1.2s}
+  .pgrid i.g6{background:linear-gradient(125deg,#4ac1d9,#4ad978,#c1d94a);animation-delay:1.5s}
+  .pgrid i.g7{background:linear-gradient(135deg,#d97fb5,#4a90d9,#3fae6d);animation-delay:2s}
+  .pgrid i.g8{background:linear-gradient(120deg,#8a5cd9,#e8c94a,#4ad9c1);animation-delay:2.3s}
+  .pgrid i.empty{opacity:1;transform:none;animation:none;background:rgba(255,255,255,.03);
+    border:1.5px dashed rgba(255,255,255,.25)}
+  @keyframes tile{0%{opacity:0;transform:scale(.7)}10%,88%{opacity:1;transform:scale(1)}100%{opacity:1;transform:scale(1)}}
+  .sendpill{margin-top:24px;display:inline-flex;gap:8px;align-items:center;background:var(--surface2);
+    border:1px solid var(--line);border-radius:99px;padding:10px 18px;font-size:13px;font-weight:600;color:#fff;
+    opacity:0;animation:pop 6s ease-in-out infinite;animation-delay:2.8s}
+
+  /* pro chip */
+  .prochip{display:inline-block;background:var(--accent);color:#fff;font-size:11px;font-weight:800;
+    letter-spacing:.12em;padding:4px 11px;border-radius:99px;margin-bottom:12px}
+
+  /* video mock */
+  .vidstage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+  .vidcard{width:170px;height:110px;border-radius:16px;background:linear-gradient(135deg,#4ad9c1,#4a7bd9,#8a5cd9);
+    position:relative;display:flex;align-items:center;justify-content:center;animation:floaty 5s ease-in-out infinite}
+  .vidcard .play{width:0;height:0;border-left:20px solid rgba(255,255,255,.95);
+    border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
+  .vidcard .dur{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.45);
+    font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px}
+  .linkpill{display:inline-flex;gap:7px;align-items:center;background:var(--surface2);border:1px solid var(--line);
+    border-radius:99px;padding:9px 16px;font-size:12px;font-weight:600;color:#fff;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .linkpill svg{width:14px;height:14px}
+
+  /* browser frame (laptop view) */
+  .browser{width:100%;max-width:520px;border-radius:14px;border:1px solid var(--line);background:#0a0a0a;
+    box-shadow:0 30px 80px rgba(0,0,0,.7);overflow:hidden;justify-self:center}
+  .browser .bbar{display:flex;align-items:center;gap:10px;padding:10px 14px;
+    background:rgba(255,255,255,.06);border-bottom:1px solid var(--line)}
+  .browser .bdots{display:flex;gap:6px}
+  .browser .bdots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.18);display:block}
+  .browser .burl{flex:1;background:rgba(255,255,255,.07);border-radius:8px;font-size:12px;color:var(--muted2);
+    padding:5px 12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .browser img{width:100%;display:block}
+  .feat.wide .wrap{grid-template-columns:1fr 520px}
+  @media(max-width:900px){.feat.wide .wrap{grid-template-columns:1fr}}
+  .sendpill svg{width:15px;height:15px}
+  @keyframes pop{0%{opacity:0;transform:translateY(6px)}8%,90%{opacity:1;transform:none}100%{opacity:1}}
+
+  /* edit mock */
+  .editstage{flex:1;display:flex;align-items:center;justify-content:center}
+  .editcard{width:150px;height:150px;border-radius:16px;background:linear-gradient(135deg,#e8d84a,#3fae6d,#4a90d9);
+    animation:edits 7s ease-in-out infinite;position:relative}
+  .editcard::after{content:"";position:absolute;inset:16px;border:1.5px solid rgba(255,255,255,.9);border-radius:4px;
+    opacity:0;animation:cropframe 7s ease-in-out infinite}
+  @keyframes edits{
+    0%,18%{transform:rotate(0);filter:grayscale(0)}
+    28%,46%{transform:rotate(90deg);filter:grayscale(0)}
+    56%,74%{transform:rotate(90deg);filter:grayscale(1)}
+    84%,100%{transform:rotate(0);filter:grayscale(0)}}
+  @keyframes cropframe{0%,74%{opacity:0}84%,96%{opacity:1}100%{opacity:0}}
+  .editrow{display:flex;gap:20px;justify-content:center;margin-top:26px}
+  .editrow svg{width:20px;height:20px;opacity:.85}
+
+  /* recipients mock */
+  .imp{display:flex;flex-direction:column;gap:12px;margin-top:26px;width:100%}
+  .imp .row{display:flex;align-items:center;gap:13px;text-align:left;font-size:14px;color:#fff;
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;
+    opacity:0;transform:translateY(10px);animation:up 5.6s ease-in-out infinite}
+  .imp .row svg{width:20px;height:20px;opacity:.92;flex:0 0 auto}
+  .imp .row .n{margin-left:auto;padding-left:10px;color:var(--muted2);font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .imp .row:nth-child(1){animation-delay:0s}.imp .row:nth-child(2){animation-delay:.16s}.imp .row:nth-child(3){animation-delay:.32s}
+  @keyframes up{0%{opacity:0;transform:translateY(10px)}12%,90%{opacity:1;transform:none}100%{opacity:1}}
+  .prefilled{margin-top:22px;display:inline-flex;gap:7px;align-items:center;color:#fff;font-size:13px;font-weight:500;
+    opacity:0;animation:pop 5.6s ease-in-out infinite;animation-delay:.7s}
+  .prefilled svg{width:16px;height:16px}
+
+  /* pdf stack mock */
+  .stackstage{flex:1;display:flex;align-items:center;justify-content:center;position:relative;width:100%}
+  .stack{position:relative;width:120px;height:150px;margin-bottom:44px}
+  .stack i{position:absolute;inset:0;border-radius:12px;display:block;animation:collapse 6s ease-in-out infinite}
+  .stack i:nth-child(1){background:linear-gradient(135deg,#e8d84a,#3fae6d,#4a90d9);--tx:-70px;--rot:-8deg;z-index:3}
+  .stack i:nth-child(2){background:linear-gradient(120deg,#e8c94a,#d97fb5,#b58ad9);--tx:0px;--rot:0deg;z-index:2}
+  .stack i:nth-child(3){background:linear-gradient(160deg,#8fd94a,#e8a44a,#d95c5c);--tx:70px;--rot:8deg;z-index:1}
+  @keyframes collapse{
+    0%,22%{transform:translateX(var(--tx)) rotate(0)}
+    40%,86%{transform:translateX(0) rotate(var(--rot))}
+    100%{transform:translateX(var(--tx)) rotate(0)}}
+  .pdfbadge{position:absolute;bottom:-30px;left:50%;transform:translateX(-50%);z-index:6;
+    background:#fff;color:#000;font-size:13px;font-weight:800;letter-spacing:.06em;padding:6px 14px;border-radius:8px;
+    box-shadow:0 6px 18px rgba(0,0,0,.5);
+    opacity:0;animation:pop 6s ease-in-out infinite;animation-delay:2.5s}
+
+  /* scan mock */
+  .scanstage{flex:1;display:flex;align-items:center;justify-content:center}
+  .scanwrap{position:relative;width:118px;height:150px}
+  .scanpage{width:118px;height:150px;border-radius:10px;background:linear-gradient(180deg,#f4f1ea,#e2ded3);
+    position:relative;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.1)}
+  .scanpage i{position:absolute;left:16px;height:7px;border-radius:4px;background:rgba(0,0,0,.16);display:block}
+  .scanline{position:absolute;left:0;right:0;top:0;height:34px;
+    background:linear-gradient(180deg,rgba(43,106,204,0),rgba(43,106,204,.4),rgba(43,106,204,0));
+    transform:translateY(-40px);animation:scan 6s ease-in-out infinite}
+  @keyframes scan{0%{transform:translateY(-40px)}38%,100%{transform:translateY(190px)}}
+  .scanwrap .pdfbadge{bottom:-14px;left:0;right:0;width:max-content;margin:0 auto;transform:none}
+
+  /* real screenshot gallery */
+  .gallery{padding:72px 0 80px;border-top:1px solid var(--line);text-align:center}
+  .gallery h2{font-size:clamp(26px,3.6vw,34px);font-weight:600;letter-spacing:-.01em;margin:0 0 12px}
+  .gallery p{color:var(--muted2);font-weight:300;line-height:1.65;max-width:560px;margin:0 auto;text-wrap:pretty}
+  .gallery p + p{margin-top:14px}
+  .shots{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin-top:40px}
+  .shotframe{width:220px;border-radius:34px;border:1px solid var(--line);background:#000;padding:8px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+  .shotframe.pad{width:320px;border-radius:24px;align-self:center}
+  .shotframe img{width:100%;display:block;border-radius:26px}
+  /* Prints: two phones, yours and theirs, each with a one-line caption. */
+  .feat.wide .duo{display:flex;gap:20px;justify-content:center;align-items:flex-start}
+  .duo figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px}
+  .duo figcaption{font-size:14px;line-height:1.35;color:var(--muted2);text-align:center;max-width:200px;text-wrap:balance}
+  .duo figcaption strong{display:block;color:#fff;font-weight:600}
+  @media(max-width:520px){
+    .feat.wide .duo{gap:12px}
+    .duo .shotframe{width:calc((100vw - 32px - 12px) / 2);padding:5px;border-radius:24px}
+    .duo .shotframe img{border-radius:19px}
+  }
+
+  /* pricing */
+  .price{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:42px}
+  .price .card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px 30px;min-width:172px;
+    display:flex;flex-direction:column;justify-content:center;gap:6px}
+  .price .card.best{border-color:rgba(255,255,255,.4)}
+  .price .card .amt{font-size:26px;font-weight:700;letter-spacing:-.01em;line-height:1}
+  .price .card .per{color:var(--muted);font-size:13px;font-weight:300;line-height:1.45}
+  .grandnote{margin-top:26px;font-size:13.5px;color:var(--muted)}
+  /* closing CTA */
+  .ctafinal{padding:84px 0 92px;border-top:1px solid var(--line);text-align:center}
+  .ctafinal h2{font-size:clamp(28px,4vw,40px);font-weight:600;letter-spacing:-.01em;margin:0 0 12px}
+  .ctafinal .ctarow{margin-top:30px}
+  .ctafinal .soon{margin:34px auto 0}
+  .ctalinks{margin-top:30px;font-size:14px;color:var(--muted)}
+  .ctalinks a{color:var(--muted2);margin:0 10px}
+
+  /* why-not comparison cards */
+  .whynot{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px;text-align:left}
+  .whynot .card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px 28px}
+  .whynot h3{font-size:17px;font-weight:600;letter-spacing:-.01em;margin:0 0 12px;line-height:1.3}
+  .whynot p{font-size:14.5px;line-height:1.65;color:var(--muted2);font-weight:300;margin:0;max-width:none}
+  .whynot strong{color:var(--ink);font-weight:500}
+  .finedis{margin:30px auto 0;font-size:12px;line-height:1.7;color:var(--muted);max-width:540px}
+  @media(max-width:760px){.whynot{grid-template-columns:1fr;gap:14px}}
+
+  footer{padding:52px 24px 68px;text-align:center;color:var(--muted);border-top:1px solid var(--line);font-size:14px;font-weight:300}
+  footer a{color:var(--muted2);margin:0 10px}
+
+  @media (prefers-reduced-motion: reduce){*{animation:none!important}
+    .pgrid i,.sendpill,.imp .row,.prefilled,.pdfbadge{opacity:1!important;transform:none!important}}
+</style>
+<!-- i18n:head -->
+<!-- Generated by tools/i18n/build.py from the English page; edit the English page, then run it. -->
+<link rel="canonical" href="https://photosendr.com/vi/">
+<link rel="alternate" hreflang="en" href="https://photosendr.com/">
+<link rel="alternate" hreflang="it" href="https://photosendr.com/it/">
+<link rel="alternate" hreflang="fr" href="https://photosendr.com/fr/">
+<link rel="alternate" hreflang="de" href="https://photosendr.com/de/">
+<link rel="alternate" hreflang="es" href="https://photosendr.com/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://photosendr.com/pt-br/">
+<link rel="alternate" hreflang="zh-Hant" href="https://photosendr.com/zh-hant/">
+<link rel="alternate" hreflang="vi" href="https://photosendr.com/vi/">
+<link rel="alternate" hreflang="x-default" href="https://photosendr.com/">
+<meta property="og:title" content="PhotoSendr — Ảnh, video và tệp gửi đến những người thân thiết">
+<meta property="og:description" content="Chụp hoặc chọn ảnh, quét giấy tờ thành PDF, thêm video và tệp — chỉnh lại cho gọn rồi gửi đến những người luôn mong nhận: qua email, dưới dạng một tệp PDF duy nhất, một liên kết iCloud tự hết hạn, một tấm thiệp in được kèm mã mở toàn bộ, hoặc ảnh in thật gửi đến tận nhà. Không cần tài khoản, không theo dõi trong ứng dụng.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://photosendr.com/vi/">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="zh_TW">
+<link rel="stylesheet" href="/i18n.css">
+<script src="/i18n.js"></script>
+<!-- /i18n:head -->
+<!-- Foliàire Analytics: counts visits to these site pages (see privacy.html#website).
+     Never on view.html or frame.html, whose addresses carry private share ids. -->
+<script>window.FOLIAIRE_SITE_ID = 'bc951ceee02811b2be41aeb4';</script>
+<script async src="https://foliairestudio.com/analytics/foliaire.js"></script>
+</head>
+<body>
+
+<!-- inline vector icons (SF-Symbol style, monochrome) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <g id="i-cell"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></g>
+  <g id="i-check"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g id="i-photo"><rect x="3" y="5" width="18" height="14" rx="2.4"/><circle cx="8.5" cy="10" r="1.6"/><path d="M5 18l4.5-4.5L13 17l3-3 3 3"/></g>
+  <g id="i-cam"><rect x="3" y="7" width="18" height="13" rx="2.4"/><path d="M8 7l1.5-3h5L16 7"/><circle cx="12" cy="13" r="3.4"/></g>
+  <g id="i-crop"><path d="M7 3v14h14M3 7h14v14" stroke-linecap="round"/></g>
+  <g id="i-rot"><path d="M5 12a7 7 0 1 0 2-4.9" stroke-linecap="round"/><path d="M7 3v4h4" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g id="i-bw"><circle cx="12" cy="12" r="8.4"/><path d="M12 3.6v16.8A8.4 8.4 0 0 0 12 3.6z" fill="#fff" stroke="none"/></g>
+  <g id="i-mail"><rect x="3" y="5" width="18" height="14" rx="2.4"/><path d="M3.6 6.5L12 13l8.4-6.5"/></g>
+  <g id="i-doc"><path d="M6 3h8l4 4v14H6z" stroke-linejoin="round"/><path d="M14 3v4h4"/></g>
+  <g id="i-send"><path d="M21 3L10 14M21 3l-7 18-3.5-7.5L3 10z" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g id="i-trim"><circle cx="6" cy="6" r="2.4"/><circle cx="6" cy="18" r="2.4"/><path d="M7.8 7.6L21 18M7.8 16.4L21 6" stroke-linecap="round"/></g>
+  <g id="i-mute"><path d="M4 9v6h4l5 4V5L8 9H4z" stroke-linejoin="round"/><path d="M17 9l5 6M22 9l-5 6" stroke-linecap="round"/></g>
+  <g id="i-qr"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><path d="M14 14h3v3h-3zM19 19h2v2h-2zM14 20h2" stroke-linecap="round"/></g>
+  <g id="i-print"><path d="M7 9V3h10v6" stroke-linejoin="round"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 15h10v6H7z" stroke-linejoin="round"/></g>
+</defs></svg>
+
+<!-- HERO -->
+<header class="hero">
+  <!-- i18n:switcher --><nav class="lang" translate="no" aria-label="Ngôn ngữ"><details><summary><svg class="langglobe" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>Tiếng Việt</span></summary><ul><li><a href="/" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="/it/" hreflang="it" lang="it" data-lang="it">Italiano</a></li><li><a href="/fr/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/de/" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="/es/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR" data-lang="pt-BR">Português (Brasil)</a></li><li><a href="/zh-hant/" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-Hant">繁體中文</a></li><li><a href="/vi/" hreflang="vi" lang="vi" data-lang="vi" aria-current="page">Tiếng Việt</a></li></ul></details></nav><!-- /i18n:switcher -->
+  <div class="logo" id="logoAnim" role="img" aria-label="PhotoSendr">
+    <noscript><img src="../logo.png" width="120" height="120" alt="PhotoSendr"></noscript>
+  </div>
+  <h1>PhotoSendr</h1>
+  <p class="tag">Ảnh, video và tệp đến những người thân thiết chỉ với một chạm — qua email, bộ sưu tập web, thiệp hoặc ảnh in.</p>
+  <video class="herovid" autoplay muted loop playsinline preload="metadata" poster="../media/pitch-poster.jpg"
+         aria-label="Đoạn giới thiệu PhotoSendr dài 51 giây, không có tiếng: một lưới được lấp đầy từ camera, thư viện ảnh hoặc Tệp, mỗi nhóm một bộ ảnh, chỉnh sửa nhanh, cắt video, bảng chia sẻ hỏi bạn muốn gửi qua email, xuất bản bộ sưu tập web riêng tư hay tạo thiệp, bộ sưu tập mở trong trình duyệt, và một bưu thiếp in được có mã mở bộ sưu tập đó.">
+    <source src="../media/pitch-hero.mp4" type="video/mp4">
+  </video>
+
+  <a class="appstore" href="https://apps.apple.com/app/id514665066" aria-label="Tải PhotoSendr trên App Store">
+    <img src="../appstore-badge.svg" alt="Tải về trên App Store">
+  </a>
+  <p class="storenote">Cho iPhone và iPad · Gửi miễn phí</p>
+  <div class="ctarow">
+    <a class="cta" href="#tour">Xem giới thiệu</a> <a class="cta ghost" href="support.html">Hỗ trợ</a>
+  </div>
+</header>
+
+<div id="tour"></div>
+
+<!-- 1 · MULTIPLE SLOTS -->
+<section class="feat">
+  <div class="wrap">
+    <div class="copy">
+      <h2>Nhiều ô. Một lần gửi.</h2>
+      <p>Lấp đầy lưới từ camera, thư viện ảnh của bạn hoặc Tệp — cả loạt cùng lúc. Lưới còn trống? Màn hình chào mừng có sẵn một ô lớn và nút chọn nhanh những tấm ảnh mới chụp. Hóa đơn cho kế toán, ảnh công trình cho nhà thầu, ảnh các con cho ông bà — gom lại và gửi đi trong vài giây. Miễn phí ba bộ ảnh, mỗi bộ mười mục; với Pro, lưới lớn dần khi bạn thêm.</p>
+      <ul class="bul">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><use href="#i-cam"/></svg>Chụp liên tiếp — chụm ngón để thu phóng từ 0,5× đến 4×, đèn flash &amp; đổi camera, camera trước cũng thu phóng được</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><use href="#i-photo"/></svg>Hoặc chọn nhiều ảnh từ thư viện cùng lúc</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><use href="#i-check"/></svg>Thêm tệp bất kỳ từ ứng dụng Tệp — hoặc dán từ bảng nhớ tạm</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><use href="#i-cell"/></svg>Kéo để sắp xếp lại — thứ tự ô là thứ tự gửi</li>
+      </ul>
+    </div>
+    <div class="phone"><div class="notch"></div><div class="screen">
+      <div class="st"><span>9:41</span><svg viewBox="0 0 34 12" fill="#fff"><rect x="0" y="3" width="4" height="6" rx="1"/><rect x="6" y="1" width="4" height="10" rx="1"/><rect x="20" y="1" width="12" height="7" rx="2"/></svg></div>
+      <div class="body">
+        <div class="obTitle">Nhiều ô.<br>Một lần gửi.</div>
+        <div class="pgrid">
+          <i class="g1"></i><i class="g2"></i><i class="g3"></i>
+          <i class="g4"></i><i class="g5"></i><i class="g6"></i>
+          <i class="g7"></i><i class="g8"></i><i class="empty"></i>
+        </div>
+        <div class="sendpill"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.7" style="stroke:#fff"><use href="#i-send"/></svg>Chia sẻ 8 ảnh</div>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<!-- 2 · EDIT -->
+<section class="feat flip">
+  <div class="wrap">
+    <div class="phone"><div class="notch"></div><div class="screen">
+      <div class="st"><span>9:41</span><svg viewBox="0 0 34 12" fill="#fff"><rect x="0" y="3" width="4" height="6" rx="1"/><rect x="6" y="1" width="4" height="10" rx="1"/><rect x="20" y="1" width="12" height="7" rx="2"/></svg></div>
+      <div class="body">
+        <div class="obTitle">Chỉnh từng ảnh<br>chỉ với một chạm</div>
+        <div class="obSub"><span>Cắt xén · Xoay · Đen trắng</span><span>Chỉnh sửa nào cũng hoàn tác được bằng một chạm</span></div>
+        <div class="editstage"><div class="editcard"></div></div>
+        <div class="editrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><use href="#i-crop"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><use href="#i-rot"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4"><use href="#i-bw"/></svg>
+        </div>
+      </div>
+    </div></div>
+    <div class="copy">
+      <h2>Chỉnh từng ảnh chỉ với một chạm</h2>
+      <p>Cắt xén theo tỷ lệ Gốc, Vuông hoặc Tự do, kéo khung để đặt lại vị trí ở tỷ lệ nào cũng được. Xoay từng bước 90°. Chuyển sang đen trắng rồi trở lại. Lưu bất kỳ chỉnh sửa nào vào thư viện ảnh của bạn.</p>
+      <ul class="bul">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><use href="#i-crop"/></svg>Cắt xén, xoay, đen trắng</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><use href="#i-check"/></svg>Luôn hoàn tác được bằng một chạm</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · RECIPIENTS -->
+<section class="feat">
+  <div class="wrap">
+    <div class="copy">
+      <h2>Những người thân thiết, lưu một lần</h2>
+      <p>Thiết lập người nhận, chủ đề và lời nhắn chỉ một lần. Mỗi lần gửi đều đã điền sẵn địa chỉ — sửa bất cứ gì trước khi gửi, hoặc lọc xuống chỉ còn một người.</p>
+      <ul class="bul">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><use href="#i-mail"/></svg>Email điền sẵn, lần nào cũng vậy</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><use href="#i-check"/></svg>Gửi qua chính ứng dụng Mail của bạn</li>
+      </ul>
+    </div>
+    <div class="phone"><div class="notch"></div><div class="screen">
+      <div class="st"><span>9:41</span><svg viewBox="0 0 34 12" fill="#fff"><rect x="0" y="3" width="4" height="6" rx="1"/><rect x="6" y="1" width="4" height="10" rx="1"/><rect x="20" y="1" width="12" height="7" rx="2"/></svg></div>
+      <div class="body">
+        <div class="obTitle">Những người thân thiết,<br>lưu một lần</div>
+        <div class="imp">
+          <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><use href="#i-mail"/></svg>grandma@example.com</div>
+          <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><use href="#i-mail"/></svg>bookkeeper@example.com</div>
+          <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><use href="#i-mail"/></svg>team@example.com</div>
+        </div>
+        <div class="prefilled"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><use href="#i-check"/></svg>Chủ đề &amp; lời nhắn điền sẵn</div>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<!-- 4 · PDF -->
+<section class="feat flip">
+  <div class="wrap">
+    <div class="phone"><div class="notch"></div><div class="screen">
+      <div class="st"><span>9:41</span><svg viewBox="0 0 34 12" fill="#fff"><rect x="0" y="3" width="4" height="6" rx="1"/><rect x="6" y="1" width="4" height="10" rx="1"/><rect x="20" y="1" width="12" height="7" rx="2"/></svg></div>
+      <div class="body">
+        <div class="obTitle">Hoặc một tệp PDF gọn gàng</div>
+        <div class="obSub"><span>Bật công tắc PDF và mọi ảnh</span><span>gộp thành một tệp đính kèm duy nhất</span></div>
+        <div class="stackstage">
+          <div class="stack"><i></i><i></i><i></i><span class="pdfbadge">PDF</span></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="copy">
+      <h2>Hoặc một tệp PDF gọn gàng</h2>
+      <p>Có hộp thư cần tệp đính kèm; có hộp thư lại cần một tài liệu duy nhất. Bật một công tắc và PhotoSendr gộp tất cả thành một PDF — lý tưởng cho hóa đơn, biểu mẫu và giấy tờ.</p>
+      <ul class="bul">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><use href="#i-doc"/></svg>Mọi ảnh, một tệp đính kèm</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><use href="#i-check"/></svg>Còn có AirDrop, Tin nhắn &amp; nhiều cách khác</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · SCAN TO PDF -->
+<section class="feat">
+  <div class="wrap">
+    <div class="copy">
+      <h2>Quét giấy tờ thành một PDF</h2>
+      <p>Hướng camera vào hóa đơn, biểu mẫu, hợp đồng — PhotoSendr quét từng trang thành một PDF duy nhất, nằm trong một ô như mọi mục khác. Lật xem các trang ngay trong ứng dụng, và xoay, cắt xén hoặc chuyển đen trắng bất kỳ trang nào trước khi gửi đi.</p>
+      <ul class="bul">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><use href="#i-doc"/></svg>Bao nhiêu trang tùy thích, một tài liệu</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><use href="#i-crop"/></svg>Xoay, cắt xén &amp; đen trắng — theo từng trang</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><use href="#i-check"/></svg>Quét trên thiết bị của bạn, chỉ bạn mới gửi đi</li>
+      </ul>
+    </div>
+    <div class="phone"><div class="notch"></div><div class="screen">
+      <div class="st"><span>9:41</span><svg viewBox="0 0 34 12" fill="#fff"><rect x="0" y="3" width="4" height="6" rx="1"/><rect x="6" y="1" width="4" height="10" rx="1"/><rect x="20" y="1" width="12" height="7" rx="2"/></svg></div>
+      <div class="body">
+        <div class="obTitle">Quét giấy tờ<br>thành một PDF</div>
+        <div class="obSub"><span>Hết trang này đến trang khác, một tài liệu</span><span>Trang nào cũng chỉnh sửa được</span></div>
+        <div class="scanstage">
+          <div class="scanwrap">
+            <div class="scanpage" aria-hidden="true">
+              <i style="top:20px;width:58%"></i><i style="top:36px;width:70%"></i><i style="top:52px;width:64%"></i>
+              <i style="top:76px;width:70%"></i><i style="top:92px;width:52%"></i><i style="top:118px;width:40%"></i>
+              <span class="scanline"></span>
+            </div>
+            <span class="pdfbadge">PDF</span>
+          </div>
+        </div>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<!-- 6 · VIDEOS -->
+<section class="feat flip">
+  <div class="wrap">
+    <div class="copy">
+      <h2>Gửi cả video</h2>
+      <p>Quay bằng camera ngay trong ứng dụng, hoặc thêm từ thư viện — video nằm ở bất kỳ ô nào, ngay cạnh ảnh của bạn. Video đến với người nhận qua liên kết iCloud, được nén để phát trên mọi trình duyệt, không cần ứng dụng. Miễn phí một video 30 giây cho mỗi bộ ảnh; Pro gỡ bỏ giới hạn thời lượng lẫn số lượng.</p>
+      <ul class="bul">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><use href="#i-cam"/></svg>Quay trong ứng dụng hoặc thêm từ thư viện</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><use href="#i-check"/></svg>Nén để phát trên mọi trình duyệt</li>
+      </ul>
+    </div>
+    <div class="phone"><div class="notch"></div><div class="screen">
+      <div class="st"><span>9:41</span><svg viewBox="0 0 34 12" fill="#fff"><rect x="0" y="3" width="4" height="6" rx="1"/><rect x="6" y="1" width="4" height="10" rx="1"/><rect x="20" y="1" width="12" height="7" rx="2"/></svg></div>
+      <div class="body">
+        <div class="obTitle">Gửi cả video</div>
+        <div class="vidstage">
+          <div class="vidcard"><span class="play"></span><span class="dur">0:12</span></div>
+          <div class="linkpill"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><use href="#i-send"/></svg>liên kết icloud · hết hạn sau 7 ngày</div>
+        </div>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<!-- 7 · EDIT VIDEOS -->
+<section class="feat">
+  <div class="wrap">
+    <div class="copy">
+      <h2>Sửa video ngay trong ứng dụng</h2>
+      <p>Cắt đúng đoạn bạn muốn — kéo điểm đầu và điểm cuối, hoặc chạm vào mốc thời gian để nhập thời điểm chính xác — với bản xem trước chính xác đến từng khung hình. Tắt tiếng video bằng một chạm, bật lại cũng dễ như vậy. Xoay không mất dữ liệu, bao nhiêu lần tùy thích — chất lượng giữ nguyên. Chọn bất kỳ khung hình nào làm ảnh bìa video.</p>
+      <ul class="bul">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><use href="#i-trim"/></svg>Cắt, tắt tiếng, xoay — không cần ứng dụng khác</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><use href="#i-check"/></svg>Camera cũng có thu phóng thật 0,5×–4×, đèn flash &amp; đổi camera</li>
+      </ul>
+    </div>
+    <div class="phone"><div class="notch"></div><div class="screen">
+      <div class="st"><span>9:41</span><svg viewBox="0 0 34 12" fill="#fff"><rect x="0" y="3" width="4" height="6" rx="1"/><rect x="6" y="1" width="4" height="10" rx="1"/><rect x="20" y="1" width="12" height="7" rx="2"/></svg></div>
+      <div class="body">
+        <div class="obTitle">Sửa video<br>ngay trong ứng dụng</div>
+        <div class="vidstage">
+          <div class="vidcard"><span class="play"></span><span class="dur">0:12</span></div>
+          <div class="editrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><use href="#i-trim"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><use href="#i-mute"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><use href="#i-rot"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><use href="#i-photo"/></svg>
+          </div>
+        </div>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<!-- 8 · ICLOUD LINK — laptop view -->
+<section class="feat wide">
+  <div class="wrap">
+    <div class="copy">
+      <h2>Chia sẻ liên kết iCloud tự hết hạn</h2>
+      <p>Một chạm là bộ ảnh được tải lên iCloud, nằm sau một địa chỉ không thể đoán ra. Ai cũng mở được trong trình duyệt — không cần ứng dụng, không cần tài khoản — lướt xem toàn màn hình hoặc thảnh thơi xem trình chiếu, và tải tất cả ảnh về một lượt trong một tệp zip; video và PDF được tải về riêng từng tệp. Cho liên kết hết hạn bất cứ lúc nào bạn muốn: liên kết ngừng hoạt động và các bản sao bị xóa khỏi iCloud. Miễn phí một liên kết đang hoạt động (7 ngày); Pro cho bạn bao nhiêu liên kết tùy thích, trong 7, 30 hoặc 90 ngày.</p>
+      <ul class="bul">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><use href="#i-send"/></svg>Mở trên mọi trình duyệt — không cần ứng dụng</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><use href="#i-check"/></svg>Đếm lượt xem · cho hết hạn bất cứ lúc nào</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><use href="#i-doc"/></svg>Tự hết hạn</li>
+      </ul>
+    </div>
+    <div class="browser">
+      <div class="bbar">
+        <div class="bdots"><i></i><i></i><i></i></div>
+        <div class="burl">photosendr.com/v/8f3a…</div>
+      </div>
+      <img src="../shot-viewer.png" alt="Một liên kết PhotoSendr đã chia sẻ mở trong trình duyệt máy tính: lưới ảnh, video, các nút Trình chiếu và Tải về tất cả ảnh" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- 8b · COPY LINK + TRACKING LINKS -->
+<section class="feat">
+  <div class="wrap">
+    <div class="copy">
+      <h2>Sao chép liên kết — hoặc mỗi người một liên kết</h2>
+      <p>Chạm Sao chép liên kết chia sẻ là địa chỉ đã nằm trong bảng nhớ tạm, sẵn sàng dán vào nơi bạn đang gõ dở — nếu bộ ảnh chưa được xuất bản thì sẽ được xuất bản trước. Bạn cũng có thể tạo liên kết cho từng người: cùng một bộ sưu tập ở một địa chỉ hơi khác, được đặt tên riêng tư trên iPhone của bạn, để bạn biết bản của ai đã được mở — và người nhận không bao giờ thấy tên đó.</p>
+      <ul class="bul">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><use href="#i-send"/></svg>Xuất bản trước nếu cần, rồi sao chép</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><use href="#i-check"/></svg>Lượt xem theo từng người, tên chỉ lưu trên điện thoại của bạn</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><use href="#i-doc"/></svg>Một bộ sưu tập, một ngày hết hạn — cho hết hạn một lần là mọi liên kết đều ngừng hoạt động</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><use href="#i-cell"/></svg>Hoặc gửi theo cách khác: AirDrop và Tệp nhận tệp kích thước đầy đủ, Tin nhắn nhận liên kết</li>
+      </ul>
+    </div>
+    <div class="phone"><div class="notch"></div><div class="screen">
+      <div class="st"><span>9:41</span><svg viewBox="0 0 34 12" fill="#fff"><rect x="0" y="3" width="4" height="6" rx="1"/><rect x="6" y="1" width="4" height="10" rx="1"/><rect x="20" y="1" width="12" height="7" rx="2"/></svg></div>
+      <div class="body">
+        <div class="obTitle">Mỗi người một liên kết,<br>một số lượt xem riêng</div>
+        <div class="imp">
+          <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><use href="#i-send"/></svg>Mẹ<span class="n">4 lượt xem</span></div>
+          <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><use href="#i-send"/></svg>Hội đọc sách<span class="n">12 lượt xem</span></div>
+          <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><use href="#i-send"/></svg>Luca<span class="n">chưa có lượt xem</span></div>
+        </div>
+        <div class="prefilled"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><use href="#i-check"/></svg>Đã sao chép liên kết</div>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<!-- 9 · CREATE CARD -->
+<section class="feat flip">
+  <div class="wrap">
+    <div class="copy">
+      <h2>Biến liên kết thành tấm thiệp</h2>
+      <p>Liên kết thì phải gửi cho người đang nhìn vào màn hình. Thiệp là phiên bản bạn có thể trao tận tay. Chọn một thiết kế, chọn ảnh, viết một dòng — PhotoSendr đặt lên đó một mã mở cả bộ sưu tập. Ngang hoặc dọc, một mặt hoặc hai mặt. In tại nhà, đặt một gói thiệp in, hoặc gửi qua email. Tạo thiệp là miễn phí, như mọi cách gửi khác.</p>
+      <ul class="bul">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><use href="#i-photo"/></svg>Mười một thiết kế, ảnh của chính bạn ở mặt trước</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><use href="#i-qr"/></svg>Một mã mở bộ sưu tập, ở mặt sau hoặc mặt trước</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><use href="#i-qr"/></svg>Thiết kế Thực đơn cho bàn và quầy: mã nằm ngay chính giữa</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><use href="#i-print"/></svg>PDF sẵn sàng để in — 6 x 4 hoặc 7 x 5in, có phần tràn lề</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><use href="#i-print"/></svg>Hoặc đặt một gói thiệp in từ 10 đến 100 tấm, gửi đến tận nơi cho bạn (Mỹ)</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><use href="#i-mail"/></svg>Hoặc gửi thiệp qua email, trọn vẹn cả thiết kế</li>
+      </ul>
+    </div>
+    <div class="shotframe"><img src="../shot-card.png" alt="Bước xem trước của Tạo thiệp trên iPhone: một bưu thiếp Happy Holidays màu xanh lá có ảnh ở mặt trước, cùng các nút để gửi qua email hoặc tải về PDF sẵn sàng để in" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- 10 · PRINTS -->
+<section class="feat wide" id="prints">
+  <div class="wrap">
+    <div class="copy">
+      <h2>Ảnh in, cho bạn hoặc cho họ</h2>
+      <p>Chạm Đặt in ảnh và bộ ảnh được chuyển đến xưởng in: chọn ảnh, kích cỡ và bề mặt giấy, thanh toán, rồi ảnh in thật được làm tại một xưởng ở Mỹ và gửi qua bưu điện đến bạn. Hoặc chỉ cần chia sẻ liên kết. Ai mở bộ sưu tập cũng có thể tự đặt in những ảnh mình muốn và tự trả tiền, không cần ứng dụng, không cần tài khoản — chẳng ai phải gom địa chỉ hay tính tiền với nhau về sau.</p>
+      <ul class="bul">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><use href="#i-print"/></svg>4x4, 4x6, 5x7 hoặc 8x10, bóng hoặc mờ</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><use href="#i-check"/></svg>Từ $0.59 mỗi ảnh, cộng $7.99 bưu phí</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><use href="#i-send"/></svg>Ai có liên kết cũng đặt in được, ngay trong trình duyệt</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><use href="#i-mail"/></svg>Gửi đến địa chỉ tại Mỹ · Thanh toán qua Stripe</li>
+      </ul>
+    </div>
+    <div class="duo">
+      <figure>
+        <div class="shotframe"><img src="../shot-print-app.png" alt="Bảng chia sẻ của PhotoSendr trên iPhone, với mục Đặt in ảnh, ảnh in thật gửi qua bưu điện đến bạn, nằm giữa Tạo thiệp và Gửi theo cách khác" loading="lazy"></div>
+        <figcaption><strong>Cho chính bạn</strong>Đặt in ảnh từ bảng chia sẻ</figcaption>
+      </figure>
+      <figure>
+        <div class="shotframe"><img src="../shot-print-web.png" alt="Bảng In ảnh gửi tận nhà của một bộ sưu tập được chia sẻ trong Safari trên iPhone: mười hai ảnh du lịch đã được chọn, kích cỡ từ 4x4 đến 8x10, bóng hoặc mờ, và tổng tiền gồm cả bưu phí" loading="lazy"></div>
+        <figcaption><strong>Cho những người khác</strong>Họ tự đặt in từ liên kết</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- PRO -->
+<section class="gallery">
+  <div class="wrap">
+    <h2>Tiến xa hơn với Pro</h2>
+    <p>Nhiều bộ ảnh cho những phần riêng biệt của cuộc sống — nhà đất, dự án, ông bà — mỗi bộ có ảnh riêng và lần gửi riêng. Thêm vào đó là video đủ thời lượng, lưới mở rộng đến 100 mục, và bao nhiêu liên kết iCloud đang hoạt động tùy thích.</p>
+    <p>Và liên kết thiệp vĩnh viễn: một mã đã in vẫn hoạt động sau khi bộ sưu tập hết hạn, có thể mở bất kỳ trang web nào — thực đơn, cửa hàng, biểu mẫu đăng ký của bạn — và có thể trỏ sang nơi khác bất cứ lúc nào mà không phải in lại. Ứng dụng cho biết mỗi mã đã được quét bao nhiêu lần.</p>
+  </div>
+</section>
+
+<!-- WHY NOT -->
+<section class="gallery">
+  <div class="wrap">
+    <h2>Sao không dùng luôn…?</h2>
+    <p>Hỏi vậy cũng phải. Đây là điểm khác biệt, nói thật lòng.</p>
+    <div class="whynot">
+      <div class="card">
+        <h3>WeTransfer hoặc Dropbox Transfer</h3>
+        <p>Được làm ra cho những lần gửi tệp một lần rồi thôi: lần gửi nào cũng bắt đầu từ con số không, và chẳng danh sách nào nhớ những người bạn hay gửi. PhotoSendr giữ sẵn người nhận, chủ đề và lời nhắn — và khi bạn ngừng chia sẻ một liên kết, các bản sao bị xóa hẳn chứ không chỉ bị ẩn đi.</p>
+      </div>
+      <div class="card">
+        <h3>Google Photos hoặc album iCloud</h3>
+        <p>Liên kết album chia sẻ cứ tồn tại cho đến khi bạn nhớ ra mà tắt, và ai cũng bị thúc tạo tài khoản. Liên kết PhotoSendr tự hết hạn, cho bạn thấy số lượt xem, và cả người gửi lẫn người nhận đều không cần tài khoản.</p>
+      </div>
+      <div class="card">
+        <h3>Trang bộ sưu tập dành cho nhiếp ảnh gia</h3>
+        <p>Pixieset, Pic-Time và các dịch vụ tương tự đều rất hay — và có giá từ khoảng $10 một tháng, vốn được làm ra để khách hàng duyệt ảnh. PhotoSendr Pro có giá $14.99 một năm, hoặc $34.99 trả một lần, cho phần mà hầu hết chúng ta thực sự cần: gửi ảnh đến những người thân thiết.</p>
+      </div>
+    </div>
+    <p class="finedis">Các so sánh phản ánh hiểu biết của chúng tôi về gói miễn phí hoặc gói phổ biến của những sản phẩm này tính đến tháng 8 năm 2026. Tất cả đều là công cụ tốt — và sản phẩm nào cũng có thể thay đổi bất cứ lúc nào, nên hãy xem trang web của họ để biết thông tin mới nhất.</p>
+  </div>
+</section>
+
+<!-- PRIVACY + PRICING -->
+<section class="gallery">
+  <div class="wrap">
+    <h2>Riêng tư ngay từ thiết kế</h2>
+    <p>Không tài khoản, không theo dõi hay phân tích trong ứng dụng. Ảnh nằm trên điện thoại của bạn cho đến khi bạn gửi đi — qua chính ứng dụng Mail hoặc bảng chia sẻ của bạn. Liên kết chia sẻ dùng dung lượng iCloud của ứng dụng, nằm sau một địa chỉ không thể đoán ra, và tự hết hạn hoặc hết hạn ngay khi bạn muốn. Tạo liên kết thì dùng đăng nhập iCloud của chính bạn; người nhận không bao giờ cần tài khoản.</p>
+    <div class="price">
+      <div class="card"><div class="amt">Miễn phí</div><div class="per">3 bộ ảnh · mỗi bộ 10 mục · một liên kết đang hoạt động</div></div>
+      <div class="card best"><div class="amt">$14.99<span style="font-size:14px;font-weight:400">/năm</span></div><div class="per">Pro · 7 ngày dùng thử miễn phí</div></div>
+      <div class="card"><div class="amt">$1.99<span style="font-size:14px;font-weight:400">/tháng</span></div><div class="per">Pro theo tháng</div></div>
+      <div class="card"><div class="amt">$34.99</div><div class="per">Pro trọn đời · trả một lần</div></div>
+    </div>
+    <p class="grandnote">Đã mua PhotoSendr trước bản v5? Cảm ơn bạn — Pro là của bạn, miễn phí, mãi mãi.</p>
+  </div>
+</section>
+
+<!-- CLOSING CTA -->
+<section class="ctafinal">
+  <div class="wrap">
+    <h2>Sẵn sàng khi bạn sẵn sàng.</h2>
+    <p style="color:var(--muted2);font-weight:300;line-height:1.65;max-width:520px;margin:0 auto">Gửi miễn phí ngay từ ngày đầu — Pro dành cho lúc bạn muốn video đủ thời lượng, bộ ảnh không giới hạn và liên kết không giới hạn.</p>
+    <div class="ctarow">
+      <a class="cta" href="#tour">Xem giới thiệu</a> <a class="cta ghost" href="support.html">Có câu hỏi? Hỗ trợ</a>
+    </div>
+  <a class="appstore" style="margin-top:34px" href="https://apps.apple.com/app/id514665066" aria-label="Tải PhotoSendr trên App Store">
+      <img src="../appstore-badge.svg" alt="Tải về trên App Store">
+    </a>
+    <div class="ctalinks">
+      <a href="privacy.html">Quyền riêng tư</a>·<a href="terms.html">Điều khoản</a>·<a href="support.html">Hỗ trợ</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 FRANCESCO BERTOCCI, LLC · PhotoSendr</footer>
+
+<script src="../lottie_light.min.js"></script>
+<script>
+  // Hero logo — the same Lottie animation the app uses, auto-reverse loop.
+  (function(){
+    var box=document.getElementById('logoAnim');
+    if(!box||!window.lottie) return;
+    var anim=lottie.loadAnimation({container:box,renderer:'svg',loop:false,autoplay:true,path:'../logo.json'});
+    anim.addEventListener('DOMLoaded',function(){ anim.setSpeed(0.8); });
+    anim.addEventListener('complete',function(){
+      anim.setDirection(anim.playDirection===1?-1:1);
+      anim.play();
+    });
+  })();
+</script>
+</body>
+</html>

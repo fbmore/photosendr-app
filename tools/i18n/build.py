@@ -40,6 +40,8 @@ LANGS = [
     ("de", "de", "de", "de_DE", "Deutsch"),
     ("es", "es", "es", "es_ES", "Español"),
     ("pt-BR", "pt-br", "pt-BR", "pt_BR", "Português (Brasil)"),
+    ("zh-Hant", "zh-hant", "zh-Hant", "zh_TW", "繁體中文"),
+    ("vi", "vi", "vi", "vi_VN", "Tiếng Việt"),
 ]
 PAGES = ["index.html", "support.html", "privacy.html", "terms.html"]
 LEGAL = {"privacy.html", "terms.html"}

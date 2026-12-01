@@ -4,13 +4,15 @@
 // before the English page paints.
 (function(){
   var KEY = 'ps-lang';
-  var HOMES = { it: '/it/', fr: '/fr/', de: '/de/', es: '/es/', 'pt-BR': '/pt-br/' };
+  var HOMES = { it: '/it/', fr: '/fr/', de: '/de/', es: '/es/', 'pt-BR': '/pt-br/', 'zh-Hant': '/zh-hant/', vi: '/vi/' };
   var SUGGEST = {
     it: { text: 'Questa pagina è disponibile anche in italiano.', go: 'Leggi in italiano', close: 'Chiudi' },
     fr: { text: 'Cette page existe aussi en français.', go: 'Lire en français', close: 'Fermer' },
     de: { text: 'Diese Seite gibt es auch auf Deutsch.', go: 'Auf Deutsch lesen', close: 'Schließen' },
     es: { text: 'Esta página también está en español.', go: 'Leer en español', close: 'Cerrar' },
-    'pt-BR': { text: 'Esta página também está em português.', go: 'Ler em português', close: 'Fechar' }
+    'pt-BR': { text: 'Esta página também está em português.', go: 'Ler em português', close: 'Fechar' },
+    'zh-Hant': { text: '本頁也有繁體中文版。', go: '以繁體中文閱讀', close: '關閉' },
+    vi: { text: 'Trang này cũng có bản tiếng Việt.', go: 'Đọc bằng tiếng Việt', close: 'Đóng' }
   };
   function get(){ try { return localStorage.getItem(KEY); } catch(e){ return null; } }
   function set(v){ try { localStorage.setItem(KEY, v); } catch(e){} }
@@ -32,7 +34,8 @@
       for(var i = 0; i < prefs.length; i++){
         var l = String(prefs[i] || '').toLowerCase();
         if(l.slice(0, 2) === 'en') break;              // English preferred: nothing to suggest
-        var code = l.slice(0, 2) === 'pt' ? 'pt-BR' : l.slice(0, 2);
+        // Any Portuguese gets pt-BR; any Chinese gets Traditional, the only Chinese there is.
+        var code = l.slice(0, 2) === 'pt' ? 'pt-BR' : l.slice(0, 2) === 'zh' ? 'zh-Hant' : l.slice(0, 2);
         if(HOMES[code]){ suggest = code; break; }
       }
     }
