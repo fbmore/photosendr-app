@@ -1,0 +1,107 @@
+/* Topic pages (holiday-cards, photo-frame, share-full-quality, family-album).
+   Same palette and type as index.html; one file so the four pages and their
+   translations stay alike. Generated pages: tools/landing/make.py. */
+:root{
+  --ink:#fff; --muted:rgba(255,255,255,.55); --muted2:rgba(255,255,255,.72);
+  --canvas:#000; --surface:rgba(255,255,255,.06); --line:rgba(255,255,255,.1); --accent:#2b6acc;
+}
+*{box-sizing:border-box}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{margin:0;background:var(--canvas);color:var(--ink);line-height:1.55;
+  font-family:ui-rounded,"SF Pro Rounded",-apple-system,system-ui,"Segoe UI",Roboto,sans-serif}
+a{color:var(--ink)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+/* top bar: back to the home page, language switcher (i18n.css) */
+.topbar{display:flex;justify-content:space-between;align-items:center;padding-top:20px;font-size:14px}
+.topbar nav a{color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;min-height:44px;
+  transition-property:color;transition-duration:.15s;transition-timing-function:ease-out}
+.topbar nav a:hover{color:var(--ink)}
+
+/* hero */
+.hero{text-align:center;padding-top:40px;padding-bottom:40px;
+  background:radial-gradient(50% 60% at 50% 0%,rgba(43,106,204,.14),transparent 70%)}
+.hero .logo{width:64px;height:64px;border-radius:16px;display:block;margin:0 auto 18px;
+  box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.kicker{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted2);font-weight:600;margin:0 0 12px}
+h1{font-size:clamp(34px,6vw,56px);font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:0 auto 16px;
+  max-width:820px;text-wrap:balance}
+.lead{font-size:clamp(17px,2.2vw,20px);color:var(--muted2);font-weight:300;max-width:620px;margin:0 auto;text-wrap:pretty}
+.appstore{display:inline-block;margin:28px auto 10px;line-height:0;border-radius:10px;
+  transition-property:scale;transition-duration:.15s;transition-timing-function:ease-out}
+.appstore:active{scale:.96}
+.appstore img{height:54px;width:auto;display:block}
+.appstore:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.note{margin:0;font-size:13px;color:var(--muted)}
+
+/* screenshots: five across on wide screens, a swipeable row on phones */
+.strip{padding:8px 0 56px}
+.strip ul{list-style:none;margin:0 auto;padding:0 24px;max-width:1040px;
+  display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.strip li{min-width:0}
+.strip img{width:100%;height:auto;display:block;border-radius:22px;
+  outline:1px solid oklch(1 0 0 / .1);outline-offset:-1px;background:#0b0f16}
+@media(max-width:820px){
+  .strip ul{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:8px;
+    scrollbar-width:none}
+  .strip ul::-webkit-scrollbar{display:none}
+  .strip li{flex:0 0 58vw;max-width:260px;scroll-snap-align:center}
+}
+
+/* reasons: cards in two columns */
+.reasons{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;padding:0 0 24px}
+.reasons section{background:var(--surface);border-radius:20px;padding:26px 28px;
+  box-shadow:0 0 0 1px var(--line)}
+.reasons h2{font-size:21px;font-weight:600;letter-spacing:-.01em;line-height:1.25;margin:0 0 10px;text-wrap:balance}
+.reasons p{margin:0;color:var(--muted2);font-size:16px;font-weight:300;text-wrap:pretty}
+@media(max-width:720px){.reasons{grid-template-columns:1fr}}
+
+/* a feature with its own pictures */
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;padding:56px 0;
+  border-top:1px solid var(--line);margin-top:32px}
+.feature h2{font-size:clamp(26px,3.6vw,34px);font-weight:600;letter-spacing:-.01em;line-height:1.15;margin:0 0 14px;text-wrap:balance}
+.feature p{color:var(--muted2);font-size:17px;font-weight:300;margin:0 0 14px;text-wrap:pretty}
+.feature .pics{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.feature .pics img{width:100%;height:auto;display:block;border-radius:22px;
+  outline:1px solid oklch(1 0 0 / .1);outline-offset:-1px;background:#0b0f16}
+@media(max-width:820px){.feature{grid-template-columns:1fr;gap:28px}}
+
+/* questions */
+.faq{padding:48px 0 16px;border-top:1px solid var(--line);margin-top:32px}
+.faq > h2{font-size:clamp(26px,3.6vw,34px);font-weight:600;letter-spacing:-.01em;margin:0 0 18px;text-wrap:balance}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;
+  min-height:56px;padding:12px 0;font-size:17px;font-weight:600;text-wrap:balance}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-weight:300;font-size:24px;line-height:1;color:var(--muted2);flex:0 0 auto;
+  transition-property:rotate;transition-duration:.15s;transition-timing-function:ease-out}
+.faq details[open] summary::after{rotate:45deg}
+.faq summary:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:6px}
+.faq details p{margin:0 0 18px;color:var(--muted2);font-weight:300;font-size:16px;max-width:760px;text-wrap:pretty}
+
+/* the other pages */
+.more{padding:48px 0 8px;border-top:1px solid var(--line);margin-top:32px}
+.more > h2{font-size:21px;font-weight:600;margin:0 0 16px}
+.more ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.more a{display:block;height:100%;text-decoration:none;background:var(--surface);border-radius:16px;padding:18px 20px;
+  box-shadow:0 0 0 1px var(--line);transition-property:background-color;transition-duration:.15s;transition-timing-function:ease-out}
+.more a:hover{background:rgba(255,255,255,.09)}
+.more a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.more strong{display:block;font-weight:600;margin-bottom:4px}
+.more span{display:block;color:var(--muted);font-size:14px;font-weight:300;line-height:1.45}
+@media(max-width:820px){.more ul{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.more ul{grid-template-columns:1fr}}
+
+/* closing */
+.closing{text-align:center;padding:64px 0 40px}
+.closing h2{font-size:clamp(26px,4vw,36px);font-weight:600;letter-spacing:-.01em;margin:0 0 10px;text-wrap:balance}
+.closing p{color:var(--muted2);font-weight:300;max-width:540px;margin:0 auto;text-wrap:pretty}
+
+footer{padding:40px 24px 64px;text-align:center;color:var(--muted);border-top:1px solid var(--line);font-size:14px;font-weight:300}
+footer a{color:var(--muted2);text-decoration:none;margin:0 8px;display:inline-block;padding:12px 0}
+footer a:hover{color:var(--ink)}
+
+@media (prefers-reduced-motion: reduce){
+  .appstore,.faq summary::after,.more a,.topbar nav a{transition:none}
+  .appstore:active{scale:1}
+}

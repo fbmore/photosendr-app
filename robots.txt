@@ -1,0 +1,8 @@
+User-agent: *
+Disallow: /view.html
+Disallow: /frame.html
+Disallow: /v/
+Disallow: /f/
+Disallow: /r/
+
+Sitemap: https://photosendr.com/sitemap.xml

@@ -41,7 +41,8 @@ LANGS = [
     ("es", "es", "es", "es_ES", "Español"),
     ("pt-BR", "pt-br", "pt-BR", "pt_BR", "Português (Brasil)"),
 ]
-PAGES = ["index.html", "support.html", "privacy.html", "terms.html"]
+TOPICS = ["holiday-cards.html", "photo-frame.html", "share-full-quality.html", "family-album.html"]  # tools/landing/make.py
+PAGES = ["index.html", "support.html", "privacy.html", "terms.html"] + TOPICS
 LEGAL = {"privacy.html", "terms.html"}
 
 INLINE = {"a", "strong", "b", "em", "span", "code", "small", "br", "sup", "sub", "abbr"}
@@ -402,6 +403,9 @@ def main():
             for k in dict.fromkeys(bad):
                 report.append("  %s/%s: markup or legal name differs from the English, using English: %s" % (folder, pg, k[:90]))
                 total_missing += 1
+            if pg in TOPICS:
+                # Each language shows its own App Store screenshots.
+                html = html.replace("media/lp/en/", "media/lp/%s/" % code)
             (ROOT / folder / pg).write_text(finish(html, code, pg), "utf-8")
             if missing:
                 total_missing += len(missing)
