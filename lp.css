@@ -38,6 +38,8 @@ h1{font-size:clamp(34px,6vw,56px);font-weight:600;letter-spacing:-.02em;line-hei
 .strip{padding:8px 0 56px}
 .strip ul{list-style:none;margin:0 auto;padding:0 24px;max-width:1040px;
   display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+/* a page with four keeps the same size, centred */
+.strip ul:has(li:nth-child(4):last-child){grid-template-columns:repeat(4,1fr);max-width:841px}
 .strip li{min-width:0}
 .strip img{width:100%;height:auto;display:block;border-radius:22px;
   outline:1px solid oklch(1 0 0 / .1);outline-offset:-1px;background:#0b0f16}

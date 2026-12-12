@@ -89,18 +89,18 @@ PAGES = {
   ]),
  "share-full-quality.html": dict(
   ppid="3e71cc57-cf3b-441a-a06e-3a63be663b85",
-  short="Full-quality sharing", blurb="Photos, videos and files with one link",
-  title="Send full-quality photos and videos with one link — PhotoSendr",
-  desc="Share a whole set of full-resolution photos, videos and files with one link that opens in any browser, with no app or account. Links expire on their own or when you say.",
+  short="One-link sharing", blurb="Photos, videos and files with one link",
+  title="Share photos, videos and files with one link — PhotoSendr",
+  desc="Share a whole set of photos, videos and files with one link that opens in any browser, with no app or account. Links expire on their own or when you say.",
   kicker="Sharing",
-  h1="Full-quality photos and videos, with one link",
-  lead="Share a whole set of photos, videos and files with one link that anyone can open, with no app or account. No blurry copies from a messaging app, and the link expires when you say.",
+  h1="Photos, videos and files, with one link",
+  lead="Share a whole set of photos, videos and files with one link that anyone can open, with no app or account. The link expires when you say.",
   note="Free on iPhone, iPad and Mac · One live link free, more with Pro",
-  shots=("sharing", ["Full quality. Every time.", "Share a whole set in one tap", "Photos, videos and files together",
+  shots=("sharing", ["Share a whole set in one tap", "Photos, videos and files together",
                       "No account needed to open", "Links that expire when you say"]),
   reasons=[
-   ("Full-resolution photos",
-    "Photos go at full resolution, not the squeezed copies a messaging app sends. Everyone can download them one at a time or all at once in a single zip. Videos are prepared to play in any browser."),
+   ("Easy to view and download",
+    "Photos in a link are resized to at most 2,048 pixels on the long side, so they load quickly on any screen. Everyone can download them one at a time or all at once in a single zip. Videos are prepared to play in any browser. To send full-size photos, use AirDrop or Files."),
    ("Photos, videos and files together",
     "Put photos, videos, scanned PDFs and other files in one set, in the order you want, and share them all with one tap."),
    ("Nobody needs an account",
@@ -159,7 +159,7 @@ CLOSING = ("Ready when you are", "PhotoSendr is free to download and free to sen
 SHOT_FILES = {
  "cards": ["cards-1", "cards-2", "cards-3", "cards-4", "cards-5"],
  "frame": ["frame-1", "frame-2", "frame-3", "frame-4", "frame-5"],
- "sharing": ["sharing-1", "sharing-2", "sharing-3", "sharing-4", "sharing-5"],
+ "sharing": ["sharing-2", "sharing-3", "sharing-4", "sharing-5"],
  "gallery": ["gallery-1", "gallery-2", "gallery-3", "gallery-4", "gallery-5"],
 }
 W, H = 560, 1217

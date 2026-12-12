@@ -11,7 +11,7 @@ typeset -A MAP; MAP=(
   cards-4 digital-cards/04-send-people cards-5 digital-cards/05-mycard-back
   cards-print print-at-home/03-home-print cards-people print-at-home/04-people
   frame-1 frame/01-frame frame-2 frame/02-grid frame-3 frame/03-frame-mode frame-4 frame/04-frame-link frame-5 frame/05-share
-  sharing-1 sharing/01-grid sharing-2 sharing/02-share sharing-3 sharing/03-grid-construction sharing-4 sharing/04-gallery-live sharing-5 sharing/05-links
+  sharing-2 sharing/02-share sharing-3 sharing/03-grid-construction sharing-4 sharing/04-gallery-live sharing-5 sharing/05-links
   gallery-1 gallery/01-grid-family gallery-2 gallery/02-gallery-live gallery-3 gallery/03-sets gallery-4 gallery/04-frame gallery-5 gallery/05-people)
 for lang in ${(k)DIR}; do
   mkdir -p $OUT/$lang
