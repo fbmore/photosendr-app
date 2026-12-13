@@ -45,6 +45,9 @@ TOPICS = ["holiday-cards.html", "photo-frame.html", "share-full-quality.html", "
 PAGES = ["index.html", "support.html", "privacy.html", "terms.html"] + TOPICS
 LEGAL = {"privacy.html", "terms.html"}
 
+# The lifetime price stands alone, with no words for the tables to translate.
+LIFETIME = {"it": "34,99 USD", "fr": "34,99 $US", "de": "34,99 $", "es": "34,99 US$", "pt-BR": "US$ 34,99"}
+
 INLINE = {"a", "strong", "b", "em", "span", "code", "small", "br", "sup", "sub", "abbr"}
 VOID = {"br"}
 TRANSLATE_ATTRS = ("alt", "aria-label", "title", "placeholder")
@@ -406,6 +409,10 @@ def main():
             if pg in TOPICS:
                 # Each language shows its own App Store screenshots.
                 html = html.replace("media/lp/en/", "media/lp/%s/" % code)
+            if pg == "index.html":
+                # And the card as the app writes it in that language.
+                html = html.replace("media/home/en/", "media/home/%s/" % code)
+                html = html.replace('<div class="amt">$34.99</div>', '<div class="amt">%s</div>' % LIFETIME[code])
             (ROOT / folder / pg).write_text(finish(html, code, pg), "utf-8")
             if missing:
                 total_missing += len(missing)
