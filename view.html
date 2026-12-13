@@ -97,6 +97,7 @@
   .dl{display:inline-block;margin:0;background:#fff;color:#000;font-weight:600;font-size:14px;
     padding:10px 18px;border-radius:12px;text-decoration:none;border:1px solid transparent;cursor:pointer;
     font-family:inherit;min-height:44px;font-variant-numeric:tabular-nums}
+  a.dl{display:inline-flex;align-items:center}
   .dl.ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}
   .dl[disabled]{opacity:.6;cursor:default}
   .dl:focus-visible{outline:3px solid #fff;outline-offset:2px}
@@ -432,7 +433,7 @@
     viewer:'Photo viewer', close:'Close', prev:'Previous', next:'Next',
     photoOf:'Photo {n} of {total}', videoOf:'Video {n} of {total}', pdfOf:'PDF {n} of {total}, {pages} pages',
     pageOf:'Page {n} of {total}', pdfLoading:'Loading PDF…', pdfError:'Couldn’t display this PDF — use Download to save it',
-    downloadPdf:'Download PDF', downloadAll:'Download all ({n})', downloadAllPhotos:'Download all photos ({n})',
+    downloadPdf:'Download PDF', downloadAll:'Download all ({n})', downloadAllPhotos:'Download all photos ({n})', fullRes:'Full resolution', fullResN:'Full resolution {i} of {n}',
     nPhotos1:'1 photo', nPhotosN:'{n} photos', nPdf1:'1 PDF', nPdfN:'{n} PDFs', and:' and ',
     nVideos1:'1 video', nVideosN:'{n} videos', nFiles1:'1 file', nFilesN:'{n} files', nAudio1:'1 audio clip', nAudioN:'{n} audio clips',
     zipHas:'The zip has {items}.', zipVideo1:'The video is too large to bundle — save it with the Download button under it.',
@@ -500,7 +501,7 @@
       viewer:'Visore foto', close:'Chiudi', prev:'Precedente', next:'Successiva',
       photoOf:'Foto {n} di {total}', videoOf:'Video {n} di {total}', pdfOf:'PDF {n} di {total}, {pages} pagine',
       pageOf:'Pagina {n} di {total}', pdfLoading:'Caricamento PDF…', pdfError:'Impossibile mostrare questo PDF — usa Scarica per salvarlo',
-      downloadPdf:'Scarica PDF', downloadAll:'Scarica tutto ({n})', downloadAllPhotos:'Scarica tutte le foto ({n})',
+      downloadPdf:'Scarica PDF', downloadAll:'Scarica tutto ({n})', downloadAllPhotos:'Scarica tutte le foto ({n})', fullRes:'Piena risoluzione', fullResN:'Piena risoluzione {i} di {n}',
       nPhotos1:'1 foto', nPhotosN:'{n} foto', nPdf1:'1 PDF', nPdfN:'{n} PDF', and:' e ',
       nVideos1:'1 video', nVideosN:'{n} video', nFiles1:'1 file', nFilesN:'{n} file', nAudio1:'1 clip audio', nAudioN:'{n} clip audio',
       zipHas:'Lo zip contiene {items}.', zipVideo1:'Il video è troppo grande per lo zip — salvalo con il pulsante Scarica qui sotto.',
@@ -567,7 +568,7 @@
       viewer:'Visionneuse', close:'Fermer', prev:'Précédent', next:'Suivant',
       photoOf:'Photo {n} sur {total}', videoOf:'Vidéo {n} sur {total}', pdfOf:'PDF {n} sur {total}, {pages} pages',
       pageOf:'Page {n} sur {total}', pdfLoading:'Chargement du PDF…', pdfError:'Impossible d’afficher ce PDF — utilisez Télécharger pour l’enregistrer',
-      downloadPdf:'Télécharger le PDF', downloadAll:'Tout télécharger ({n})', downloadAllPhotos:'Télécharger toutes les photos ({n})',
+      downloadPdf:'Télécharger le PDF', downloadAll:'Tout télécharger ({n})', downloadAllPhotos:'Télécharger toutes les photos ({n})', fullRes:'Pleine résolution', fullResN:'Pleine résolution {i} sur {n}',
       nPhotos1:'1 photo', nPhotosN:'{n} photos', nPdf1:'1 PDF', nPdfN:'{n} PDF', and:' et ',
       nVideos1:'1 vidéo', nVideosN:'{n} vidéos', nFiles1:'1 fichier', nFilesN:'{n} fichiers', nAudio1:'1 clip audio', nAudioN:'{n} clips audio',
       zipHas:'Le zip contient {items}.', zipVideo1:'La vidéo est trop volumineuse pour le zip — enregistrez-la avec le bouton Télécharger en dessous.',
@@ -634,7 +635,7 @@
       viewer:'Fotoanzeige', close:'Schließen', prev:'Zurück', next:'Weiter',
       photoOf:'Foto {n} von {total}', videoOf:'Video {n} von {total}', pdfOf:'PDF {n} von {total}, {pages} Seiten',
       pageOf:'Seite {n} von {total}', pdfLoading:'PDF wird geladen…', pdfError:'Dieses PDF kann nicht angezeigt werden — sichere es über „Laden“',
-      downloadPdf:'PDF laden', downloadAll:'Alle laden ({n})', downloadAllPhotos:'Alle Fotos laden ({n})',
+      downloadPdf:'PDF laden', downloadAll:'Alle laden ({n})', downloadAllPhotos:'Alle Fotos laden ({n})', fullRes:'Volle Auflösung', fullResN:'Volle Auflösung {i} von {n}',
       nPhotos1:'1 Foto', nPhotosN:'{n} Fotos', nPdf1:'1 PDF', nPdfN:'{n} PDFs', and:' und ',
       nVideos1:'1 Video', nVideosN:'{n} Videos', nFiles1:'1 Datei', nFilesN:'{n} Dateien', nAudio1:'1 Audioclip', nAudioN:'{n} Audioclips',
       zipHas:'Das Zip enthält {items}.', zipVideo1:'Das Video ist zu groß fürs Zip — sichere es über den Laden-Button darunter.',
@@ -701,7 +702,7 @@
       viewer:'Visor de fotos', close:'Cerrar', prev:'Anterior', next:'Siguiente',
       photoOf:'Foto {n} de {total}', videoOf:'Vídeo {n} de {total}', pdfOf:'PDF {n} de {total}, {pages} páginas',
       pageOf:'Página {n} de {total}', pdfLoading:'Cargando PDF…', pdfError:'No se puede mostrar este PDF — usa Descargar para guardarlo',
-      downloadPdf:'Descargar PDF', downloadAll:'Descargar todo ({n})', downloadAllPhotos:'Descargar todas las fotos ({n})',
+      downloadPdf:'Descargar PDF', downloadAll:'Descargar todo ({n})', downloadAllPhotos:'Descargar todas las fotos ({n})', fullRes:'Resolución completa', fullResN:'Resolución completa {i} de {n}',
       nPhotos1:'1 foto', nPhotosN:'{n} fotos', nPdf1:'1 PDF', nPdfN:'{n} PDF', and:' y ',
       nVideos1:'1 vídeo', nVideosN:'{n} vídeos', nFiles1:'1 archivo', nFilesN:'{n} archivos', nAudio1:'1 clip de audio', nAudioN:'{n} clips de audio',
       zipHas:'El zip contiene {items}.', zipVideo1:'El vídeo es demasiado grande para el zip — guárdalo con el botón Descargar de debajo.',
@@ -777,7 +778,7 @@
       pdfError:'Não foi possível mostrar este PDF — use Baixar para salvá-lo',
       downloadPdf:'Baixar PDF',
       downloadAll:'Baixar tudo ({n})',
-      downloadAllPhotos:'Baixar todas as fotos ({n})',
+      downloadAllPhotos:'Baixar todas as fotos ({n})', fullRes:'Resolução total', fullResN:'Resolução total {i} de {n}',
       nPhotos1:'1 foto',
       nPhotosN:'{n} fotos',
       nPdf1:'1 PDF',
@@ -1050,7 +1051,7 @@
     var message = cleanText(f.message && f.message.value, 600);
     var senderPhoto = (f.senderPhoto && f.senderPhoto.value && f.senderPhoto.value.downloadURL || '').replace('${f}', 'sender.jpg');
 
-    var photoEntries = [], videoEntries = [], pdfEntries = [], fileEntries = [], audioEntries = [], viewables = [];
+    var photoEntries = [], videoEntries = [], pdfEntries = [], fileEntries = [], audioEntries = [], fullEntries = [], viewables = [];
     var html = '<h1></h1><div class="meta"></div>' +
                ((senderName || message) ? '<div class="from"><span class="avatar" aria-hidden="true"></span><div><div class="fromname"></div><p class="note"></p></div></div>' : '') +
                '<div class="dlrow"></div><div class="grid">';
@@ -1066,6 +1067,9 @@
 
     items.forEach(function(it, i){
       var type = types[i] || 'photo';
+      // The photos at full size, zipped by the app: a button of its own, never
+      // opened by the page (addFullResolution).
+      if(type === 'originals'){ fullEntries.push({ item: it, index: i, name: cleanName(names[i]) || 'photos.zip' }); return; }
       // Anything this build doesn't recognise becomes a downloadable file
       // rather than a broken <img>. Without this a type added by a later app
       // version renders as a dead image on every page already deployed.
@@ -1249,6 +1253,7 @@
       notice.querySelector('.nclose').addEventListener('click', function(){ notice.hidden = true; });
       dlrow.parentNode.insertBefore(notice, dlrow.nextSibling);
     }
+    addFullResolution(dlrow, fullEntries);
     if(photoEntries.length) addPrintButton(dlrow, photoEntries);
     Array.prototype.forEach.call(content.querySelectorAll('.vdl'), function(vbtn){
       vbtn.addEventListener('click', function(){
@@ -2098,6 +2103,45 @@
     } catch(err) {}
   }
 
+  function fileSize(bytes){
+    if(!(bytes > 0)) return '';
+    var units = ['kilobyte', 'megabyte', 'gigabyte'], n = bytes / 1000, u = 0;
+    while(n >= 999.5 && u < 2){ n /= 1000; u++; }
+    try { return new Intl.NumberFormat(LANG, { style: 'unit', unit: units[u], maximumFractionDigits: u === 2 ? 1 : 0 }).format(n); }
+    catch(e){ return (u === 2 ? n.toFixed(1) : Math.round(n)) + ' ' + ['kB', 'MB', 'GB'][u]; }
+  }
+
+  // The full-size photos: a plain link to the zip in iCloud, so the browser
+  // saves it as it arrives. It can be a gigabyte; fetching it into the page
+  // first, as downloadOne does, would run a phone out of memory.
+  function addFullResolution(row, entries){
+    var loadedAt = Date.now();
+    function address(item, name){
+      return (item.downloadURL || (item.value && item.value.downloadURL) || '').replace('${f}', encodeURIComponent(name));
+    }
+    entries.forEach(function(e, k){
+      var a = document.createElement('a');
+      a.className = 'dl ghost';
+      a.href = address(e.item, e.name);
+      a.download = e.name;
+      var size = fileSize(e.item.size || (e.item.value && e.item.value.size));
+      a.textContent = (entries.length === 1 ? STR.fullRes : t('fullResN', { i: k + 1, n: entries.length })) + (size ? ' (' + size + ')' : '');
+      a.addEventListener('click', function(ev){
+        track('downloadAll');
+        // iCloud's addresses stop working after a while: a page left open
+        // asks for a new one first.
+        if(DEMO || Date.now() - loadedAt < 600000) return;
+        ev.preventDefault();
+        fetch(SHARE_API + encodeURIComponent(recordName), { cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(rec){
+          var f = rec.fields || {}, again = f.items && f.items.value && f.items.value[e.index];
+          if(!again || f.itemTypes.value[e.index] !== 'originals') throw new Error('gone');
+          location.href = address(again, e.name);
+        }).catch(function(){ a.textContent = STR.downloadFailed; });
+      });
+      row.appendChild(a);
+    });
+  }
+
   function downloadOne(entry, btn, mime, idleLabel){
     if(!entry || btn.disabled) return;
     track('download');
@@ -2577,6 +2621,11 @@
       items.push({ downloadURL: cv.toDataURL('image/jpeg', 0.8) }); types.push('photo'); demoNames.push('');
     });
     items.push({ downloadURL: 'media/pitch-hero.mp4' }); types.push('video'); demoNames.push('');
+    // ?demo&full: the full-resolution zip a Pro link can carry.
+    if(/[?&]full(=|&|$)/.test(location.search)){
+      items.push({ downloadURL: 'data:application/zip;base64,UEsFBgAAAAAAAAAAAAAAAAAAAAAAAA==', size: 312400000 });
+      types.push('originals'); demoNames.push('Demo share.zip');
+    }
     // Too small for a sharp 4x6, so the print sheet's warning shows.
     var sm = document.createElement('canvas'); sm.width = 640; sm.height = 480;
     var sg = sm.getContext('2d'); sg.fillStyle = '#34495e'; sg.fillRect(0, 0, 640, 480);
