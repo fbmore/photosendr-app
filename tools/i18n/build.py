@@ -412,6 +412,7 @@ def main():
             if pg == "index.html":
                 # And the card as the app writes it in that language.
                 html = html.replace("media/home/en/", "media/home/%s/" % code)
+                html = html.replace("media/cards/en/", "media/cards/%s/" % code)
                 html = html.replace('<div class="amt">$34.99</div>', '<div class="amt">%s</div>' % LIFETIME[code])
             (ROOT / folder / pg).write_text(finish(html, code, pg), "utf-8")
             if missing:

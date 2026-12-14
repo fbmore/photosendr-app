@@ -136,6 +136,28 @@
   .fronts{position:absolute;width:84%;left:0;top:3%;rotate:-3deg}
   .fronts img+img{position:absolute;inset:0;opacity:0}
 
+  /* what a card can be: one at a time, swiped or stepped; the next one shows at the edge */
+  .show{margin:40px 0 0;position:relative}
+  .reel{display:flex;align-items:center;gap:28px;margin:0;padding:8px 0 56px;list-style:none;overflow-x:auto;overscroll-behavior-x:contain;
+    scroll-snap-type:x mandatory;scrollbar-width:none}
+  .reel::-webkit-scrollbar{display:none}
+  .reel:focus-visible{outline:2px solid var(--ink);outline-offset:-2px;border-radius:12px}
+  /* sized from the card's shape (--r, width over height), before its picture loads */
+  .reel li{--w:min(540px,calc(100vw - 72px),calc(min(480px,112vw)*var(--r)));flex:0 0 var(--w);scroll-snap-align:center}
+  .reel li:first-child{margin-inline-start:calc(50% - var(--w)/2)}
+  .reel li:last-child{margin-inline-end:calc(50% - var(--w)/2)}
+  .reel img{display:block;width:100%;height:auto;border-radius:6px;
+    outline:1px solid oklch(1 0 0 / .1);outline-offset:-1px;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+  .step{display:flex;justify-content:center;align-items:center;gap:16px}
+  .step button{width:48px;height:48px;border:0;border-radius:50%;background:var(--surface2);color:var(--ink);display:grid;place-items:center;cursor:pointer;
+    transition-property:scale,background-color,opacity;transition-duration:.15s;transition-timing-function:ease-out}
+  .step button:hover{background:rgba(255,255,255,.16)}
+  .step button:active{scale:.96}
+  .step button:disabled{opacity:.35;cursor:default;background:var(--surface2)}
+  .step button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+  .step output{min-width:56px;font-size:15px;color:var(--muted2);font-variant-numeric:tabular-nums}
+  .step[hidden]{display:none}
+
   /* prints */
   .pile{position:relative;width:100%;max-width:470px;aspect-ratio:330/300}
   .pile img{position:absolute;width:57.6%;height:auto;border:min(10px,2vw) solid #fff;border-radius:4px;box-shadow:0 8px 20px rgba(0,0,0,.45)}
@@ -386,6 +408,29 @@ cartão ou impressões.</p>
   </div>
 </section>
 
+<!-- WHAT A CARD CAN BE -->
+<section class="gallery" id="card-ideas">
+  <div class="wrap">
+    <h2>Veja o que um cartão pode ser</h2>
+    <p>Todos estes cartões foram feitos no PhotoSendr. Com “Organizar à Mão”, parte do Pro no iPad e no Mac, você posiciona cada foto e cada palavra.</p>
+  </div>
+  <div class="show">
+  <ul class="reel" tabindex="0" aria-label="Cartões feitos no PhotoSendr">
+    <li style="--r:0.667"><img src="../media/cards/pt-BR/still.webp" alt="Um cartão com um riacho de montanha emoldurado e, embaixo, uma única palavra bem espaçada" width="640" height="960" loading="lazy" decoding="async"></li>
+    <li style="--r:1.498"><img src="../media/cards/pt-BR/poster.webp" alt="Um cartão de agradecimento: letras pretas grandes no amarelo ao lado de flores magenta" width="960" height="641" loading="lazy" decoding="async"></li>
+    <li style="--r:0.715"><img src="../media/cards/pt-BR/magazine.webp" alt="Um cartão de viagem montado como capa de revista sobre uma cachoeira" width="686" height="960" loading="lazy" decoding="async"></li>
+    <li style="--r:1.498"><img src="../media/cards/pt-BR/poem.webp" alt="Um poema curto em itálico ao lado de uma flor em uma duna" width="960" height="641" loading="lazy" decoding="async"></li>
+    <li style="--r:0.715"><img src="../media/cards/pt-BR/invitation.webp" alt="Um convite de casamento verde-escuro com letras douradas e uma moldura dourada fina" width="686" height="960" loading="lazy" decoding="async"></li>
+    <li style="--r:1.498"><img src="../media/cards/pt-BR/label.webp" alt="A foto de um limoeiro com uma etiqueta de papel inclinada" width="960" height="641" loading="lazy" decoding="async"></li>
+  </ul>
+  <div class="step" hidden>
+    <button type="button" data-step="-1" aria-label="Cartão anterior"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button>
+    <output aria-live="polite">1 / 6</output>
+    <button type="button" data-step="1" aria-label="Próximo cartão"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button>
+  </div>
+  </div>
+</section>
+
 <!-- PRINTS -->
 <section class="feat" id="prints">
   <div class="wrap">
@@ -559,6 +604,34 @@ cartão ou impressões.</p>
       es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); seen.unobserve(e.target); } });
     },{threshold:.25});
     demos.forEach(function(d){ d.classList.add('wait'); seen.observe(d); });
+  })();
+</script>
+<script>
+  // The card slideshow: it swipes by itself; the buttons step it.
+  (function(){
+    var reel=document.querySelector('.reel'), step=document.querySelector('.step');
+    if(!reel||!step) return;
+    var cards=[].slice.call(reel.children), count=step.querySelector('output'), b=step.querySelectorAll('button'), now=0;
+    var calm=matchMedia('(prefers-reduced-motion: reduce)');
+    function middle(c){ return c.offsetLeft+c.offsetWidth/2-reel.clientWidth/2; }
+    function show(){
+      var best=0;
+      cards.forEach(function(c,i){ if(Math.abs(middle(c)-reel.scrollLeft)<Math.abs(middle(cards[best])-reel.scrollLeft)) best=i; });
+      now=best;
+      var text=(now+1)+' / '+cards.length;
+      if(count.textContent!==text) count.textContent=text;
+      b[0].disabled=now===0; b[1].disabled=now===cards.length-1;
+    }
+    function go(by){
+      var to=Math.max(0,Math.min(cards.length-1,now+by));
+      reel.scrollTo({left:middle(cards[to]),behavior:calm.matches?'auto':'smooth'});
+    }
+    b.forEach(function(x){ x.addEventListener('click',function(){ go(+x.dataset.step); }); });
+    reel.addEventListener('keydown',function(e){
+      if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ e.preventDefault(); go(e.key==='ArrowRight'?1:-1); }
+    });
+    var wait; reel.addEventListener('scroll',function(){ clearTimeout(wait); wait=setTimeout(show,60); },{passive:true});
+    addEventListener('resize',show); step.hidden=false; show();
   })();
 </script>
 <script src="../lottie_light.min.js"></script>
