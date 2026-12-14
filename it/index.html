@@ -72,7 +72,7 @@
   .go{margin:0}
   .copy .go{margin:18px 0 0}
   .go a{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:17px;font-weight:600}
-  .go a::after,.ways a::after{content:"";width:8px;height:8px;flex:0 0 auto;border:solid currentColor;border-width:2px 2px 0 0;rotate:45deg;
+  .go a::after{content:"";width:8px;height:8px;flex:0 0 auto;border:solid currentColor;border-width:2px 2px 0 0;rotate:45deg;
     transition-property:translate;transition-duration:.15s;transition-timing-function:ease-out}
   .go a:hover::after{translate:3px 0}
   .go a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
@@ -88,23 +88,37 @@
       radial-gradient(70% 34% at 60% 62%,rgba(150,50,80,.14),transparent 100%)}
   }
 
-  /* ways to share */
-  .fan{display:flex;justify-content:center;margin-bottom:30px}
-  .fan{width:100%}
-  .fan img{width:min(124px,34%);height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:14px;border:4px solid #d9d9d9;box-shadow:0 10px 24px rgba(0,0,0,.45)}
-  .fan img:nth-child(1){rotate:-8deg;translate:12px 6px}
-  .fan img:nth-child(2){position:relative;z-index:1}
-  .fan img:nth-child(3){rotate:8deg;translate:-12px 6px}
-  .ways{list-style:none;margin:0;padding:0;width:100%;max-width:440px;display:grid;gap:8px}
-  .ways a{display:flex;align-items:center;gap:14px;min-height:52px;padding:8px 20px 8px 18px;border-radius:16px;background:var(--surface);
-    box-shadow:inset 0 0 0 1px var(--line);font-size:17px;font-weight:600;line-height:1.3;
-    transition-property:background-color,scale;transition-duration:.15s;transition-timing-function:ease-out}
-  .ways a:hover{background:rgba(255,255,255,.13)}
-  .ways a:active{scale:.98}
-  .ways a:focus-visible{border-radius:16px}
-  .ways div{flex:1;min-width:0}
-  .ways a::after{opacity:.5}
-  .ways a.down::after{rotate:135deg;translate:0 -2px}
+  /* what you make: the gallery first, then a card and prints */
+  .make{list-style:none;margin:0;padding:0;width:100%;max-width:460px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .make li:first-child{grid-column:1/-1}
+  .make a{display:flex;flex-direction:column;height:100%;box-sizing:border-box;padding:12px;border-radius:26px;background:var(--surface);
+    box-shadow:inset 0 0 0 1px var(--line);transition-property:background-color,scale;transition-duration:.15s;transition-timing-function:ease-out}
+  .make a:hover{background:rgba(255,255,255,.13)}
+  .make a:active{scale:.98}
+  .make a:focus-visible{border-radius:26px}
+  .make p{margin:0}
+  .make .name{display:flex;align-items:center;justify-content:center;gap:8px;font-size:17px;font-weight:600;line-height:1.3;text-align:center;text-wrap:balance}
+  .make .name::after{content:"";width:7px;height:7px;flex:0 0 auto;border:solid currentColor;border-width:2px 2px 0 0;rotate:45deg;opacity:.5;
+    transition-property:translate;transition-duration:.15s;transition-timing-function:ease-out}
+  .make a:hover .name::after{translate:3px 0}
+  .make .down .name::after{rotate:135deg;translate:0 -2px}
+  .make .down:hover .name::after{translate:0 1px}
+  .make li:first-child .name{justify-content:space-between;text-align:left;font-size:19px;margin:14px 8px 0 6px}
+  .make .sub{font-size:15px;line-height:1.4;color:var(--muted2);margin:2px 6px 4px}
+  .make .gal{max-width:none;box-sizing:border-box;border-radius:14px;padding:8px;box-shadow:0 10px 26px rgba(0,0,0,.4)}
+  .make .gal .bar{font-size:13px;line-height:1.4;padding:5px;margin-bottom:8px}
+  .make .tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .make .tiles i{border-radius:6px}
+  .make .tiles .play::after{width:34px;height:34px}
+  .make .pic{flex:1;display:grid;place-items:center;padding:8px 0 14px}
+  .make .front{width:80%;height:auto;border-radius:5px;rotate:-4deg;box-shadow:0 8px 20px rgba(0,0,0,.5)}
+  .make .pile{width:72%}
+  .make .pile img{border-width:min(4px,1vw);border-radius:2px;box-shadow:0 3px 9px rgba(0,0,0,.45)}
+  .send{margin:10px 0 0;font-size:15px;line-height:1.35}
+  .send a{display:flex;align-items:center;justify-content:center;gap:9px;min-height:44px;color:var(--muted2)}
+  .send a>div{text-wrap:balance}
+  .send a:hover{color:var(--ink)}
+  .send .ic{width:18px;height:18px}
 
   /* the gallery a link opens */
   .gal{width:100%;max-width:440px;background:#171717;border-radius:24px;padding:14px;box-shadow:var(--lift)}
@@ -152,8 +166,8 @@
   .sets p{position:absolute;z-index:1;left:16px;right:16px;bottom:13px;margin:0;font-weight:600;font-size:17px;line-height:1.25}
 
   /* pictures that build themselves (see the script) */
-  .wait .ways li,.wait .tiles img,.wait .pile img,.wait .sets li{opacity:0}
-  .in .ways li,.in .sets li{animation:rise .45s cubic-bezier(.2,0,0,1) both}
+  .wait .make li,.wait .tiles img,.wait .pile img,.wait .sets li{opacity:0}
+  .in .make li,.in .sets li{animation:rise .45s cubic-bezier(.2,0,0,1) both}
   .in .tiles img{animation:show .45s ease-out both}
   .in .pile img{animation:land .5s cubic-bezier(.2,.8,.2,1) both}
   .in li:nth-child(2),.in i:nth-child(2) img,.in .pile img:nth-child(2){animation-delay:.1s}
@@ -161,7 +175,8 @@
   .in li:nth-child(4),.in i:nth-child(4) img,.in .pile img:nth-child(4){animation-delay:.3s}
   .in li:nth-child(5),.in i:nth-child(5) img,.in .pile img:nth-child(5){animation-delay:.4s}
   .in li:nth-child(6),.in i:nth-child(6) img{animation-delay:.5s}
-  .in li:nth-child(7){animation-delay:.6s}
+  .in .make .tiles img{animation-delay:calc(.25s + var(--n)*.1s)}
+  .in .make .pile img{animation-delay:calc(.5s + var(--n)*.14s)}
   /* four designs, shown twice, resting on the first */
   .in .fronts img+img{animation:turn 11.2s ease-in-out 2 both}
   .in .fronts img:nth-child(2){animation-delay:2.8s}
@@ -258,7 +273,6 @@
   <g id="i-link" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.6"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></g>
   <g id="i-photo" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.4"/><circle cx="8.5" cy="10" r="1.6"/><path d="M5 18l4.5-4.5L13 17l3-3 3 3"/></g>
   <g id="i-cards" stroke-linejoin="round"><path d="M7 7V6.4A2.4 2.4 0 0 1 9.4 4h9.2A2.4 2.4 0 0 1 21 6.4v5.2a2.4 2.4 0 0 1-2.4 2.4H18"/><rect x="3" y="8" width="14" height="11" rx="2.4"/></g>
-  <g id="i-print" stroke-linejoin="round"><path d="M7 9V3h10v6"/><path d="M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v7H7z"/></g>
   <g id="i-tv" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2.4"/><path d="M8.5 20.5h7"/></g>
   <g id="i-share" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14.5V3.5M8.5 7L12 3.5 15.5 7"/><path d="M8 10.5H6.4A1.4 1.4 0 0 0 5 11.9v7.2a1.4 1.4 0 0 0 1.4 1.4h11.2a1.4 1.4 0 0 0 1.4-1.4v-7.2a1.4 1.4 0 0 0-1.4-1.4H16"/></g>
   <g id="i-globe"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></g>
@@ -300,24 +314,30 @@ un biglietto o delle stampe.</p>
   </video>
 </header>
 
-<!-- WAYS TO SHARE -->
+<!-- WHAT YOU MAKE -->
 <section class="feat" id="tour">
   <div class="wrap">
-    <h2>Un set di foto,<br>tanti modi di condividerlo</h2>
+    <h2>Cosa vuoi creare<br>con le tue foto?</h2>
     <div class="demo">
-      <div class="fan" aria-hidden="true"><img src="../media/home/lake-2.webp" alt="" width="840" height="560" loading="lazy" decoding="async"><img src="../media/home/lake-1.webp" alt="" width="840" height="560" loading="lazy" decoding="async"><img src="../media/home/lake-6.webp" alt="" width="840" height="560" loading="lazy" decoding="async"></div>
-      <ul class="ways">
-        <li><a href="#email" class="down"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><use href="#i-mail"/></svg><div>Invia via email</div></a></li>
-        <li><a href="share-full-quality.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><use href="#i-link"/></svg><div>Copia link di condivisione</div></a></li>
-        <li><a href="family-album.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><use href="#i-photo"/></svg><div>Crea una galleria web</div></a></li>
-        <li><a href="holiday-cards.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><use href="#i-cards"/></svg><div>Crea un biglietto</div></a></li>
-        <li><a href="#prints" class="down"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><use href="#i-print"/></svg><div>Ordina stampe</div></a></li>
-        <li><a href="photo-frame.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><use href="#i-tv"/></svg><div>Mostra su un altro schermo</div></a></li>
-        <li><a href="#another" class="down"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><use href="#i-share"/></svg><div>Invia in un altro modo</div></a></li>
+      <ul class="make">
+        <li><a href="share-full-quality.html">
+          <div class="gal" aria-hidden="true"><p class="bar" translate="no">photosendr.com</p><div class="tiles"><i><img src="../media/home/lake-1.webp" alt="" width="840" height="560" style="--n:0" loading="lazy" decoding="async"></i><i><img src="../media/home/lake-2.webp" alt="" width="840" height="560" style="--n:1" loading="lazy" decoding="async"></i><i><img src="../media/home/lake-3.webp" alt="" width="840" height="560" style="--n:2" loading="lazy" decoding="async"></i><i><img src="../media/home/lake-4.webp" alt="" width="840" height="560" style="--n:3" loading="lazy" decoding="async"></i><i class="play"><img src="../media/home/lake-5.webp" alt="" width="840" height="560" style="--n:4" loading="lazy" decoding="async"></i><i><img src="../media/home/lake-6.webp" alt="" width="840" height="560" style="--n:5" loading="lazy" decoding="async"></i></div></div>
+          <p class="name">Una galleria con il suo link</p>
+          <p class="sub">Si apre in qualsiasi browser, senza app</p>
+        </a></li>
+        <li><a href="holiday-cards.html">
+          <div class="pic" aria-hidden="true"><img class="front" src="../media/home/it/holiday-front.webp" alt="" width="800" height="544" loading="lazy" decoding="async"></div>
+          <p class="name">Un biglietto</p>
+        </a></li>
+        <li><a href="#prints" class="down">
+          <div class="pic" aria-hidden="true"><div class="pile"><img src="../media/home/lake-6.webp" alt="" width="840" height="560" style="--n:0" loading="lazy" decoding="async"><img src="../media/home/lake-3.webp" alt="" width="840" height="560" style="--n:1" loading="lazy" decoding="async"><img src="../media/home/lake-4.webp" alt="" width="840" height="560" style="--n:2" loading="lazy" decoding="async"><img src="../media/home/lake-2.webp" alt="" width="840" height="560" style="--n:3" loading="lazy" decoding="async"><img src="../media/home/lake-1.webp" alt="" width="840" height="560" style="--n:4" loading="lazy" decoding="async"></div></div>
+          <p class="name">Stampe</p>
+        </a></li>
       </ul>
+      <div class="send"><a href="#another"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><use href="#i-share"/></svg><div>Condividi via email, Messaggi o altre app</div></a></div>
     </div>
     <div class="copy">
-      <p>Raccogli foto, video e file in un set, poi scegli come inviarlo. Se cambi idea, puoi inviare lo stesso set in un altro modo.</p>
+      <p>Raccogli foto, video e file in un set, poi trasformalo in una galleria, un biglietto o delle stampe. Se cambi idea, dallo stesso set puoi creare altro.</p>
     </div>
   </div>
 </section>
