@@ -101,7 +101,7 @@
   "Free to send from day one — Pro when you want full-length videos, unlimited sets, and links without limits.": "Envoi gratuit dès le premier jour — Pro quand vous voulez des vidéos sans limite de durée, des sets illimités et des liens sans limites.",
   "<a1>Privacy</a1>·<a2>Terms</a2>·<a3>Support</a3>": "<a1>Confidentialité</a1>·<a2>Conditions</a2>·<a3>Assistance</a3>",
   "Ways to use PhotoSendr": "Façons d’utiliser PhotoSendr",
-  "<a1>Holiday cards</a1> <a2>Photo frame</a2> <a3>One-link sharing</a3> <a4>Family album</a4>": "<a1>Cartes de vœux</a1> <a2>Cadre photo</a2> <a3>Partage en un lien</a3> <a4>Album de famille</a4>",
+  "<a1>Holiday cards</a1> <a2>Photo frame</a2> <a3>One-link sharing</a3> <a4>Family album</a4> <a5>Pricing</a5>": "<a1>Cartes de vœux</a1> <a2>Cadre photo</a2> <a3>Partage en un lien</a3> <a4>Album de famille</a4> <a5>Tarifs</a5>",
   "© 2026 FRANCESCO BERTOCCI, LLC · PhotoSendr": "© 2026 FRANCESCO BERTOCCI, LLC · PhotoSendr"
  },
  "support.html": {
@@ -210,7 +210,7 @@
   "To delete several items, select them (hold one, or ⋯ › Select…) and tap <strong>Delete</strong>. To empty the whole set, choose <strong>Delete All</strong> from the ⋯ menu. Photos live only on your device — deleting them in the app removes them from the app's storage. Anything you shared with a link is deleted from iCloud when the link expires or you stop sharing it. Deleting the app removes everything the app stored on the device.": "Pour supprimer plusieurs éléments, sélectionnez-les (maintenez le doigt sur l’un d’eux, ou ⋯ › Sélectionner…) et touchez <strong>Supprimer</strong>. Pour vider tout le set, choisissez <strong>Tout supprimer</strong> dans le menu ⋯. Les photos ne vivent que sur votre appareil — les supprimer dans l’app les retire du stockage de l’app. Tout ce que vous avez partagé par un lien est supprimé d’iCloud quand le lien expire ou que vous arrêtez de le partager. Supprimer l’app efface tout ce qu’elle avait stocké sur l’appareil.",
   "Privacy": "Confidentialité",
   "No accounts, and no tracking or analytics in the app. Photos leave your phone only when you send them, create a share link, order printed cards, or someone orders prints from that link. See our <a1>Privacy Policy</a1>, which also says how these web pages count visits.": "Aucun compte, et aucun suivi ni outil d’analyse dans l’app. Les photos ne quittent votre téléphone que lorsque vous les envoyez, créez un lien de partage, commandez des cartes imprimées, ou que quelqu’un commande des tirages depuis ce lien. Consultez notre <a1>Politique de confidentialité</a1>, qui explique aussi comment ces pages web comptent les visites.",
-  "© 2026 FRANCESCO BERTOCCI, LLC · <a1>PhotoSendr</a1> · <a2>Privacy</a2> · <a3>Terms</a3>": "© 2026 FRANCESCO BERTOCCI, LLC · <a1>PhotoSendr</a1> · <a2>Confidentialité</a2> · <a3>Conditions</a3>"
+  "© 2026 FRANCESCO BERTOCCI, LLC · <a1>PhotoSendr</a1> · <a2>Pricing</a2> · <a3>Privacy</a3> · <a4>Terms</a4>": "© 2026 FRANCESCO BERTOCCI, LLC · <a1>PhotoSendr</a1> · <a2>Tarifs</a2> · <a3>Confidentialité</a3> · <a4>Conditions</a4>"
  },
  "privacy.html": {
   "PhotoSendr — Privacy Policy": "PhotoSendr — Politique de confidentialité",
@@ -325,7 +325,7 @@
   "If this policy changes, the updated version will be posted on this page with a new date above.": "Si cette politique change, la version mise à jour sera publiée sur cette page avec une nouvelle date en haut.",
   "Contact": "Contact",
   "Questions? Email <a1>hello@photosendr.com</a1>.": "Des questions ? Écrivez à <a1>hello@photosendr.com</a1>.",
-  "© 2026 FRANCESCO BERTOCCI, LLC · <a1>PhotoSendr</a1> · <a2>Terms of Use</a2> · <a3>Support</a3>": "© 2026 FRANCESCO BERTOCCI, LLC · <a1>PhotoSendr</a1> · <a2>Conditions d’utilisation</a2> · <a3>Assistance</a3>"
+  "© 2026 FRANCESCO BERTOCCI, LLC · <a1>PhotoSendr</a1> · <a2>Pricing</a2> · <a3>Terms of Use</a3> · <a4>Support</a4>": "© 2026 FRANCESCO BERTOCCI, LLC · <a1>PhotoSendr</a1> · <a2>Tarifs</a2> · <a3>Conditions d’utilisation</a3> · <a4>Assistance</a4>"
  },
  "terms.html": {
   "PhotoSendr — Terms of Use": "PhotoSendr — Conditions d’utilisation",
@@ -393,7 +393,59 @@
   "These terms are governed by the laws of the United States and the state of residence of FRANCESCO BERTOCCI, LLC, without regard to conflict-of-law rules.": "Les présentes conditions sont régies par les lois des États-Unis et de l’État de résidence de FRANCESCO BERTOCCI, LLC, sans égard aux règles de conflit de lois.",
   "Contact": "Contact",
   "Questions? Email <a1>hello@photosendr.com</a1>.": "Des questions ? Écrivez à <a1>hello@photosendr.com</a1>.",
-  "© 2026 FRANCESCO BERTOCCI, LLC · <a1>PhotoSendr</a1> · <a2>Privacy Policy</a2> · <a3>Support</a3>": "© 2026 FRANCESCO BERTOCCI, LLC · <a1>PhotoSendr</a1> · <a2>Politique de confidentialité</a2> · <a3>Assistance</a3>"
+  "© 2026 FRANCESCO BERTOCCI, LLC · <a1>PhotoSendr</a1> · <a2>Pricing</a2> · <a3>Privacy Policy</a3> · <a4>Support</a4>": "© 2026 FRANCESCO BERTOCCI, LLC · <a1>PhotoSendr</a1> · <a2>Tarifs</a2> · <a3>Politique de confidentialité</a3> · <a4>Assistance</a4>"
+ },
+ "pricing.html": {
+  "Pricing — PhotoSendr": "Tarifs — PhotoSendr",
+  "PhotoSendr is free to use and never expires. Pro is $1.99 a month, $14.99 a year or $34.99 once, and removes the limits. Prints and printed cards are paid per order.": "PhotoSendr est gratuit et n’expire jamais. Pro coûte 1,99 $US par mois, 14,99 $US par an ou 34,99 $US une seule fois, et lève les limites. Les tirages et les cartes imprimées se paient à la commande.",
+  "← PhotoSendr": "← PhotoSendr",
+  "Pricing": "Tarifs",
+  "Free to use. Pro removes the limits.": "Gratuit à utiliser. Pro lève les limites.",
+  "PhotoSendr is free to download and use, and the free version never expires: no time limit and no card needed. People who receive a link pay nothing and don’t need the app.": "PhotoSendr se télécharge et s’utilise gratuitement, et la version gratuite n’expire jamais : aucune limite de durée, aucune carte bancaire. Les personnes qui reçoivent un lien ne paient rien et n’ont pas besoin de l’app.",
+  "Pro Monthly": "Pro mensuel",
+  "$1.99<small>per month</small>": "1,99 $US<small>par mois</small>",
+  "Cancel any time.": "Résiliable à tout moment.",
+  "Pro Yearly": "Pro annuel",
+  "$14.99<small>per year</small>": "14,99 $US<small>par an</small>",
+  "1 week free for first-time subscribers. Cancel during the week and you keep the free version.": "1 semaine gratuite pour les nouveaux abonnés. Si vous résiliez pendant la semaine, vous gardez la version gratuite.",
+  "Pro Lifetime": "Pro à vie",
+  "$34.99<small>once</small>": "34,99 $US<small>une fois</small>",
+  "Paid once, keeps Pro for good.": "Un seul paiement, Pro pour toujours.",
+  "US prices. Other countries pay Apple’s local price for the same tier. Apple bills the purchase, and a subscription is cancelled in the Apple Account settings. One purchase unlocks Pro on iPhone, iPad and Mac with the same Apple Account.": "Prix aux États-Unis. Dans les autres pays, c’est le prix local d’Apple pour le même palier. Apple facture l’achat, et un abonnement se résilie dans les réglages du compte Apple. Un seul achat débloque Pro sur iPhone, iPad et Mac avec le même compte Apple.",
+  "Download PhotoSendr on the App Store": "Télécharger PhotoSendr dans l’App Store",
+  "Download on the App Store": "Télécharger dans l’App Store",
+  "What Free allows and what Pro adds": "Ce que permet la version gratuite et ce qu’ajoute Pro",
+  "The free plan covers sharing a few photos with family. Pro is for people who share often, share a lot at once, or want their links to last.": "La version gratuite suffit pour partager quelques photos en famille. Pro est pour ceux qui partagent souvent, beaucoup à la fois, ou veulent des liens qui durent.",
+  "<span></span><span>Free</span><span>Pro</span>": "<span></span><span>Gratuit</span><span>Pro</span>",
+  "<span>Sets</span><span>Up to 3</span><span>Unlimited</span>": "<span>Sets</span><span>Jusqu’à 3</span><span>Illimités</span>",
+  "<span>Items in a set</span><span>Up to 20</span><span>Up to 150</span>": "<span>Éléments par set</span><span>Jusqu’à 20</span><span>Jusqu’à 150</span>",
+  "<span>Videos</span><span>1 per set, up to 30 seconds</span><span>Any number, any length</span>": "<span>Vidéos</span><span>1 par set, jusqu’à 30 secondes</span><span>Autant que vous voulez, de toute durée</span>",
+  "<span>Live share links</span><span>1 at a time</span><span>Unlimited</span>": "<span>Liens de partage actifs</span><span>1 à la fois</span><span>Illimités</span>",
+  "<span>New links</span><span>5 in any 30 days</span><span>Unlimited</span>": "<span>Nouveaux liens</span><span>5 sur 30 jours</span><span>Illimités</span>",
+  "<span>How long a link lasts</span><span>7 days</span><span>7, 30 or 90 days</span>": "<span>Durée d’un lien</span><span>7 jours</span><span>7, 30 ou 90 jours</span>",
+  "<span>Size of a link</span><span>Up to 250 MB</span><span>No cap</span>": "<span>Taille d’un lien</span><span>Jusqu’à 250 Mo</span><span>Aucune limite</span>",
+  "<span>Update or extend a link, same address</span><span>No</span><span>Yes</span>": "<span>Mettre à jour ou prolonger un lien, même adresse</span><span>Non</span><span>Oui</span>",
+  "<span>Link stats</span><span>View count</span><span>Views per day, downloads, saves, prints</span>": "<span>Statistiques des liens</span><span>Nombre de vues</span><span>Vues par jour, téléchargements, enregistrements, tirages</span>",
+  "<span>Full-resolution download (zip)</span><span>No</span><span>Optional on any link</span>": "<span>Téléchargement en pleine résolution (zip)</span><span>Non</span><span>En option sur chaque lien</span>",
+  "<span>PhotoSendr logo on shared pages</span><span>Shown</span><span>None</span>": "<span>Logo PhotoSendr sur les pages partagées</span><span>Affiché</span><span>Aucun</span>",
+  "<span>Arrange cards by hand (iPad, Mac)</span><span>No</span><span>Yes</span>": "<span>Disposer les cartes à la main (iPad, Mac)</span><span>Non</span><span>Oui</span>",
+  "Prints and printed cards": "Tirages et cartes imprimées",
+  "Paid per order at checkout in the app, whether or not you have Pro. US addresses only.": "Payés à la commande, au moment du paiement dans l’app, avec ou sans Pro. Adresses aux États-Unis uniquement.",
+  "Photo prints": "Tirages photo",
+  "Prints mailed to any US address.": "Tirages envoyés à toute adresse aux États-Unis.",
+  "4×6 or 4×4: $0.59 a print": "4×6 ou 4×4 : 0,59 $US le tirage",
+  "5×7: $1.49 a print": "5×7 : 1,49 $US le tirage",
+  "8×10: $4.99 a print": "8×10 : 4,99 $US le tirage",
+  "$7.99 shipping per order": "7,99 $US de livraison par commande",
+  "Printed cards": "Cartes imprimées",
+  "Your card design on matte or gloss card.": "Votre carte sur papier mat ou brillant.",
+  "6×4: $19.99 for 10, $34.99 for 20, $74.99 for 50, $144.99 for 100": "6×4 : 19,99 $US les 10, 34,99 $US les 20, 74,99 $US les 50, 144,99 $US les 100",
+  "7×5: $22.99 for 10, $39.99 for 20, $89.99 for 50, $169.99 for 100": "7×5 : 22,99 $US les 10, 39,99 $US les 20, 89,99 $US les 50, 169,99 $US les 100",
+  "$6.99 shipping per order": "6,99 $US de livraison par commande",
+  "Sales tax is added at checkout where it applies. Printing at home on your own printer is free for everyone.": "La taxe de vente est ajoutée au paiement là où elle s’applique. Imprimer chez vous sur votre imprimante est gratuit pour tous.",
+  "Ready when you are": "Quand vous voulez",
+  "PhotoSendr is free to download and free to send from. Pro is there when you want more.": "PhotoSendr est gratuit à télécharger et gratuit pour envoyer. Pro est là quand vous voulez plus.",
+  "© 2026 FRANCESCO BERTOCCI, LLC · PhotoSendr<br> <a1>Pricing</a1> <a2>Privacy</a2> <a3>Terms</a3> <a4>Support</a4>": "© 2026 FRANCESCO BERTOCCI, LLC · PhotoSendr<br> <a1>Tarifs</a1> <a2>Confidentialité</a2> <a3>Conditions</a3> <a4>Assistance</a4>"
  },
  "holiday-cards.html": {
   "Photo Christmas cards to email or print at home — PhotoSendr": "Cartes de Noël avec vos photos, à envoyer par e-mail ou imprimer chez vous — PhotoSendr",
@@ -439,7 +491,7 @@
   "<strong>PhotoSendr</strong><span>Everything the app does</span>": "<strong>PhotoSendr</strong><span>Tout ce que fait l’app</span>",
   "Ready when you are": "Quand vous voulez",
   "PhotoSendr is free to download and free to send from. Pro is there when you want more.": "PhotoSendr est gratuit à télécharger et gratuit pour envoyer. Pro est là quand vous voulez plus.",
-  "© 2026 FRANCESCO BERTOCCI, LLC · PhotoSendr<br> <a1>Privacy</a1> <a2>Terms</a2> <a3>Support</a3>": "© 2026 FRANCESCO BERTOCCI, LLC · PhotoSendr<br> <a1>Confidentialité</a1> <a2>Conditions</a2> <a3>Assistance</a3>"
+  "© 2026 FRANCESCO BERTOCCI, LLC · PhotoSendr<br> <a1>Pricing</a1> <a2>Privacy</a2> <a3>Terms</a3> <a4>Support</a4>": "© 2026 FRANCESCO BERTOCCI, LLC · PhotoSendr<br> <a1>Tarifs</a1> <a2>Confidentialité</a2> <a3>Conditions</a3> <a4>Assistance</a4>"
  },
  "photo-frame.html": {
   "Turn an old iPad into a digital photo frame — PhotoSendr": "Transformez un vieil iPad en cadre photo numérique — PhotoSendr",
@@ -479,7 +531,7 @@
   "<strong>PhotoSendr</strong><span>Everything the app does</span>": "<strong>PhotoSendr</strong><span>Tout ce que fait l’app</span>",
   "Ready when you are": "Quand vous voulez",
   "PhotoSendr is free to download and free to send from. Pro is there when you want more.": "PhotoSendr est gratuit à télécharger et gratuit pour envoyer. Pro est là quand vous voulez plus.",
-  "© 2026 FRANCESCO BERTOCCI, LLC · PhotoSendr<br> <a1>Privacy</a1> <a2>Terms</a2> <a3>Support</a3>": "© 2026 FRANCESCO BERTOCCI, LLC · PhotoSendr<br> <a1>Confidentialité</a1> <a2>Conditions</a2> <a3>Assistance</a3>"
+  "© 2026 FRANCESCO BERTOCCI, LLC · PhotoSendr<br> <a1>Pricing</a1> <a2>Privacy</a2> <a3>Terms</a3> <a4>Support</a4>": "© 2026 FRANCESCO BERTOCCI, LLC · PhotoSendr<br> <a1>Tarifs</a1> <a2>Confidentialité</a2> <a3>Conditions</a3> <a4>Assistance</a4>"
  },
  "share-full-quality.html": {
   "Share photos, videos and files with one link — PhotoSendr": "Partagez photos, vidéos et fichiers avec un seul lien — PhotoSendr",
@@ -518,7 +570,7 @@
   "<strong>PhotoSendr</strong><span>Everything the app does</span>": "<strong>PhotoSendr</strong><span>Tout ce que fait l’app</span>",
   "Ready when you are": "Quand vous voulez",
   "PhotoSendr is free to download and free to send from. Pro is there when you want more.": "PhotoSendr est gratuit à télécharger et gratuit pour envoyer. Pro est là quand vous voulez plus.",
-  "© 2026 FRANCESCO BERTOCCI, LLC · PhotoSendr<br> <a1>Privacy</a1> <a2>Terms</a2> <a3>Support</a3>": "© 2026 FRANCESCO BERTOCCI, LLC · PhotoSendr<br> <a1>Confidentialité</a1> <a2>Conditions</a2> <a3>Assistance</a3>"
+  "© 2026 FRANCESCO BERTOCCI, LLC · PhotoSendr<br> <a1>Pricing</a1> <a2>Privacy</a2> <a3>Terms</a3> <a4>Support</a4>": "© 2026 FRANCESCO BERTOCCI, LLC · PhotoSendr<br> <a1>Tarifs</a1> <a2>Confidentialité</a2> <a3>Conditions</a3> <a4>Assistance</a4>"
  },
  "family-album.html": {
   "A private family photo album shared with one link — PhotoSendr": "Un album photo de famille privé, partagé avec un seul lien — PhotoSendr",
@@ -556,7 +608,7 @@
   "<strong>PhotoSendr</strong><span>Everything the app does</span>": "<strong>PhotoSendr</strong><span>Tout ce que fait l’app</span>",
   "Ready when you are": "Quand vous voulez",
   "PhotoSendr is free to download and free to send from. Pro is there when you want more.": "PhotoSendr est gratuit à télécharger et gratuit pour envoyer. Pro est là quand vous voulez plus.",
-  "© 2026 FRANCESCO BERTOCCI, LLC · PhotoSendr<br> <a1>Privacy</a1> <a2>Terms</a2> <a3>Support</a3>": "© 2026 FRANCESCO BERTOCCI, LLC · PhotoSendr<br> <a1>Confidentialité</a1> <a2>Conditions</a2> <a3>Assistance</a3>"
+  "© 2026 FRANCESCO BERTOCCI, LLC · PhotoSendr<br> <a1>Pricing</a1> <a2>Privacy</a2> <a3>Terms</a3> <a4>Support</a4>": "© 2026 FRANCESCO BERTOCCI, LLC · PhotoSendr<br> <a1>Tarifs</a1> <a2>Confidentialité</a2> <a3>Conditions</a3> <a4>Assistance</a4>"
  },
  "_stale": {
   "One tap uploads your set to iCloud behind an unguessable address. Anyone can open it in a browser — no app, no account — flip through full-screen or sit back for a slideshow, and take the photos in one go as a single zip; videos and PDFs come down on their own. Expire the link whenever you like: it stops working and the copies are deleted from iCloud. One live link (7 days) is free; Pro gives you as many as you like, for 7, 30 or 90 days.": "Un geste suffit pour envoyer votre set sur iCloud, derrière une adresse impossible à deviner. Tout le monde peut l’ouvrir dans un navigateur — sans app, sans compte — le parcourir en plein écran ou se laisser porter par un diaporama, et récupérer toutes les photos d’un coup dans un seul fichier zip ; les vidéos et les PDF se téléchargent à part. Faites expirer le lien quand vous voulez : il cesse de fonctionner et les copies sont supprimées d’iCloud. Un lien actif (7 jours) est gratuit ; Pro vous en donne autant que vous voulez, pour 7, 30 ou 90 jours.",
@@ -676,6 +728,13 @@
   "Send another way": "Envoyer autrement",
   "Gather photos, videos and files into a set, then choose how it goes out. Change your mind later and send the same set another way.": "Réunissez photos, vidéos et fichiers dans un set, puis choisissez comment l’envoyer. Vous changez d’avis ? Envoyez le même set autrement.",
   "<strong>AI assistants on the Mac (off unless you turn it on).</strong> In PhotoSendr for Mac, Settings › AI Assistants lets an AI assistant app on the same Mac, such as Claude, list, make and fill your sets and share one as a link. PhotoSendr only accepts these connections from your own Mac, needs the access key shown in that screen, can add files only from folders you pick, and asks you before it shares or deletes anything. Nothing passes through us. What the assistant reads (set names, item names, links) goes to that assistant, under its own privacy policy, as anything you ask it would.": "<strong>Assistants IA sur le Mac (désactivés sauf si vous les activez).</strong> Dans PhotoSendr pour Mac, Réglages › Assistants IA permet à une app d’assistant IA installée sur le même Mac, comme Claude, de lister, créer et remplir vos sets et d’en partager un sous forme de lien. PhotoSendr n’accepte ces connexions que depuis votre propre Mac, exige la clé d’accès affichée dans cet écran, ne peut ajouter des fichiers que depuis les dossiers que vous choisissez, et vous demande votre accord avant de partager ou de supprimer quoi que ce soit. Rien ne passe par nous. Ce que l’assistant lit (noms des sets, noms des éléments, liens) est transmis à cet assistant, selon sa propre politique de confidentialité, comme tout ce que vous lui demandez.",
-  "<strong>Photo library (read, optional)</strong> — used for two things: the new-set welcome screen can show your three latest shots on its quick-pick button, and Frame Mode can play the Photos albums you choose (Favorites, your albums, or shared albums you've joined). Album photos are read on your device and copied at screen size into the app's own storage for the frame; they are never uploaded. Declining just shows an icon instead and leaves albums out of Frame Mode. Picking photos itself still needs no access.": "<strong>Photothèque (lecture, facultative)</strong> — utilisée pour deux choses : l’écran d’accueil d’un nouveau set peut afficher vos trois dernières photos sur son bouton de sélection rapide, et le mode cadre peut afficher les albums Photos que vous choisissez (Favoris, vos albums ou les albums partagés que vous avez rejoints). Les photos des albums sont lues sur votre appareil et copiées à la taille de l’écran dans le stockage propre à l’app pour le cadre ; elles ne sont jamais envoyées en ligne. Si vous refusez, une icône s’affiche simplement à la place et les albums sont exclus du mode cadre. Le choix des photos lui-même ne nécessite toujours aucun accès."
+  "<strong>Photo library (read, optional)</strong> — used for two things: the new-set welcome screen can show your three latest shots on its quick-pick button, and Frame Mode can play the Photos albums you choose (Favorites, your albums, or shared albums you've joined). Album photos are read on your device and copied at screen size into the app's own storage for the frame; they are never uploaded. Declining just shows an icon instead and leaves albums out of Frame Mode. Picking photos itself still needs no access.": "<strong>Photothèque (lecture, facultative)</strong> — utilisée pour deux choses : l’écran d’accueil d’un nouveau set peut afficher vos trois dernières photos sur son bouton de sélection rapide, et le mode cadre peut afficher les albums Photos que vous choisissez (Favoris, vos albums ou les albums partagés que vous avez rejoints). Les photos des albums sont lues sur votre appareil et copiées à la taille de l’écran dans le stockage propre à l’app pour le cadre ; elles ne sont jamais envoyées en ligne. Si vous refusez, une icône s’affiche simplement à la place et les albums sont exclus du mode cadre. Le choix des photos lui-même ne nécessite toujours aucun accès.",
+  "<a1>Holiday cards</a1> <a2>Photo frame</a2> <a3>One-link sharing</a3> <a4>Family album</a4>": "<a1>Cartes de vœux</a1> <a2>Cadre photo</a2> <a3>Partage en un lien</a3> <a4>Album de famille</a4>",
+  "© 2026 FRANCESCO BERTOCCI, LLC · <a1>PhotoSendr</a1> · <a2>Privacy</a2> · <a3>Terms</a3>": "© 2026 FRANCESCO BERTOCCI, LLC · <a1>PhotoSendr</a1> · <a2>Confidentialité</a2> · <a3>Conditions</a3>",
+  "© 2026 FRANCESCO BERTOCCI, LLC · <a1>PhotoSendr</a1> · <a2>Terms of Use</a2> · <a3>Support</a3>": "© 2026 FRANCESCO BERTOCCI, LLC · <a1>PhotoSendr</a1> · <a2>Conditions d’utilisation</a2> · <a3>Assistance</a3>",
+  "© 2026 FRANCESCO BERTOCCI, LLC · <a1>PhotoSendr</a1> · <a2>Privacy Policy</a2> · <a3>Support</a3>": "© 2026 FRANCESCO BERTOCCI, LLC · <a1>PhotoSendr</a1> · <a2>Politique de confidentialité</a2> · <a3>Assistance</a3>",
+  "© 2026 FRANCESCO BERTOCCI, LLC · PhotoSendr<br> <a1>Privacy</a1> <a2>Terms</a2> <a3>Support</a3>": "© 2026 FRANCESCO BERTOCCI, LLC · PhotoSendr<br> <a1>Confidentialité</a1> <a2>Conditions</a2> <a3>Assistance</a3>",
+  "$1.99<small> / month</small>": "1,99 $US<small> / mois</small>",
+  "$14.99<small> / year</small>": "14,99 $US<small> / an</small>"
  }
 }

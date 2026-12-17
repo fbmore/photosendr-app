@@ -42,7 +42,7 @@ LANGS = [
     ("pt-BR", "pt-br", "pt-BR", "pt_BR", "Português (Brasil)"),
 ]
 TOPICS = ["holiday-cards.html", "photo-frame.html", "share-full-quality.html", "family-album.html"]  # tools/landing/make.py
-PAGES = ["index.html", "support.html", "privacy.html", "terms.html"] + TOPICS
+PAGES = ["index.html", "support.html", "privacy.html", "terms.html", "pricing.html"] + TOPICS
 LEGAL = {"privacy.html", "terms.html"}
 
 # The lifetime price stands alone, with no words for the tables to translate.

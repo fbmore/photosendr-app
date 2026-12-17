@@ -258,7 +258,7 @@ def page(slug, p):
 
 <footer>
   © 2026 FRANCESCO BERTOCCI, LLC · PhotoSendr<br>
-  <a href="privacy.html">Privacy</a> <a href="terms.html">Terms</a> <a href="support.html">Support</a>
+  <a href="pricing.html">Pricing</a> <a href="privacy.html">Privacy</a> <a href="terms.html">Terms</a> <a href="support.html">Support</a>
 </footer>
 </body>
 </html>
