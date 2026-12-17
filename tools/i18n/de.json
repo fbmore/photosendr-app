@@ -427,7 +427,7 @@
   "<span>Update or extend a link, same address</span><span>No</span><span>Yes</span>": "<span>Link aktualisieren oder verlängern, gleiche Adresse</span><span>Nein</span><span>Ja</span>",
   "<span>Link stats</span><span>View count</span><span>Views per day, downloads, saves, prints</span>": "<span>Link-Statistiken</span><span>Anzahl der Aufrufe</span><span>Aufrufe pro Tag, Downloads, Sicherungen, Abzüge</span>",
   "<span>Full-resolution download (zip)</span><span>No</span><span>Optional on any link</span>": "<span>Download in voller Auflösung (ZIP)</span><span>Nein</span><span>Optional bei jedem Link</span>",
-  "<span>PhotoSendr logo on shared pages</span><span>Shown</span><span>None</span>": "<span>PhotoSendr-Logo auf geteilten Seiten</span><span>Sichtbar</span><span>Keins</span>",
+  "<span>PhotoSendr badge on frame links</span><span>Shown</span><span>None</span>": "<span>PhotoSendr-Badge auf Bilderrahmen-Links</span><span>Sichtbar</span><span>Keins</span>",
   "<span>Arrange cards by hand (iPad, Mac)</span><span>No</span><span>Yes</span>": "<span>Karten von Hand anordnen (iPad, Mac)</span><span>Nein</span><span>Ja</span>",
   "Prints and printed cards": "Abzüge und gedruckte Karten",
   "Paid per order at checkout in the app, whether or not you have Pro. US addresses only.": "Pro Bestellung an der Kasse in der App bezahlt, mit oder ohne Pro. Nur Adressen in den USA.",
@@ -735,6 +735,7 @@
   "© 2026 FRANCESCO BERTOCCI, LLC · <a1>PhotoSendr</a1> · <a2>Privacy Policy</a2> · <a3>Support</a3>": "© 2026 FRANCESCO BERTOCCI, LLC · <a1>PhotoSendr</a1> · <a2>Datenschutzerklärung</a2> · <a3>Support</a3>",
   "© 2026 FRANCESCO BERTOCCI, LLC · PhotoSendr<br> <a1>Privacy</a1> <a2>Terms</a2> <a3>Support</a3>": "© 2026 FRANCESCO BERTOCCI, LLC · PhotoSendr<br> <a1>Datenschutz</a1> <a2>Nutzungsbedingungen</a2> <a3>Support</a3>",
   "$1.99<small> / month</small>": "1,99 $<small> / Monat</small>",
-  "$14.99<small> / year</small>": "14,99 $<small> / Jahr</small>"
+  "$14.99<small> / year</small>": "14,99 $<small> / Jahr</small>",
+  "<span>PhotoSendr logo on shared pages</span><span>Shown</span><span>None</span>": "<span>PhotoSendr-Logo auf geteilten Seiten</span><span>Sichtbar</span><span>Keins</span>"
  }
 }

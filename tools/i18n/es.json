@@ -427,7 +427,7 @@
   "<span>Update or extend a link, same address</span><span>No</span><span>Yes</span>": "<span>Actualizar o prolongar un enlace, misma dirección</span><span>No</span><span>Sí</span>",
   "<span>Link stats</span><span>View count</span><span>Views per day, downloads, saves, prints</span>": "<span>Estadísticas de enlaces</span><span>Número de vistas</span><span>Vistas por día, descargas, guardados, copias</span>",
   "<span>Full-resolution download (zip)</span><span>No</span><span>Optional on any link</span>": "<span>Descarga a resolución completa (zip)</span><span>No</span><span>Opcional en cualquier enlace</span>",
-  "<span>PhotoSendr logo on shared pages</span><span>Shown</span><span>None</span>": "<span>Logotipo de PhotoSendr en las páginas compartidas</span><span>Visible</span><span>Ninguno</span>",
+  "<span>PhotoSendr badge on frame links</span><span>Shown</span><span>None</span>": "<span>Distintivo de PhotoSendr en los enlaces de marco</span><span>Visible</span><span>Ninguno</span>",
   "<span>Arrange cards by hand (iPad, Mac)</span><span>No</span><span>Yes</span>": "<span>Colocar tarjetas a mano (iPad, Mac)</span><span>No</span><span>Sí</span>",
   "Prints and printed cards": "Copias y tarjetas impresas",
   "Paid per order at checkout in the app, whether or not you have Pro. US addresses only.": "Se pagan por pedido al finalizar la compra en la app, tengas Pro o no. Solo direcciones en EE. UU.",
@@ -735,6 +735,7 @@
   "© 2026 FRANCESCO BERTOCCI, LLC · <a1>PhotoSendr</a1> · <a2>Privacy Policy</a2> · <a3>Support</a3>": "© 2026 FRANCESCO BERTOCCI, LLC · <a1>PhotoSendr</a1> · <a2>Política de privacidad</a2> · <a3>Soporte</a3>",
   "© 2026 FRANCESCO BERTOCCI, LLC · PhotoSendr<br> <a1>Privacy</a1> <a2>Terms</a2> <a3>Support</a3>": "© 2026 FRANCESCO BERTOCCI, LLC · PhotoSendr<br> <a1>Privacidad</a1> <a2>Términos</a2> <a3>Soporte</a3>",
   "$1.99<small> / month</small>": "1,99 US$<small> / mes</small>",
-  "$14.99<small> / year</small>": "14,99 US$<small> / año</small>"
+  "$14.99<small> / year</small>": "14,99 US$<small> / año</small>",
+  "<span>PhotoSendr logo on shared pages</span><span>Shown</span><span>None</span>": "<span>Logotipo de PhotoSendr en las páginas compartidas</span><span>Visible</span><span>Ninguno</span>"
  }
 }
