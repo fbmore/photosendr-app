@@ -73,9 +73,9 @@
   <p class="muted">Last updated: 22 December 2026</p>
   <!-- i18n:legal-note --><!-- /i18n:legal-note -->
 
-  <p class="lead">PhotoSendr helps you send photos to the people who always want them — and it does almost all of it on your device. The app has no accounts and no analytics. Your photos leave your phone only when <strong>you</strong> send them, when <strong>you</strong> create an iCloud share link, and as a backup to <strong>your own</strong> iCloud, which only you can read and which keeps your sets the same on your iPhone, iPad and Mac.</p>
+  <p class="lead">PhotoSendr helps you send photos to the people who always want them — and it does almost all of it on your device. The app has no accounts, no tracking and no advertising. Your photos leave your phone only when <strong>you</strong> send them, when <strong>you</strong> create an iCloud share link, and as a backup to <strong>your own</strong> iCloud, which only you can read and which keeps your sets the same on your iPhone, iPad and Mac.</p>
 
-  <p><span class="pill">In short</span>&nbsp; No accounts. No tracking or analytics in the app. No advertising. We don't collect your photos, your recipients, or any personal information. Things leave your device only when you send them, when you order printed cards, as a backup to your own private iCloud (on by default, Wi-Fi only, and you can turn it off), or — on a share page — when someone you gave the link to orders prints of the photos you shared.</p>
+  <p><span class="pill">In short</span>&nbsp; No accounts. No tracking. No advertising. The app's one usage note is how often it showed the Pro plans, under an anonymous number (see <a href="#plans-screen">Purchases</a>). We don't collect your photos, your recipients, or any personal information. Things leave your device only when you send them, when you order printed cards, as a backup to your own private iCloud (on by default, Wi-Fi only, and you can turn it off), or — on a share page — when someone you gave the link to orders prints of the photos you shared.</p>
 
   <hr>
 
@@ -218,7 +218,7 @@
   <h2>What we do <em>not</em> collect</h2>
   <ul>
     <li>No account, sign-in, name, email, or phone number is required or collected.</li>
-    <li>No analytics, usage tracking, or advertising SDKs of any kind in the app. The only numbers we keep are per-link view and download counts, per-day scan counts for permanent card links, and per-day print totals, all described above.</li>
+    <li>No tracking or advertising SDKs of any kind in the app, and no analytics beyond the plans-screen notes described under <a href="#plans-screen">Purchases</a>. The only numbers we keep are per-link view and download counts, per-day scan counts for permanent card links, and per-day print totals, all described above.</li>
     <li>No location data: the app never asks for your device's location. The only place it knows is a town you type for a frame's widgets, described above.</li>
     <li>Your photos, recipient addresses, and messages are never sent to the developer. Photos reach a company other than Apple only in a print order: prints ordered from a share page go to the print partner, not to us; a printed-card order goes through our server to the print partner, and we delete it after 90 days.</li>
     <li>No AI service of ours, and no prompts, photos or generated pictures sent to one. The optional Image Playground feature is Apple's, runs only when you choose it, and can be ignored entirely.</li>
@@ -231,9 +231,10 @@
   <h2 id="purchases">Purchases</h2>
   <p>PhotoSendr is free for 3 sets of up to 20 items each, with one short video per set and one live share link at a time. <strong>PhotoSendr Pro</strong> (unlimited sets, larger sets, full-length videos, unlimited share links) is an optional purchase — a monthly or yearly auto-renewing subscription or a one-time lifetime unlock — processed entirely by <strong>Apple</strong> through your App Store account. The app never sees your payment details.</p>
   <p>To manage subscriptions and restore purchases, the app uses <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">RevenueCat</a>, which receives purchase receipts tied to a <em>random anonymous identifier</em> — never your name, email, or Apple ID. If you bought PhotoSendr before version 5, the app detects that on-device through Apple's receipt and unlocks Pro for free; nothing is sent anywhere for this.</p>
+  <p id="plans-screen"><strong>When the plans screen is shown.</strong> So we can tell whether people see what Pro costs, the app adds a few notes to that same anonymous RevenueCat record: how many times the screen with the Pro plans was shown on this device, the first and last time, where in the app it was opened (for example "settings" or "a free limit"), and when you finished the welcome tour. Nothing else goes with it: no photos, names, set names or links.</p>
 
   <h2>Third-party code</h2>
-  <p>PhotoSendr includes two libraries: <a href="https://github.com/airbnb/lottie-ios" target="_blank" rel="noopener">Lottie</a>, used solely to render the app's animations (collects nothing, makes no network requests), and the <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">RevenueCat</a> SDK described above, which is contacted only for purchase management.</p>
+  <p>PhotoSendr includes two libraries: <a href="https://github.com/airbnb/lottie-ios" target="_blank" rel="noopener">Lottie</a>, used solely to render the app's animations (collects nothing, makes no network requests), and the <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">RevenueCat</a> SDK described above, which is contacted only for purchases and the plans-screen notes described there.</p>
 
   <h2>Children</h2>
   <p>PhotoSendr is not directed at children and collects no personal information from anyone.</p>

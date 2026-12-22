@@ -136,7 +136,7 @@ PAGES = {
    ("Organized into sets",
     "Keep a set for each part of family life: the kids, the grandparents, a trip, a house. Free gives you 3 sets of 20; with Pro, as many sets as you like, of up to 150 items."),
    ("No feeds. No ads. No strangers.",
-    "There's nothing to follow and nothing to scroll. Nobody needs an account to look, and the app has no tracking or analytics."),
+    "There's nothing to follow and nothing to scroll. Nobody needs an account to look, and the app has no tracking or advertising."),
    ("Your people, synced through iCloud",
     "Keep your family's names and addresses in People, ready to send to again, and in sync on your iPhone, iPad and Mac through your own iCloud."),
   ],
