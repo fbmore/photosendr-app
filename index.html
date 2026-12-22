@@ -147,8 +147,10 @@
 
   /* frame */
   .frame{position:relative;width:100%;max-width:480px;padding:0 0 40px 0}
-  .ipad{background:#1b1b1d;border-radius:28px;padding:16px;box-shadow:var(--lift)}
+  .ipad{position:relative;background:#1b1b1d;border-radius:28px;padding:16px;box-shadow:var(--lift)}
   .ipad img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+  .fclock{position:absolute;left:28px;bottom:28px;padding:7px 14px;border-radius:12px;background:rgba(20,20,20,.55);color:#fff;
+    font-size:clamp(20px,5vw,30px);font-weight:300;line-height:1.1;font-variant-numeric:tabular-nums;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
   .iphone{position:absolute;right:-6px;bottom:0;width:26%;aspect-ratio:.48;background:#000;border-radius:24px;padding:6px;
     box-shadow:0 0 0 2px #48484c,0 18px 40px rgba(0,0,0,.6)}
   .iphone div{height:100%;border-radius:18px;background:#141414;padding:22% 8% 8%;display:grid;grid-template-columns:1fr 1fr;gap:5px;align-content:start}
@@ -284,6 +286,7 @@
   <g id="i-video" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2.4"/><path d="M15.5 11l6-3.2v8.4l-6-3.2"/></g>
   <g id="i-qr"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><path d="M14 14h3v3h-3zM19 19h2v2h-2zM14 20h2" stroke-linecap="round"/></g>
   <g id="i-box" stroke-linejoin="round"><path d="M12 3l8 4.4v9.2L12 21l-8-4.4V7.4z"/><path d="M4.2 7.5L12 12l7.8-4.5M12 12v9M8 5.2l8 4.5"/></g>
+  <g id="i-clock" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g>
   <g id="i-moon" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></g>
   <g id="i-sync" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11a7.8 7.8 0 0 1 14-3.5L20 9.5M19.5 13a7.8 7.8 0 0 1-14 3.5L4 14.5"/><path d="M20 4.5v5h-5M4 19.5v-5h5"/></g>
   <g id="i-people" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.4"/><path d="M2.8 19.5a6.2 6.2 0 0 1 12.4 0M15.5 4.9a3.4 3.4 0 0 1 0 6.2M17.5 14a6.2 6.2 0 0 1 3.7 5.5"/></g>
@@ -420,7 +423,7 @@ a card or prints.</p>
     <h2>Your old iPad is now a photo frame</h2>
     <div class="demo">
       <div class="frame" role="img" aria-label="An iPad playing a photo full screen, and an iPhone with the set it comes from">
-        <div class="ipad"><img src="media/home/lake-3.webp" alt="" width="840" height="560" loading="lazy" decoding="async"></div>
+        <div class="ipad"><img src="media/home/lake-3.webp" alt="" width="840" height="560" loading="lazy" decoding="async"><span class="fclock" translate="no">9:41</span></div>
         <div class="iphone"><div><img src="media/home/lake-1.webp" alt="" width="840" height="560" loading="lazy" decoding="async"><img src="media/home/lake-2.webp" alt="" width="840" height="560" loading="lazy" decoding="async"><img src="media/home/lake-3.webp" alt="" width="840" height="560" loading="lazy" decoding="async"><img src="media/home/lake-4.webp" alt="" width="840" height="560" loading="lazy" decoding="async"><img src="media/home/lake-5.webp" alt="" width="840" height="560" loading="lazy" decoding="async"><img src="media/home/lake-6.webp" alt="" width="840" height="560" loading="lazy" decoding="async"></div></div>
       </div>
     </div>
@@ -428,6 +431,7 @@ a card or prints.</p>
       <p>Turn an old iPad into a photo frame. It plays up to 1,000 photos from your albums and shared albums. Add more from your iPhone and they show up by themselves.</p>
       <ul class="bul">
         <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><use href="#i-sync"/></svg>New photos show up by themselves</li>
+        <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><use href="#i-clock"/></svg>A clock, countdowns and sunrise</li>
         <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><use href="#i-moon"/></svg>It sleeps at night</li>
         <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><use href="#i-tv"/></svg>Show it on any screen</li>
       </ul>

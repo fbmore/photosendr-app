@@ -107,3 +107,4 @@ footer a:hover{color:var(--ink)}
   .appstore,.faq summary::after,.more a,.topbar nav a{transition:none}
   .appstore:active{scale:1}
 }
+@media (min-width:721px){.reasons section:last-child:nth-child(odd){grid-column:1/-1}}
