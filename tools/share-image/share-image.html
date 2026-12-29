@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<!-- Source of share.jpg, the picture link previews show for photosendr.com
-     (Messages, Mail, WhatsApp, Slack…). Rebuild: tools/share-image/render.sh -->
+<!-- The pictures link previews show for photosendr.com (Messages, Mail, WhatsApp,
+     Slack…), one scene per kind of page. make.py puts each page's own words in. -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -52,15 +52,82 @@
   .send{height:34px;padding:0 18px;border-radius:99px;display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;
     background:linear-gradient(90deg,#3d5a2c,#6b6a3a 50%,#7a4660)}
   .send svg{width:13px;height:13px}
+
+  .where{position:absolute;left:84px;bottom:52px;font-size:21px;font-weight:500;color:rgba(29,26,22,.62)}
+  .scene{display:none}
+  body[data-scene=home] .home,body[data-scene=frame] .frame,body[data-scene=album] .album,
+  body[data-scene=cards] .cards,body[data-scene=link] .link,body[data-scene=pricing] .pricing{display:block}
+  body:not([data-scene=home]) .brand{gap:16px;margin-bottom:30px}
+  body:not([data-scene=home]) .logo{width:68px;height:68px}
+  body:not([data-scene=home]) .name{font-size:38px}
+  body:not([data-scene=home]) .words{width:480px}
+  .long h1{font-size:43px}
+
+  /* photo frame: an iPad, playing */
+  .ipad{position:absolute;left:592px;top:112px;width:566px;height:406px;border-radius:32px;background:#0b0b0c;padding:16px;
+    box-shadow:0 0 0 1.5px #3a3a3c inset,0 0 0 1px rgba(0,0,0,.2),0 34px 60px rgba(40,25,10,.34),0 8px 18px rgba(40,25,10,.2)}
+  .ipad .pic{position:relative;height:100%;border-radius:16px;overflow:hidden}
+  .ipad img{width:100%;height:100%;object-fit:cover;display:block}
+  .clock{position:absolute;left:20px;bottom:18px;color:#fff;background:rgba(0,0,0,.32);border-radius:16px;padding:12px 18px 14px}
+  .clock b{display:block;font-size:50px;line-height:1;font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .clock span{display:block;margin-top:7px;font-size:17px;font-weight:500}
+
+  /* family album: the photos themselves, edge to edge */
+  .album .t{position:absolute;overflow:hidden;border-radius:18px;box-shadow:0 12px 30px rgba(60,40,20,.2)}
+  .album .t img{width:100%;height:100%;object-fit:cover;display:block}
+
+  /* cards: front over back, as the app draws them */
+  .card{position:absolute;width:470px;border-radius:8px;box-shadow:0 0 0 1px rgba(0,0,0,.05),0 22px 50px rgba(60,40,20,.3)}
+  .c1{left:650px;top:74px;rotate:-4deg}
+  .c2{left:676px;top:276px;rotate:4deg;width:440px}
+
+  /* one link: the message somebody gets */
+  .msg{position:absolute;left:650px;top:66px;width:466px;background:#fff;border-radius:34px;padding:14px;
+    box-shadow:0 0 0 1px rgba(0,0,0,.05),0 28px 60px rgba(60,40,20,.24)}
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .tile{position:relative;height:186px;border-radius:12px;overflow:hidden;background:#eef1f5}
+  .tile:nth-child(1){border-top-left-radius:20px}.tile:nth-child(2){border-top-right-radius:20px}
+  .tile img{width:100%;height:100%;object-fit:cover;display:block}
+  .play{position:absolute;inset:0;margin:auto;width:60px;height:60px;border-radius:50%;background:rgba(0,0,0,.5);display:grid;place-items:center}
+  .play svg{width:24px;height:24px;margin-left:4px}
+  .doc{display:grid;place-items:center;height:100%}
+  .doc svg{width:88px;height:108px;filter:drop-shadow(0 6px 12px rgba(40,40,70,.16))}
+  .url{display:flex;align-items:center;gap:12px;padding:18px 12px 8px;font-size:23px;font-weight:600;color:#0a66d0}
+  .url svg{width:26px;height:26px}
+
+  /* pricing: the page's own three plans */
+  .plan{position:absolute;left:650px;width:466px;height:150px;background:#fff;border-radius:28px;padding:0 32px;
+    display:flex;align-items:center;justify-content:space-between;box-shadow:0 0 0 1px rgba(0,0,0,.05),0 14px 34px rgba(60,40,20,.14)}
+  .plan b{font-size:25px;font-weight:600;max-width:190px}
+  .plan span{text-align:right;font-size:42px;font-weight:700;letter-spacing:-.02em;line-height:1;white-space:nowrap}
+  .plan small{display:block;margin-top:9px;font-size:19px;font-weight:500;letter-spacing:0;color:rgba(29,26,22,.62)}
 </style>
 </head>
 <body>
   <div class="words">
     <div class="brand"><img class="logo" src="../../logo.png" alt=""><span class="name">PhotoSendr</span></div>
-    <h1 id="h">Photos, videos and files to your favorite&nbsp;people</h1>
-    <p class="sub" id="s">Share your photos as a link, a card or prints.</p>
+    <h1 id="h"></h1>
+    <p class="sub" id="s"></p>
   </div>
+  <p class="where">iPhone, iPad, Mac</p>
 
+  <div class="scene frame">
+    <div class="ipad"><div class="pic"><img src="../../media/home/lake-1.webp" alt=""><div class="clock"><b>9:41</b><span id="day"></span></div></div></div>
+  </div>
+  <div class="scene album" id="album"></div>
+  <div class="scene cards"><img class="card c2" id="back" alt=""><img class="card c1" id="front" alt=""></div>
+  <div class="scene link"><div class="msg">
+    <div class="tiles">
+      <div class="tile"><img src="../../media/home/lake-2.webp" alt=""></div>
+      <div class="tile"><img src="../../media/home/lake-5.webp" alt=""><span class="play"><svg viewBox="0 0 24 24" fill="#fff"><path d="M5 3.2v17.6c0 .9 1 1.5 1.8 1L20.6 13c.7-.5.7-1.5 0-2L6.8 2.2C6 1.7 5 2.3 5 3.200z"/></svg></span></div>
+      <div class="tile"><img src="../../media/home/lake-4.webp" alt=""></div>
+      <div class="tile"><div class="doc"><svg viewBox="0 0 88 108"><path d="M10 0h48l30 30v68a10 10 0 0 1-10 10H10A10 10 0 0 1 0 98V10A10 10 0 0 1 10 0z" fill="#fff"/><path d="M58 0l30 30H66a8 8 0 0 1-8-8z" fill="#d9dee7"/><text x="44" y="74" text-anchor="middle" font-size="24" font-weight="700" fill="#d4453a" font-family="-apple-system,system-ui">PDF</text></svg></div></div>
+    </div>
+    <div class="url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.200a4.5 4.5 0 0 0-6.4-6.400L12 5.600M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.200a4.5 4.5 0 0 0 6.4 6.400L12 18.4"/></svg>photosendr.com</div>
+  </div></div>
+  <div class="scene pricing" id="plans"></div>
+
+  <div class="scene home">
   <div class="print p3"><img src="../../media/home/lake-6.webp" alt=""></div>
   <div class="print p1"><img src="../../media/home/lake-4.webp" alt=""></div>
   <div class="print p2"><img src="../../media/home/lake-3.webp" alt=""></div>
@@ -76,16 +143,23 @@
     </div>
     <div class="bar"><i class="dot"></i><span class="send"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10V2M5 5l3-3 3 3M3 8v5h10V8"/></svg><span id="n">6 photos</span></span><i class="dot"></i></div>
   </div></div>
+</div>
 <script>
-// Same words as each language's home page: its <title> tagline and the hero line.
-const T={
-  it:["Foto, video e file per le persone a cui tieni","Condividi le tue foto con un link, un biglietto o delle stampe.","Estate","6 foto"],
-  fr:["Photos, vidéos et fichiers pour vos proches","Partagez vos photos par lien, en carte ou en tirages.","Été","6 photos"],
-  de:["Fotos, Videos und Dateien an deine Lieblingsmenschen","Teile deine Fotos als Link, Karte oder Abzüge.","Sommer","6 Fotos"],
-  es:["Fotos, vídeos y archivos para tu gente favorita","Comparte tus fotos con un enlace, una tarjeta o copias impresas.","Verano","6 fotos"],
-  "pt-br":["Fotos, vídeos e arquivos para quem você ama","Compartilhe suas fotos por link, cartão ou impressões.","Verão","6 fotos"]};
-const l=location.hash.slice(1);
-if(T[l]){document.documentElement.lang=l;h.textContent=T[l][0];s.textContent=T[l][1];set.textContent=T[l][2];n.textContent=T[l][3]}
+// {lang, scene, title, sub, cards, plans}: what make.py read from the page.
+const d=JSON.parse(decodeURIComponent(location.hash.slice(1)));
+document.documentElement.lang=d.lang;document.body.dataset.scene=d.scene;
+h.textContent=d.title;s.textContent=d.sub;
+if(d.title.length>44)document.body.classList.add('long');
+const [name,count]={en:["Summer","6 photos"],it:["Estate","6 foto"],fr:["Été","6 photos"],de:["Sommer","6 Fotos"],es:["Verano","6 fotos"],"pt-BR":["Verão","6 fotos"]}[d.lang];
+set.textContent=name;n.textContent=count;
+const t=new Intl.DateTimeFormat(d.lang==='en'?'en-US':d.lang,{weekday:'long',day:'numeric',month:'long'}).format(new Date(2026,5,9));
+day.textContent=t[0].toUpperCase()+t.slice(1);
+if(d.scene==='cards'){front.src=`../../media/home/${d.lang}/holiday-front.webp`;back.src=`../../media/home/${d.lang}/holiday-back.webp`}
+[[1,640,-30,330,400],[2,986,-30,260,250],[3,986,236,260,190],[4,640,386,216,290],[6,872,442,374,234]].forEach(([i,x,y,w,q])=>{
+  album.insertAdjacentHTML('beforeend',`<div class="t" style="left:${x}px;top:${y}px;width:${w}px;height:${q}px"><img src="../../media/home/lake-${i}.webp" alt=""></div>`)});
+(d.plans||[]).forEach(([a,b,c],i)=>{const e=document.createElement('div');e.className='plan';e.style.top=72+i*168+'px';
+  e.innerHTML='<b></b><span><i style="font-style:normal"></i><small></small></span>';
+  e.querySelector('b').textContent=a;e.querySelector('i').textContent=b;e.querySelector('small').textContent=c;plans.append(e)});
 </script>
 </body>
 </html>

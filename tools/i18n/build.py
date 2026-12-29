@@ -23,6 +23,7 @@ without invalidating the translation; translations must keep them. alt,
 aria-label, title and placeholder attributes, and the description/og meta
 contents, are strings too. Standard library only.
 """
+import hashlib
 import json
 import re
 import sys
@@ -212,14 +213,22 @@ def page_url(code, page):
     return base + ("" if page == "index.html" else page)
 
 
-def share_image(code):
+def share_image(code, page, html):
     # The picture link previews show (Messages, Mail, WhatsApp, Slack...), one per
-    # language; made by tools/share-image/render.sh.
+    # language and kind of page; made by tools/share-image/make.py. Its contents are
+    # in the address, so a new picture isn't hidden by an app's saved copy.
     folder = next(l[1] for l in LANGS if l[0] == code) or "en"
-    return ['<meta property="og:image" content="%s/media/share/%s.jpg">' % (SITE, folder),
+    name = "%s-%s.jpg" % (folder, page[:-5])
+    if not (ROOT / "media/share" / name).exists():
+        name, page = "%s.jpg" % folder, "index.html"
+    pic = ROOT / "media/share" / name
+    version = hashlib.md5(pic.read_bytes()).hexdigest()[:8]
+    head = re.search(r"<h1[^>]*>(.*?)</h1>", html, re.S)
+    alt = "PhotoSendr" if page == "index.html" else "PhotoSendr: " + norm(re.sub(r"<[^>]+>", "", head.group(1)))
+    return ['<meta property="og:image" content="%s/media/share/%s?v=%s">' % (SITE, name, version),
             '<meta property="og:image:width" content="1200">',
             '<meta property="og:image:height" content="630">',
-            '<meta property="og:image:alt" content="PhotoSendr">',
+            '<meta property="og:image:alt" content="%s">' % alt.replace('"', "&quot;"),
             '<meta name="twitter:card" content="summary_large_image">']
 
 
@@ -242,7 +251,7 @@ def head_block(code, page, html):
     for l in LANGS:
         if l[0] != code:
             lines.append('<meta property="og:locale:alternate" content="%s">' % l[3])
-    lines.extend(share_image(code))
+    lines.extend(share_image(code, page, html))
     lines.append('<link rel="stylesheet" href="/i18n.css">')
     lines.append('<script src="/i18n.js"></script>')
     return "\n".join(lines) + "\n"
