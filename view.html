@@ -1065,6 +1065,8 @@
     // Real filenames for imported files (5.1+). Absent on every earlier
     // share, which keeps deriving its names from the share title.
     var names = (f.itemNames && f.itemNames.value) || [];
+    // Who added each item, in a gallery others can add to; '' for the owner's.
+    var addedBy = (f.itemBy && f.itemBy.value) || [];
     if(!items.length){ state(STR.emptyShare); return; }
     // Optional personal touch written by newer app builds: text only, capped.
     var senderName = cleanText(f.senderName && f.senderName.value, 60);
@@ -1098,8 +1100,8 @@
       var isPdf = type === 'pdf';
       var isFile = type === 'file';
       var isAudio = type === 'audio';
-      var given = cleanName(names[i]);
-      var name = given || (isPdf ? (title.replace(/[^\w\- ]+/g,'').trim() || 'document')+(pdfEntries.length ? '-'+(pdfEntries.length+1) : '')+'.pdf'
+      var given = cleanName(names[i]) || cleanText(addedBy[i], 60);
+      var name = cleanName(names[i]) || (isPdf ? (title.replace(/[^\w\- ]+/g,'').trim() || 'document')+(pdfEntries.length ? '-'+(pdfEntries.length+1) : '')+'.pdf'
                        : isFile ? 'file-'+(i+1)
                        : isAudio ? 'audio-'+(i+1)+'.m4a'
                        : (isVideo ? 'video-' : 'photo-')+(i+1)+(isVideo ? '.mp4' : '.jpg'));

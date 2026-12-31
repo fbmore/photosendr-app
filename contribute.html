@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Add photos - PhotoSendr</title>
+<meta name="robots" content="noindex">
+<!-- The link's key is in the #: nothing on this page may send it on. -->
+<meta name="referrer" content="no-referrer">
+<!-- Only for the bare page: /c/ links get their own title and cover from the worker. -->
+<meta property="og:title" content="Add your photos with PhotoSendr">
+<meta property="og:description" content="Add photos and videos to a shared gallery. No app or account needed.">
+<meta property="og:image" content="https://photosendr.com/media/share/en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PhotoSendr">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="logo.png">
+<style>
+  :root{--ink:#fff;--muted:rgba(255,255,255,.6);--surface:rgba(255,255,255,.06);--line:rgba(255,255,255,.1)}
+  *{box-sizing:border-box}
+  body{margin:0;background:#000;color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;
+    font-family:ui-rounded,"SF Pro Rounded",-apple-system,system-ui,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:860px;margin:0 auto;padding:40px 20px 80px}
+  header{display:flex;margin-bottom:22px}
+  header a{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;min-height:44px}
+  header img{width:28px;height:28px;border-radius:7px}
+  h1{font-size:26px;font-weight:600;line-height:1.25;margin:0 0 4px;text-wrap:balance;overflow-wrap:anywhere}
+  .meta{color:var(--muted);font-size:14px;margin:0 0 24px}
+  label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+  input[type=text]{display:block;width:100%;max-width:340px;min-height:44px;padding:9px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.22);
+    background:var(--surface);color:var(--ink);font:inherit;font-size:16px;margin-bottom:16px}
+  .row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border-radius:12px;border:1px solid transparent;
+    background:#fff;color:#000;font:inherit;font-size:14px;font-weight:600;text-decoration:none;cursor:pointer;transition:scale 120ms ease-out}
+  .btn:active{scale:.96}
+  .btn.ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}
+  .btn[hidden]{display:none}
+  .hint{color:var(--muted);font-size:14px;margin:0 0 24px;max-width:60ch;text-wrap:pretty}
+  .hint a{color:var(--ink)}
+  .status{min-height:24px;margin:0 0 12px;font-size:14px;font-variant-numeric:tabular-nums}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px;list-style:none;margin:0;padding:0}
+  .tile{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--surface)}
+  .tile img{width:100%;height:100%;object-fit:cover;display:block}
+  .tile::after{content:'';position:absolute;inset:0;border-radius:inherit;outline:1px solid rgba(255,255,255,.1);outline-offset:-1px;pointer-events:none}
+  .tile .by{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;background:linear-gradient(to top,rgba(0,0,0,.72),transparent);
+    font-size:13px;font-weight:600;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tile .play{position:absolute;top:8px;right:8px;width:26px;height:26px;padding:7px 6px 7px 8px;border-radius:50%;background:rgba(0,0,0,.6);fill:#fff}
+  .tile.sending img{opacity:.45}
+  .tile progress{position:absolute;left:12px;right:12px;bottom:12px;width:calc(100% - 24px);height:6px;accent-color:#fff}
+  .tile .fail{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px;
+    background:rgba(0,0,0,.72);font-size:13px;line-height:1.35;text-align:center}
+  .tile .fail button{min-height:44px;padding:6px 14px;border:0;border-radius:10px;background:#fff;color:#000;font:inherit;font-weight:600;cursor:pointer}
+  .state{padding:60px 0;text-align:center;font-size:17px;color:var(--muted);text-wrap:balance}
+  .btn:focus-visible,input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  footer{margin-top:56px;font-size:13px;color:var(--muted)}
+  footer a{color:inherit;display:inline-block;padding:10px 12px 10px 0}
+  @media (prefers-reduced-motion:reduce){.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><a href="https://photosendr.com/"><img src="logo.png" alt="" width="28" height="28">PhotoSendr</a></header>
+  <main id="main"></main>
+  <footer><a id="report" href="mailto:hello@photosendr.com"></a><a href="terms.html" id="terms"></a><a href="privacy.html" id="privacy"></a></footer>
+</div>
+<script>
+(function(){
+  var EN = {
+    name:'Your name (optional)', add:'Add photos and videos', view:'View gallery', app:'Add from the app',
+    from:'From {name}', until:'Open until {date}',
+    hint:'Everyone with the link sees what you add. Only the gallery’s owner can remove it.',
+    hintApp:'Everyone with the link sees what you add. Only the gallery’s owner can remove it, unless you add from the PhotoSendr app: there you can remove your own.',
+    sending:'Adding {done} of {total}. Keep this page open.', sent1:'1 item added.', sentN:'{n} items added.', failed1:'1 item wasn’t added.', failedN:'{n} items weren’t added.',
+    retry:'Try again', tooBig:'Over 95 MB. Add it from the PhotoSendr app.', cantRead:'This browser can’t read this file.', offline:'Not sent.',
+    photoBy:'Photo added by {name}', videoBy:'Video added by {name}', photo:'Added photo', video:'Added video',
+    ended:'The owner has stopped new photos for this gallery.', full:'This gallery is full.',
+    gone:'This gallery has expired or was taken down.', bad:'This link is incomplete. Ask for it again.', error:'Couldn’t open the gallery. Check your connection.',
+    reload:'Try again', report:'Report', terms:'Terms', privacy:'Privacy', title:'Add photos to {title}', untitled:'Shared gallery'
+  };
+  var L10N = {
+    de:{name:'Dein Name (optional)',add:'Fotos und Videos hinzufügen',view:'Galerie ansehen',app:'In der App hinzufügen',from:'Von {name}',until:'Offen bis {date}',hint:'Alle mit dem Link sehen, was du hinzufügst. Nur wer die Galerie erstellt hat, kann es entfernen.',hintApp:'Alle mit dem Link sehen, was du hinzufügst. Nur wer die Galerie erstellt hat, kann es entfernen. In der PhotoSendr-App kannst du deine eigenen Fotos selbst entfernen.',sending:'{done} von {total} hinzugefügt. Lass diese Seite geöffnet.',sent1:'1 Objekt hinzugefügt.',sentN:'{n} Objekte hinzugefügt.',failed1:'1 Objekt wurde nicht hinzugefügt.',failedN:'{n} Objekte wurden nicht hinzugefügt.',retry:'Erneut versuchen',tooBig:'Über 95 MB. Füge es in der PhotoSendr-App hinzu.',cantRead:'Dieser Browser kann die Datei nicht lesen.',offline:'Nicht gesendet.',photoBy:'Foto von {name}',videoBy:'Video von {name}',photo:'Hinzugefügtes Foto',video:'Hinzugefügtes Video',ended:'Für diese Galerie werden keine neuen Fotos mehr angenommen.',full:'Diese Galerie ist voll.',gone:'Diese Galerie ist abgelaufen oder wurde entfernt.',bad:'Dieser Link ist unvollständig. Bitte noch einmal darum.',error:'Die Galerie konnte nicht geöffnet werden. Prüfe deine Verbindung.',reload:'Erneut versuchen',report:'Melden',terms:'AGB',privacy:'Datenschutz',title:'Fotos zu {title} hinzufügen',untitled:'Geteilte Galerie'},
+    es:{name:'Tu nombre (opcional)',add:'Añadir fotos y vídeos',view:'Ver galería',app:'Añadir desde la app',from:'De {name}',until:'Abierta hasta el {date}',hint:'Todos los que tengan el enlace verán lo que añadas. Solo quien creó la galería puede quitarlo.',hintApp:'Todos los que tengan el enlace verán lo que añadas. Solo quien creó la galería puede quitarlo, salvo que lo añadas desde la app PhotoSendr: allí puedes quitar lo tuyo.',sending:'{done} de {total} añadidos. No cierres esta página.',sent1:'1 elemento añadido.',sentN:'{n} elementos añadidos.',failed1:'1 elemento no se añadió.',failedN:'{n} elementos no se añadieron.',retry:'Reintentar',tooBig:'Más de 95 MB. Añádelo desde la app PhotoSendr.',cantRead:'Este navegador no puede leer el archivo.',offline:'No enviado.',photoBy:'Foto de {name}',videoBy:'Vídeo de {name}',photo:'Foto añadida',video:'Vídeo añadido',ended:'Esta galería ya no admite fotos nuevas.',full:'Esta galería está llena.',gone:'Esta galería ha caducado o se ha retirado.',bad:'Este enlace está incompleto. Pídelo de nuevo.',error:'No se pudo abrir la galería. Comprueba tu conexión.',reload:'Reintentar',report:'Denunciar',terms:'Términos',privacy:'Privacidad',title:'Añadir fotos a {title}',untitled:'Galería compartida'},
+    fr:{name:'Votre nom (facultatif)',add:'Ajouter des photos et vidéos',view:'Voir la galerie',app:'Ajouter depuis l’app',from:'De {name}',until:'Ouverte jusqu’au {date}',hint:'Toute personne ayant le lien voit ce que vous ajoutez. Seul le propriétaire de la galerie peut le retirer.',hintApp:'Toute personne ayant le lien voit ce que vous ajoutez. Seul le propriétaire de la galerie peut le retirer, sauf si vous ajoutez depuis l’app PhotoSendr : vous pouvez alors retirer vos propres photos.',sending:'{done} sur {total} ajoutés. Gardez cette page ouverte.',sent1:'1 élément ajouté.',sentN:'{n} éléments ajoutés.',failed1:'1 élément n’a pas été ajouté.',failedN:'{n} éléments n’ont pas été ajoutés.',retry:'Réessayer',tooBig:'Plus de 95 Mo. Ajoutez-la depuis l’app PhotoSendr.',cantRead:'Ce navigateur ne peut pas lire ce fichier.',offline:'Non envoyé.',photoBy:'Photo ajoutée par {name}',videoBy:'Vidéo ajoutée par {name}',photo:'Photo ajoutée',video:'Vidéo ajoutée',ended:'Cette galerie n’accepte plus de nouvelles photos.',full:'Cette galerie est pleine.',gone:'Cette galerie a expiré ou a été retirée.',bad:'Ce lien est incomplet. Demandez-le à nouveau.',error:'Impossible d’ouvrir la galerie. Vérifiez votre connexion.',reload:'Réessayer',report:'Signaler',terms:'Conditions',privacy:'Confidentialité',title:'Ajouter des photos à {title}',untitled:'Galerie partagée'},
+    it:{name:'Il tuo nome (facoltativo)',add:'Aggiungi foto e video',view:'Vedi galleria',app:'Aggiungi dall’app',from:'Da {name}',until:'Aperta fino al {date}',hint:'Chiunque abbia il link vede ciò che aggiungi. Solo chi ha creato la galleria può rimuoverlo.',hintApp:'Chiunque abbia il link vede ciò che aggiungi. Solo chi ha creato la galleria può rimuoverlo, a meno che tu non lo aggiunga dall’app PhotoSendr: lì puoi rimuovere le tue foto.',sending:'{done} di {total} aggiunti. Tieni aperta questa pagina.',sent1:'1 elemento aggiunto.',sentN:'{n} elementi aggiunti.',failed1:'1 elemento non è stato aggiunto.',failedN:'{n} elementi non sono stati aggiunti.',retry:'Riprova',tooBig:'Oltre 95 MB. Aggiungilo dall’app PhotoSendr.',cantRead:'Questo browser non riesce a leggere il file.',offline:'Non inviato.',photoBy:'Foto aggiunta da {name}',videoBy:'Video aggiunto da {name}',photo:'Foto aggiunta',video:'Video aggiunto',ended:'Questa galleria non accetta più nuove foto.',full:'Questa galleria è piena.',gone:'Questa galleria è scaduta o è stata rimossa.',bad:'Questo link è incompleto. Chiedilo di nuovo.',error:'Impossibile aprire la galleria. Controlla la connessione.',reload:'Riprova',report:'Segnala',terms:'Termini',privacy:'Privacy',title:'Aggiungi foto a {title}',untitled:'Galleria condivisa'},
+    pt:{name:'Seu nome (opcional)',add:'Adicionar fotos e vídeos',view:'Ver galeria',app:'Adicionar pelo app',from:'De {name}',until:'Aberta até {date}',hint:'Todos com o link veem o que você adicionar. Só quem criou a galeria pode remover.',hintApp:'Todos com o link veem o que você adicionar. Só quem criou a galeria pode remover, a menos que você adicione pelo app PhotoSendr: lá você pode remover o que é seu.',sending:'{done} de {total} adicionados. Mantenha esta página aberta.',sent1:'1 item adicionado.',sentN:'{n} itens adicionados.',failed1:'1 item não foi adicionado.',failedN:'{n} itens não foram adicionados.',retry:'Tentar de novo',tooBig:'Mais de 95 MB. Adicione pelo app PhotoSendr.',cantRead:'Este navegador não consegue ler o arquivo.',offline:'Não enviado.',photoBy:'Foto adicionada por {name}',videoBy:'Vídeo adicionado por {name}',photo:'Foto adicionada',video:'Vídeo adicionado',ended:'Esta galeria não aceita mais fotos novas.',full:'Esta galeria está cheia.',gone:'Esta galeria expirou ou foi removida.',bad:'Este link está incompleto. Peça de novo.',error:'Não foi possível abrir a galeria. Verifique sua conexão.',reload:'Tentar de novo',report:'Denunciar',terms:'Termos',privacy:'Privacidade',title:'Adicionar fotos a {title}',untitled:'Galeria compartilhada'}
+  };
+  var LANG = (new URLSearchParams(location.search).get('lang') || navigator.language || 'en');
+  var STR = L10N[LANG.slice(0, 2).toLowerCase()] || EN;
+  if(STR !== EN) document.documentElement.lang = LANG;
+  function t(k, v){ return (STR[k] || EN[k]).replace(/\{(\w+)\}/g, function(_, n){ return v[n]; }); }
+  function el(tag, attrs, kids){
+    var n = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function(k){ if(k === 'text') n.textContent = attrs[k]; else n.setAttribute(k, attrs[k]); });
+    (kids || []).forEach(function(c){ if(c) n.appendChild(c); });
+    return n;
+  }
+
+  var LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  var API = LOCAL ? '/c/' : 'https://photosendr-views.fbmore.workers.dev/c/';
+  var DEMO = /[?&]demo(=|&|$)/.test(location.search);
+  var MAX_BYTES = 95e6, AT_ONCE = 2, TRIES = 3;
+  var parts = location.hash.replace(/^#/, '').split('/');
+  var ID = /^[A-Za-z0-9-]{10,100}$/.test(parts[0]) ? parts[0] : '', KEY = /^[A-Za-z0-9_-]{43}$/.test(parts[1] || '') ? parts[1] : '';
+  var IS_APPLE = /iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent);
+  var main = document.getElementById('main');
+  var info, grid, status, jobs = [], running = 0, room = 0;
+
+  document.getElementById('terms').textContent = t('terms');
+  document.getElementById('privacy').textContent = t('privacy');
+  var report = document.getElementById('report');
+  report.textContent = t('report');
+  // The id only: the key stays out of a mail.
+  report.href = 'mailto:hello@photosendr.com?subject=' + encodeURIComponent('Report a PhotoSendr gallery') + '&body=' + encodeURIComponent('Gallery: https://photosendr.com/v/' + ID + '\n\nReason: ');
+
+  function state(text, again){
+    main.textContent = '';
+    main.appendChild(el('p', { class: 'state', role: 'status', text: text }));
+    if(again){
+      var b = el('button', { class: 'btn', type: 'button', text: t('reload') });
+      b.addEventListener('click', load);
+      main.appendChild(el('div', { class: 'row', style: 'justify-content:center' }, [b]));
+    }
+  }
+  function headers(extra){ return Object.assign({ authorization: 'Bearer ' + KEY }, extra || {}); }
+
+  function load(){
+    if(DEMO){ return render(demoInfo()); }
+    if(!ID || !KEY) return state(t('bad'));
+    fetch(API + ID + '/items', { headers: headers(), cache: 'no-store' }).then(function(r){
+      if(r.status === 404) return state(t('gone'));
+      if(r.status === 403) return state(t('bad'));
+      if(!r.ok) throw new Error(r.status);
+      return r.json().then(render);
+    }).catch(function(){ state(t('error'), true); });
+  }
+
+  function render(d){
+    info = d; room = d.full ? 0 : d.room;
+    var title = d.title || t('untitled');
+    document.title = t('title', { title: title });
+    var meta = [];
+    if(d.from) meta.push(t('from', { name: d.from }));
+    if(d.expiresAt) meta.push(t('until', { date: new Date(d.expiresAt).toLocaleDateString(LANG, { day: 'numeric', month: 'long' }) }));
+    main.textContent = '';
+    main.appendChild(el('h1', { text: title }));
+    main.appendChild(el('p', { class: 'meta', text: meta.join(' · ') }));
+    var view = el('a', { class: 'btn ghost', href: 'https://photosendr.com/v/' + ID, text: t('view') });
+    if(!d.open || room <= 0){
+      main.appendChild(el('p', { class: 'hint', text: t(d.open ? 'full' : 'ended') }));
+      main.appendChild(el('div', { class: 'row' }, [view]));
+    } else {
+      var name = el('input', { type: 'text', id: 'by', maxlength: '60', autocomplete: 'name' });
+      try { name.value = localStorage.getItem('photosendr.name') || ''; } catch(e){}
+      name.addEventListener('input', function(){ try { localStorage.setItem('photosendr.name', name.value); } catch(e){} });
+      var file = el('input', { type: 'file', multiple: '', hidden: '', accept: 'image/*,video/mp4,video/quicktime' });
+      file.addEventListener('change', function(){ add(file.files); file.value = ''; });
+      var add_ = el('button', { class: 'btn', type: 'button', text: t('add') });
+      add_.addEventListener('click', function(){ file.click(); });
+      main.appendChild(el('label', { for: 'by', text: t('name') }));
+      main.appendChild(name);
+      // The app is offered, never opened by itself.
+      var app = IS_APPLE && el('a', { class: 'btn ghost', href: 'photosendr://add/' + ID + '#' + KEY, text: t('app') });
+      main.appendChild(el('div', { class: 'row' }, [add_, view, app, file]));
+      main.appendChild(el('p', { class: 'hint', text: t(IS_APPLE ? 'hintApp' : 'hint') }));
+    }
+    status = el('p', { class: 'status', role: 'status' });
+    main.appendChild(status);
+    grid = el('ul', { class: 'grid' });
+    main.appendChild(grid);
+    d.items.slice().reverse().forEach(function(it){ grid.appendChild(tile(it)); });
+  }
+
+  function label(it){ return it.by ? t(it.type === 'video' ? 'videoBy' : 'photoBy', { name: it.by }) : t(it.type === 'video' ? 'video' : 'photo'); }
+  function tile(it){
+    var src = (it.thumb || (it.type === 'photo' ? it.url : '')).replace('${f}', 't.jpg');
+    var li = el('li', { class: 'tile' });
+    li.appendChild(src ? el('img', { src: src, alt: label(it), loading: 'lazy', decoding: 'async' }) : el('span', { role: 'img', 'aria-label': label(it) }));
+    if(it.type === 'video') li.insertAdjacentHTML('beforeend', '<svg class="play" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 0l11 6L1 12z"/></svg>');
+    if(it.by) li.appendChild(el('span', { class: 'by', 'aria-hidden': 'true', text: it.by }));
+    return li;
+  }
+
+  // ---- Adding ----
+  function uuid(){
+    if(crypto.randomUUID) return crypto.randomUUID().toUpperCase();
+    return Array.from(crypto.getRandomValues(new Uint8Array(16)), function(b){ return b.toString(16).padStart(2, '0'); }).join('').toUpperCase();
+  }
+  function add(files){
+    Array.prototype.slice.call(files).forEach(function(f){
+      var job = { file: f, record: ID + '-c' + uuid(), type: /^video\//.test(f.type) || /\.(mp4|mov|m4v)$/i.test(f.name) ? 'video' : 'photo', state: 'wait' };
+      job.li = el('li', { class: 'tile sending' });
+      grid.insertBefore(job.li, grid.firstChild);
+      jobs.push(job);
+      if(room <= 0) return failed(job, t('full'), false);
+      room--;
+      if(job.type === 'video' && f.size > MAX_BYTES) return failed(job, t('tooBig'), false);
+    });
+    next();
+  }
+  function next(){
+    while(running < AT_ONCE){
+      var job = jobs.filter(function(j){ return j.state === 'wait'; })[0];
+      if(!job) break;
+      running++; job.state = 'send';
+      send(job);
+    }
+    say();
+  }
+  function send(job){
+    var by = document.getElementById('by').value.trim();
+    prepare(job).then(function(){
+      job.li.textContent = '';
+      job.li.className = 'tile sending';
+      if(job.thumbURL) job.li.appendChild(el('img', { src: job.thumbURL, alt: '' }));
+      job.bar = el('progress', { max: '1', value: '0', 'aria-label': job.file.name });
+      job.li.appendChild(job.bar);
+      if(DEMO) return;
+      // What an earlier try already sent isn't sent again.
+      return Promise.resolve(job.thumbReceipt || (job.thumb && put(job, 'thumb', job.thumb))).then(function(r){
+        job.thumbReceipt = r;
+        return job.itemReceipt || put(job, 'item', job.body, function(p){ job.bar.value = p; });
+      }).then(function(r){
+        job.itemReceipt = r;
+        return again(function(){
+          return fetch(API + ID + '/item', { method: 'POST', headers: headers({ 'content-type': 'application/json' }),
+            body: JSON.stringify({ record: job.record, type: job.type, by: by, name: '', item: job.itemReceipt, thumb: job.thumbReceipt }) }).then(check);
+        });
+      });
+    }).then(function(){
+      job.state = 'done';
+      job.li.replaceWith(tile({ type: job.type, by: by, thumb: job.thumbURL || '', url: '' }));
+      job.file = job.body = job.thumb = null;
+    }).catch(function(e){
+      var code = e && e.code;
+      failed(job, code === 'read' || code === 'kind' ? t('cantRead') : code === 'large' ? t('tooBig') : code === 'full' ? t('full') : code === 'key' ? t('ended') : code === 'gone' ? t('gone') : t('offline'),
+             !/^(read|kind|large|full|key|gone)$/.test(code || ''));
+    }).then(function(){ running--; next(); });
+  }
+  function failed(job, text, canRetry){
+    if(job.state !== 'wait' || !canRetry) job.state = 'fail';
+    job.li.className = 'tile';
+    job.li.textContent = '';
+    if(job.thumbURL) job.li.appendChild(el('img', { src: job.thumbURL, alt: '' }));
+    var box = el('div', { class: 'fail' }, [el('span', { text: text })]);
+    if(canRetry){
+      var b = el('button', { type: 'button', text: t('retry') });
+      b.addEventListener('click', function(){ job.state = 'wait'; b.disabled = true; next(); });
+      box.appendChild(b);
+    }
+    job.li.appendChild(box);
+  }
+  function count(s){ return jobs.filter(function(j){ return j.state === s; }).length; }
+  function say(){
+    var busy = count('wait') + count('send'), done = count('done'), bad = count('fail');
+    var out = [];
+    if(busy) out.push(t('sending', { done: done, total: done + busy }));
+    else {
+      if(done) out.push(done === 1 ? t('sent1') : t('sentN', { n: done }));
+      if(bad) out.push(bad === 1 ? t('failed1') : t('failedN', { n: bad }));
+    }
+    status.textContent = out.join(' ');
+  }
+  // Leaving loses whatever hasn't been sent, so the browser asks first.
+  addEventListener('beforeunload', function(e){ if(count('wait') + count('send')){ e.preventDefault(); e.returnValue = ''; } });
+
+  function err(code){ var e = new Error(code); e.code = code; return e; }
+  function check(r){
+    if(r.ok) return r.json();
+    return r.json().catch(function(){ return {}; }).then(function(d){ throw err(d.error || 'failed'); });
+  }
+  function again(run){
+    var n = 0;
+    function go(){
+      n++;
+      return run().catch(function(e){
+        if(n >= TRIES || /^(kind|large|full|key|gone|item|id|part|empty)$/.test(e.code || '')) throw e;
+        return new Promise(function(ok){ setTimeout(ok, e.code === 'slow' ? 15000 : 1500 * n); }).then(go);
+      });
+    }
+    return go();
+  }
+  function put(job, part, blob, progress){
+    return again(function(){
+      return new Promise(function(ok, no){
+        var x = new XMLHttpRequest();
+        x.open('POST', API + ID + '/file?part=' + part + '&record=' + job.record);
+        x.setRequestHeader('authorization', 'Bearer ' + KEY);
+        x.setRequestHeader('content-type', 'application/octet-stream');
+        x.responseType = 'json';
+        if(progress) x.upload.onprogress = function(e){ if(e.lengthComputable) progress(e.loaded / e.total); };
+        x.onload = function(){ if(x.status === 200 && x.response && x.response.file) ok(x.response.file); else no(err((x.response && x.response.error) || 'failed')); };
+        x.onerror = x.ontimeout = function(){ no(err('offline')); };
+        x.send(blob);
+      });
+    });
+  }
+
+  // Photos are redrawn at 2,048 px, as the app sends them; the copy carries
+  // no location or camera details. Videos go as they are.
+  function prepare(job){
+    if(job.body) return Promise.resolve();
+    return (job.type === 'video' ? poster(job.file) : picture(job.file)).then(function(src){
+      if(!src) { job.body = job.file; return; }
+      return draw(src, 480, .6).then(function(b){
+        job.thumb = b; job.thumbURL = URL.createObjectURL(b);
+        if(job.type === 'video'){ job.body = job.file; return; }
+        return draw(src, 2048, .85).then(function(full){ job.body = full; });
+      }).then(function(){ if(src.close) src.close(); if(src._url) URL.revokeObjectURL(src._url); });
+    });
+  }
+  function picture(file){
+    return new Promise(function(ok, no){
+      var url = URL.createObjectURL(file), img = new Image();
+      img._url = url;
+      img.onload = function(){ ok(img); };
+      img.onerror = function(){ URL.revokeObjectURL(url); no(err('read')); };
+      img.src = url;
+    });
+  }
+  // A frame for the tile. A browser that can't show the video still sends it.
+  function poster(file){
+    return new Promise(function(ok){
+      var v = document.createElement('video'), url = URL.createObjectURL(file), over = false;
+      function end(r){ if(over) return; over = true; clearTimeout(timer); if(!r) URL.revokeObjectURL(url); ok(r); }
+      var timer = setTimeout(function(){ end(null); }, 6000);
+      v._url = url; v.muted = true; v.playsInline = true; v.preload = 'auto';
+      v.onloadeddata = function(){ v.currentTime = Math.min(.1, (v.duration || 1) / 2); };
+      v.onseeked = function(){ end(v.videoWidth ? v : null); };
+      v.onerror = function(){ end(null); };
+      v.src = url;
+    });
+  }
+  function draw(src, max, quality){
+    var w = src.naturalWidth || src.videoWidth, h = src.naturalHeight || src.videoHeight;
+    var k = Math.min(1, max / Math.max(w, h));
+    var c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(w * k)); c.height = Math.max(1, Math.round(h * k));
+    var x = c.getContext('2d');
+    x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+    x.drawImage(src, 0, 0, c.width, c.height);
+    return new Promise(function(ok, no){ c.toBlob(function(b){ c.width = c.height = 0; b ? ok(b) : no(err('read')); }, 'image/jpeg', quality); });
+  }
+
+  // ?demo: made-up items, nothing is sent.
+  function demoInfo(){
+    ID = ID || 'DEMO-DEMO-DEMO';
+    function pic(a, b){ return 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9 9"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="' + a + '"/><stop offset="1" stop-color="' + b + '"/></linearGradient></defs><rect width="9" height="9" fill="url(#g)"/></svg>'); }
+    var q = new URLSearchParams(location.search).get('demo');
+    return { title: 'Lena and Marco, 12 June', from: 'Lena', expiresAt: Date.now() + 20 * 864e5, open: q !== 'ended', room: 290, full: q === 'full',
+      items: q === 'empty' ? [] : [['Anna', 'photo', '#e8a05c', '#8c3b4a'], ['Tom', 'photo', '#5c9ee8', '#2d3b7a'], ['', 'photo', '#9ed08a', '#2c6b57'], ['Grandma Rosalinde and Grandpa', 'video', '#d58ad0', '#5a2c6b']]
+        .map(function(r, i){ return { id: 'd' + i, by: r[0], type: r[1], thumb: pic(r[2], r[3]), url: '' }; }) };
+  }
+  load();
+})();
+</script>
+</body>
+</html>
