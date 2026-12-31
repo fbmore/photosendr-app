@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Add photos - PhotoSendr</title>
+<title>Add to a gallery - PhotoSendr</title>
 <meta name="robots" content="noindex">
 <!-- The link's key is in the #: nothing on this page may send it on. -->
 <meta name="referrer" content="no-referrer">
 <!-- Only for the bare page: /c/ links get their own title and cover from the worker. -->
-<meta property="og:title" content="Add your photos with PhotoSendr">
-<meta property="og:description" content="Add photos and videos to a shared gallery. No app or account needed.">
+<meta property="og:title" content="Add to a gallery with PhotoSendr">
+<meta property="og:description" content="Add photos, videos and PDFs to a shared gallery. No app or account needed.">
 <meta property="og:image" content="https://photosendr.com/media/share/en.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -46,6 +46,9 @@
   .tile .by{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;background:linear-gradient(to top,rgba(0,0,0,.72),transparent);
     font-size:13px;font-weight:600;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .tile .play{position:absolute;top:8px;right:8px;width:26px;height:26px;padding:7px 6px 7px 8px;border-radius:50%;background:rgba(0,0,0,.6);fill:#fff}
+  .tile .paper{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px 10px 30px;color:var(--muted)}
+  .tile .paper svg{width:32px;height:32px;flex:none}
+  .tile .paper span{max-width:100%;font-size:13px;line-height:1.3;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .tile.sending img{opacity:.45}
   .tile progress{position:absolute;left:12px;right:12px;bottom:12px;width:calc(100% - 24px);height:6px;accent-color:#fff}
   .tile .fail{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px;
@@ -67,7 +70,7 @@
 <script>
 (function(){
   var EN = {
-    name:'Your name (optional)', add:'Add photos and videos', view:'View gallery', app:'Add from the app',
+    name:'Your name (optional)', add:'Add photos, videos or PDFs',pdfBy:'PDF added by {name}',pdf:'Added PDF',pdfWait:'PDFs show once the owner approves them.', view:'View gallery', app:'Add from the app',
     from:'From {name}', until:'Open until {date}',
     hint:'Anyone with the link can see, download and print what you add, and the gallery’s owner can use it. Only the owner can remove it.',
     hintApp:'Anyone with the link can see, download and print what you add, and the gallery’s owner can use it. Only the owner can remove it, unless you add from the PhotoSendr app: there you can remove your own.',
@@ -75,16 +78,16 @@
     sending:'Adding {done} of {total}. Keep this page open.', sent1:'1 item added.', sentN:'{n} items added.', failed1:'1 item wasn’t added.', failedN:'{n} items weren’t added.',
     retry:'Try again', tooBig:'Over 95 MB. Add it from the PhotoSendr app.', cantRead:'This browser can’t read this file.', offline:'Not sent.',
     photoBy:'Photo added by {name}', videoBy:'Video added by {name}', photo:'Added photo', video:'Added video',
-    ended:'The owner has stopped new photos for this gallery.', full:'This gallery is full.',
+    ended:'The owner has closed this gallery to new items.', full:'This gallery is full.',
     gone:'This gallery has expired or was taken down.', bad:'This link is incomplete. Ask for it again.', error:'Couldn’t open the gallery. Check your connection.',
-    reload:'Try again', report:'Report', terms:'Terms', privacy:'Privacy', title:'Add photos to {title}', untitled:'Shared gallery'
+    reload:'Try again', report:'Report', terms:'Terms', privacy:'Privacy', title:'Add to {title}', untitled:'Shared gallery'
   };
   var L10N = {
-    de:{hintReview:'Nach der Freigabe können alle mit dem Link ansehen, herunterladen und drucken, was du hinzufügst. Wer die Galerie erstellt hat, darf es verwenden, und nur diese Person kann es entfernen.',sentReview:'Hinzugefügt. In der Galerie erscheint es nach der Freigabe.',waits:'Wartet',name:'Dein Name (optional)',add:'Fotos und Videos hinzufügen',view:'Galerie ansehen',app:'In der App hinzufügen',from:'Von {name}',until:'Offen bis {date}',hint:'Alle mit dem Link können ansehen, herunterladen und drucken, was du hinzufügst, und wer die Galerie erstellt hat, darf es verwenden. Nur diese Person kann es entfernen.',hintApp:'Alle mit dem Link können ansehen, herunterladen und drucken, was du hinzufügst, und wer die Galerie erstellt hat, darf es verwenden. Nur diese Person kann es entfernen. In der PhotoSendr-App kannst du selbst entfernen, was du hinzugefügt hast.',sending:'{done} von {total} hinzugefügt. Lass diese Seite geöffnet.',sent1:'1 Objekt hinzugefügt.',sentN:'{n} Objekte hinzugefügt.',failed1:'1 Objekt wurde nicht hinzugefügt.',failedN:'{n} Objekte wurden nicht hinzugefügt.',retry:'Erneut versuchen',tooBig:'Über 95 MB. Füge es in der PhotoSendr-App hinzu.',cantRead:'Dieser Browser kann die Datei nicht lesen.',offline:'Nicht gesendet.',photoBy:'Foto von {name}',videoBy:'Video von {name}',photo:'Hinzugefügtes Foto',video:'Hinzugefügtes Video',ended:'Für diese Galerie werden keine neuen Fotos mehr angenommen.',full:'Diese Galerie ist voll.',gone:'Diese Galerie ist abgelaufen oder wurde entfernt.',bad:'Dieser Link ist unvollständig. Bitte noch einmal darum.',error:'Die Galerie konnte nicht geöffnet werden. Prüfe deine Verbindung.',reload:'Erneut versuchen',report:'Melden',terms:'AGB',privacy:'Datenschutz',title:'Fotos zu {title} hinzufügen',untitled:'Geteilte Galerie'},
-    es:{hintReview:'Cuando se apruebe lo que añades, cualquiera con el enlace podrá verlo, descargarlo e imprimirlo. Quien creó la galería puede usarlo, y solo esa persona puede quitarlo.',sentReview:'Añadido. Aparecerá en la galería cuando se apruebe.',waits:'Pendiente',name:'Tu nombre (opcional)',add:'Añadir fotos y vídeos',view:'Ver galería',app:'Añadir desde la app',from:'De {name}',until:'Abierta hasta el {date}',hint:'Cualquiera con el enlace puede ver, descargar e imprimir lo que añadas, y quien creó la galería puede usarlo. Solo esa persona puede quitarlo.',hintApp:'Cualquiera con el enlace puede ver, descargar e imprimir lo que añadas, y quien creó la galería puede usarlo. Solo esa persona puede quitarlo, salvo que lo añadas desde la app PhotoSendr: allí puedes quitar lo tuyo.',sending:'{done} de {total} añadidos. No cierres esta página.',sent1:'1 elemento añadido.',sentN:'{n} elementos añadidos.',failed1:'1 elemento no se añadió.',failedN:'{n} elementos no se añadieron.',retry:'Reintentar',tooBig:'Más de 95 MB. Añádelo desde la app PhotoSendr.',cantRead:'Este navegador no puede leer el archivo.',offline:'No enviado.',photoBy:'Foto de {name}',videoBy:'Vídeo de {name}',photo:'Foto añadida',video:'Vídeo añadido',ended:'Esta galería ya no admite fotos nuevas.',full:'Esta galería está llena.',gone:'Esta galería ha caducado o se ha retirado.',bad:'Este enlace está incompleto. Pídelo de nuevo.',error:'No se pudo abrir la galería. Comprueba tu conexión.',reload:'Reintentar',report:'Denunciar',terms:'Términos',privacy:'Privacidad',title:'Añadir fotos a {title}',untitled:'Galería compartida'},
-    fr:{hintReview:'Une fois vos ajouts approuvés, toute personne ayant le lien peut les voir, les télécharger et les imprimer. Le propriétaire de la galerie peut les utiliser, et lui seul peut les retirer.',sentReview:'Ajouté. Visible dans la galerie dès que le propriétaire l’aura approuvé.',waits:'En attente',name:'Votre nom (facultatif)',add:'Ajouter des photos et vidéos',view:'Voir la galerie',app:'Ajouter depuis l’app',from:'De {name}',until:'Ouverte jusqu’au {date}',hint:'Toute personne ayant le lien peut voir, télécharger et imprimer ce que vous ajoutez, et le propriétaire de la galerie peut l’utiliser. Lui seul peut le retirer.',hintApp:'Toute personne ayant le lien peut voir, télécharger et imprimer ce que vous ajoutez, et le propriétaire de la galerie peut l’utiliser. Lui seul peut le retirer, sauf si vous ajoutez depuis l’app PhotoSendr : vous pouvez alors retirer vos propres ajouts.',sending:'{done} sur {total} ajoutés. Gardez cette page ouverte.',sent1:'1 élément ajouté.',sentN:'{n} éléments ajoutés.',failed1:'1 élément n’a pas été ajouté.',failedN:'{n} éléments n’ont pas été ajoutés.',retry:'Réessayer',tooBig:'Plus de 95 Mo. Ajoutez-la depuis l’app PhotoSendr.',cantRead:'Ce navigateur ne peut pas lire ce fichier.',offline:'Non envoyé.',photoBy:'Photo ajoutée par {name}',videoBy:'Vidéo ajoutée par {name}',photo:'Photo ajoutée',video:'Vidéo ajoutée',ended:'Cette galerie n’accepte plus de nouvelles photos.',full:'Cette galerie est pleine.',gone:'Cette galerie a expiré ou a été retirée.',bad:'Ce lien est incomplet. Demandez-le à nouveau.',error:'Impossible d’ouvrir la galerie. Vérifiez votre connexion.',reload:'Réessayer',report:'Signaler',terms:'Conditions',privacy:'Confidentialité',title:'Ajouter des photos à {title}',untitled:'Galerie partagée'},
-    it:{hintReview:'Dopo l’approvazione, chiunque abbia il link può vedere, scaricare e stampare ciò che aggiungi. Chi ha creato la galleria può usarlo, e solo quella persona può rimuoverlo.',sentReview:'Aggiunto. Comparirà nella galleria dopo l’approvazione.',waits:'In attesa',name:'Il tuo nome (facoltativo)',add:'Aggiungi foto e video',view:'Vedi galleria',app:'Aggiungi dall’app',from:'Da {name}',until:'Aperta fino al {date}',hint:'Chiunque abbia il link può vedere, scaricare e stampare ciò che aggiungi, e chi ha creato la galleria può usarlo. Solo quella persona può rimuoverlo.',hintApp:'Chiunque abbia il link può vedere, scaricare e stampare ciò che aggiungi, e chi ha creato la galleria può usarlo. Solo quella persona può rimuoverlo, a meno che tu non lo aggiunga dall’app PhotoSendr: lì puoi rimuovere ciò che hai aggiunto.',sending:'{done} di {total} aggiunti. Tieni aperta questa pagina.',sent1:'1 elemento aggiunto.',sentN:'{n} elementi aggiunti.',failed1:'1 elemento non è stato aggiunto.',failedN:'{n} elementi non sono stati aggiunti.',retry:'Riprova',tooBig:'Oltre 95 MB. Aggiungilo dall’app PhotoSendr.',cantRead:'Questo browser non riesce a leggere il file.',offline:'Non inviato.',photoBy:'Foto aggiunta da {name}',videoBy:'Video aggiunto da {name}',photo:'Foto aggiunta',video:'Video aggiunto',ended:'Questa galleria non accetta più nuove foto.',full:'Questa galleria è piena.',gone:'Questa galleria è scaduta o è stata rimossa.',bad:'Questo link è incompleto. Chiedilo di nuovo.',error:'Impossibile aprire la galleria. Controlla la connessione.',reload:'Riprova',report:'Segnala',terms:'Termini',privacy:'Privacy',title:'Aggiungi foto a {title}',untitled:'Galleria condivisa'},
-    pt:{hintReview:'Depois da aprovação, qualquer pessoa com o link pode ver, baixar e imprimir o que você adicionar. Quem criou a galeria pode usar, e só essa pessoa pode remover.',sentReview:'Adicionado. Aparece na galeria depois da aprovação.',waits:'Aguardando',name:'Seu nome (opcional)',add:'Adicionar fotos e vídeos',view:'Ver galeria',app:'Adicionar pelo app',from:'De {name}',until:'Aberta até {date}',hint:'Qualquer pessoa com o link pode ver, baixar e imprimir o que você adicionar, e quem criou a galeria pode usar. Só essa pessoa pode remover.',hintApp:'Qualquer pessoa com o link pode ver, baixar e imprimir o que você adicionar, e quem criou a galeria pode usar. Só essa pessoa pode remover, a menos que você adicione pelo app PhotoSendr: lá você pode remover o que é seu.',sending:'{done} de {total} adicionados. Mantenha esta página aberta.',sent1:'1 item adicionado.',sentN:'{n} itens adicionados.',failed1:'1 item não foi adicionado.',failedN:'{n} itens não foram adicionados.',retry:'Tentar de novo',tooBig:'Mais de 95 MB. Adicione pelo app PhotoSendr.',cantRead:'Este navegador não consegue ler o arquivo.',offline:'Não enviado.',photoBy:'Foto adicionada por {name}',videoBy:'Vídeo adicionado por {name}',photo:'Foto adicionada',video:'Vídeo adicionado',ended:'Esta galeria não aceita mais fotos novas.',full:'Esta galeria está cheia.',gone:'Esta galeria expirou ou foi removida.',bad:'Este link está incompleto. Peça de novo.',error:'Não foi possível abrir a galeria. Verifique sua conexão.',reload:'Tentar de novo',report:'Denunciar',terms:'Termos',privacy:'Privacidade',title:'Adicionar fotos a {title}',untitled:'Galeria compartilhada'}
+    de:{hintReview:'Nach der Freigabe können alle mit dem Link ansehen, herunterladen und drucken, was du hinzufügst. Wer die Galerie erstellt hat, darf es verwenden, und nur diese Person kann es entfernen.',sentReview:'Hinzugefügt. In der Galerie erscheint es nach der Freigabe.',waits:'Wartet',name:'Dein Name (optional)',add:'Fotos, Videos oder PDFs hinzufügen',pdfBy:'PDF von {name}',pdf:'Hinzugefügtes PDF',pdfWait:'PDFs erscheinen erst nach der Freigabe.',view:'Galerie ansehen',app:'In der App hinzufügen',from:'Von {name}',until:'Offen bis {date}',hint:'Alle mit dem Link können ansehen, herunterladen und drucken, was du hinzufügst, und wer die Galerie erstellt hat, darf es verwenden. Nur diese Person kann es entfernen.',hintApp:'Alle mit dem Link können ansehen, herunterladen und drucken, was du hinzufügst, und wer die Galerie erstellt hat, darf es verwenden. Nur diese Person kann es entfernen. In der PhotoSendr-App kannst du selbst entfernen, was du hinzugefügt hast.',sending:'{done} von {total} hinzugefügt. Lass diese Seite geöffnet.',sent1:'1 Objekt hinzugefügt.',sentN:'{n} Objekte hinzugefügt.',failed1:'1 Objekt wurde nicht hinzugefügt.',failedN:'{n} Objekte wurden nicht hinzugefügt.',retry:'Erneut versuchen',tooBig:'Über 95 MB. Füge es in der PhotoSendr-App hinzu.',cantRead:'Dieser Browser kann die Datei nicht lesen.',offline:'Nicht gesendet.',photoBy:'Foto von {name}',videoBy:'Video von {name}',photo:'Hinzugefügtes Foto',video:'Hinzugefügtes Video',ended:'Diese Galerie nimmt nichts Neues mehr an.',full:'Diese Galerie ist voll.',gone:'Diese Galerie ist abgelaufen oder wurde entfernt.',bad:'Dieser Link ist unvollständig. Bitte noch einmal darum.',error:'Die Galerie konnte nicht geöffnet werden. Prüfe deine Verbindung.',reload:'Erneut versuchen',report:'Melden',terms:'AGB',privacy:'Datenschutz',title:'Zu {title} hinzufügen',untitled:'Geteilte Galerie'},
+    es:{hintReview:'Cuando se apruebe lo que añades, cualquiera con el enlace podrá verlo, descargarlo e imprimirlo. Quien creó la galería puede usarlo, y solo esa persona puede quitarlo.',sentReview:'Añadido. Aparecerá en la galería cuando se apruebe.',waits:'Pendiente',name:'Tu nombre (opcional)',add:'Añadir fotos, vídeos o PDF',pdfBy:'PDF de {name}',pdf:'PDF añadido',pdfWait:'Los PDF aparecen cuando se aprueban.',view:'Ver galería',app:'Añadir desde la app',from:'De {name}',until:'Abierta hasta el {date}',hint:'Cualquiera con el enlace puede ver, descargar e imprimir lo que añadas, y quien creó la galería puede usarlo. Solo esa persona puede quitarlo.',hintApp:'Cualquiera con el enlace puede ver, descargar e imprimir lo que añadas, y quien creó la galería puede usarlo. Solo esa persona puede quitarlo, salvo que lo añadas desde la app PhotoSendr: allí puedes quitar lo tuyo.',sending:'{done} de {total} añadidos. No cierres esta página.',sent1:'1 elemento añadido.',sentN:'{n} elementos añadidos.',failed1:'1 elemento no se añadió.',failedN:'{n} elementos no se añadieron.',retry:'Reintentar',tooBig:'Más de 95 MB. Añádelo desde la app PhotoSendr.',cantRead:'Este navegador no puede leer el archivo.',offline:'No enviado.',photoBy:'Foto de {name}',videoBy:'Vídeo de {name}',photo:'Foto añadida',video:'Vídeo añadido',ended:'Esta galería ya no admite elementos nuevos.',full:'Esta galería está llena.',gone:'Esta galería ha caducado o se ha retirado.',bad:'Este enlace está incompleto. Pídelo de nuevo.',error:'No se pudo abrir la galería. Comprueba tu conexión.',reload:'Reintentar',report:'Denunciar',terms:'Términos',privacy:'Privacidad',title:'Añadir a {title}',untitled:'Galería compartida'},
+    fr:{hintReview:'Une fois vos ajouts approuvés, toute personne ayant le lien peut les voir, les télécharger et les imprimer. Le propriétaire de la galerie peut les utiliser, et lui seul peut les retirer.',sentReview:'Ajouté. Visible dans la galerie dès que le propriétaire l’aura approuvé.',waits:'En attente',name:'Votre nom (facultatif)',add:'Ajouter des photos, vidéos ou PDF',pdfBy:'PDF ajouté par {name}',pdf:'PDF ajouté',pdfWait:'Les PDF apparaissent dès que le propriétaire les a approuvés.',view:'Voir la galerie',app:'Ajouter depuis l’app',from:'De {name}',until:'Ouverte jusqu’au {date}',hint:'Toute personne ayant le lien peut voir, télécharger et imprimer ce que vous ajoutez, et le propriétaire de la galerie peut l’utiliser. Lui seul peut le retirer.',hintApp:'Toute personne ayant le lien peut voir, télécharger et imprimer ce que vous ajoutez, et le propriétaire de la galerie peut l’utiliser. Lui seul peut le retirer, sauf si vous ajoutez depuis l’app PhotoSendr : vous pouvez alors retirer vos propres ajouts.',sending:'{done} sur {total} ajoutés. Gardez cette page ouverte.',sent1:'1 élément ajouté.',sentN:'{n} éléments ajoutés.',failed1:'1 élément n’a pas été ajouté.',failedN:'{n} éléments n’ont pas été ajoutés.',retry:'Réessayer',tooBig:'Plus de 95 Mo. Ajoutez-la depuis l’app PhotoSendr.',cantRead:'Ce navigateur ne peut pas lire ce fichier.',offline:'Non envoyé.',photoBy:'Photo ajoutée par {name}',videoBy:'Vidéo ajoutée par {name}',photo:'Photo ajoutée',video:'Vidéo ajoutée',ended:'Cette galerie n’accepte plus de nouveaux éléments.',full:'Cette galerie est pleine.',gone:'Cette galerie a expiré ou a été retirée.',bad:'Ce lien est incomplet. Demandez-le à nouveau.',error:'Impossible d’ouvrir la galerie. Vérifiez votre connexion.',reload:'Réessayer',report:'Signaler',terms:'Conditions',privacy:'Confidentialité',title:'Ajouter à {title}',untitled:'Galerie partagée'},
+    it:{hintReview:'Dopo l’approvazione, chiunque abbia il link può vedere, scaricare e stampare ciò che aggiungi. Chi ha creato la galleria può usarlo, e solo quella persona può rimuoverlo.',sentReview:'Aggiunto. Comparirà nella galleria dopo l’approvazione.',waits:'In attesa',name:'Il tuo nome (facoltativo)',add:'Aggiungi foto, video o PDF',pdfBy:'PDF aggiunto da {name}',pdf:'PDF aggiunto',pdfWait:'I PDF compaiono dopo l’approvazione.',view:'Vedi galleria',app:'Aggiungi dall’app',from:'Da {name}',until:'Aperta fino al {date}',hint:'Chiunque abbia il link può vedere, scaricare e stampare ciò che aggiungi, e chi ha creato la galleria può usarlo. Solo quella persona può rimuoverlo.',hintApp:'Chiunque abbia il link può vedere, scaricare e stampare ciò che aggiungi, e chi ha creato la galleria può usarlo. Solo quella persona può rimuoverlo, a meno che tu non lo aggiunga dall’app PhotoSendr: lì puoi rimuovere ciò che hai aggiunto.',sending:'{done} di {total} aggiunti. Tieni aperta questa pagina.',sent1:'1 elemento aggiunto.',sentN:'{n} elementi aggiunti.',failed1:'1 elemento non è stato aggiunto.',failedN:'{n} elementi non sono stati aggiunti.',retry:'Riprova',tooBig:'Oltre 95 MB. Aggiungilo dall’app PhotoSendr.',cantRead:'Questo browser non riesce a leggere il file.',offline:'Non inviato.',photoBy:'Foto aggiunta da {name}',videoBy:'Video aggiunto da {name}',photo:'Foto aggiunta',video:'Video aggiunto',ended:'Questa galleria non accetta più nuovi elementi.',full:'Questa galleria è piena.',gone:'Questa galleria è scaduta o è stata rimossa.',bad:'Questo link è incompleto. Chiedilo di nuovo.',error:'Impossibile aprire la galleria. Controlla la connessione.',reload:'Riprova',report:'Segnala',terms:'Termini',privacy:'Privacy',title:'Aggiungi a {title}',untitled:'Galleria condivisa'},
+    pt:{hintReview:'Depois da aprovação, qualquer pessoa com o link pode ver, baixar e imprimir o que você adicionar. Quem criou a galeria pode usar, e só essa pessoa pode remover.',sentReview:'Adicionado. Aparece na galeria depois da aprovação.',waits:'Aguardando',name:'Seu nome (opcional)',add:'Adicionar fotos, vídeos ou PDFs',pdfBy:'PDF adicionado por {name}',pdf:'PDF adicionado',pdfWait:'Os PDFs aparecem depois da aprovação.',view:'Ver galeria',app:'Adicionar pelo app',from:'De {name}',until:'Aberta até {date}',hint:'Qualquer pessoa com o link pode ver, baixar e imprimir o que você adicionar, e quem criou a galeria pode usar. Só essa pessoa pode remover.',hintApp:'Qualquer pessoa com o link pode ver, baixar e imprimir o que você adicionar, e quem criou a galeria pode usar. Só essa pessoa pode remover, a menos que você adicione pelo app PhotoSendr: lá você pode remover o que é seu.',sending:'{done} de {total} adicionados. Mantenha esta página aberta.',sent1:'1 item adicionado.',sentN:'{n} itens adicionados.',failed1:'1 item não foi adicionado.',failedN:'{n} itens não foram adicionados.',retry:'Tentar de novo',tooBig:'Mais de 95 MB. Adicione pelo app PhotoSendr.',cantRead:'Este navegador não consegue ler o arquivo.',offline:'Não enviado.',photoBy:'Foto adicionada por {name}',videoBy:'Vídeo adicionado por {name}',photo:'Foto adicionada',video:'Vídeo adicionado',ended:'Esta galeria não aceita mais itens novos.',full:'Esta galeria está cheia.',gone:'Esta galeria expirou ou foi removida.',bad:'Este link está incompleto. Peça de novo.',error:'Não foi possível abrir a galeria. Verifique sua conexão.',reload:'Tentar de novo',report:'Denunciar',terms:'Termos',privacy:'Privacidade',title:'Adicionar a {title}',untitled:'Galeria compartilhada'}
   };
   var LANG = (new URLSearchParams(location.search).get('lang') || navigator.language || 'en');
   var STR = L10N[LANG.slice(0, 2).toLowerCase()] || EN;
@@ -154,7 +157,7 @@
       var name = el('input', { type: 'text', id: 'by', maxlength: '60', autocomplete: 'name' });
       try { name.value = localStorage.getItem('photosendr.name') || ''; } catch(e){}
       name.addEventListener('input', function(){ try { localStorage.setItem('photosendr.name', name.value); } catch(e){} });
-      var file = el('input', { type: 'file', multiple: '', hidden: '', accept: 'image/*,video/mp4,video/quicktime' });
+      var file = el('input', { type: 'file', multiple: '', hidden: '', accept: 'image/*,video/mp4,video/quicktime,application/pdf' });
       file.addEventListener('change', function(){ add(file.files); file.value = ''; });
       var add_ = el('button', { class: 'btn', type: 'button', text: t('add') });
       add_.addEventListener('click', function(){ file.click(); });
@@ -163,7 +166,7 @@
       // The app is offered, never opened by itself.
       var app = IS_APPLE && el('a', { class: 'btn ghost', href: 'photosendr://add/' + ID + '#' + KEY, text: t('app') });
       main.appendChild(el('div', { class: 'row' }, [add_, view, app, file]));
-      main.appendChild(el('p', { class: 'hint', text: t(d.review ? 'hintReview' : IS_APPLE ? 'hintApp' : 'hint') }));
+      main.appendChild(el('p', { class: 'hint', text: t(d.review ? 'hintReview' : IS_APPLE ? 'hintApp' : 'hint') + (d.review ? '' : ' ' + t('pdfWait')) }));
     }
     status = el('p', { class: 'status', role: 'status' });
     main.appendChild(status);
@@ -172,10 +175,21 @@
     d.items.filter(function(it){ return it.live !== false; }).reverse().forEach(function(it){ grid.appendChild(tile(it)); });
   }
 
-  function label(it){ return it.by ? t(it.type === 'video' ? 'videoBy' : 'photoBy', { name: it.by }) : t(it.type === 'video' ? 'video' : 'photo'); }
+  function label(it){
+    var kind = it.type === 'video' || it.type === 'pdf' ? it.type : 'photo';
+    return (it.by ? t(kind + 'By', { name: it.by }) : t(kind)) + (it.name ? ', ' + it.name : '');
+  }
+  // A PDF has no picture here: its page and its name.
+  function paper(name){
+    var d = el('span', { class: 'paper', 'aria-hidden': 'true' });
+    d.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6zM14 3v4h4"/></svg>';
+    d.appendChild(el('span', { text: name || 'PDF' }));
+    return d;
+  }
   function tile(it){
     var src = (it.thumb || (it.type === 'photo' ? it.url : '')).replace('${f}', 't.jpg');
     var li = el('li', { class: 'tile' });
+    if(!src && it.type === 'pdf') li.appendChild(paper(it.name));
     li.appendChild(src ? el('img', { src: src, alt: label(it), loading: 'lazy', decoding: 'async' }) : el('span', { role: 'img', 'aria-label': label(it) }));
     if(it.type === 'video') li.insertAdjacentHTML('beforeend', '<svg class="play" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 0l11 6L1 12z"/></svg>');
     var line = it.waits ? t('waits') : it.by;
@@ -188,15 +202,21 @@
     if(crypto.randomUUID) return crypto.randomUUID().toUpperCase();
     return Array.from(crypto.getRandomValues(new Uint8Array(16)), function(b){ return b.toString(16).padStart(2, '0'); }).join('').toUpperCase();
   }
+  function kindOf(f){
+    if(f.type === 'application/pdf' || /\.pdf$/i.test(f.name)) return 'pdf';
+    return /^video\//.test(f.type) || /\.(mp4|mov|m4v)$/i.test(f.name) ? 'video' : 'photo';
+  }
+  // A PDF always waits for the owner.
+  function waits(type){ return info.review || type === 'pdf'; }
   function add(files){
     Array.prototype.slice.call(files).forEach(function(f){
-      var job = { file: f, record: ID + '-c' + uuid(), type: /^video\//.test(f.type) || /\.(mp4|mov|m4v)$/i.test(f.name) ? 'video' : 'photo', state: 'wait' };
+      var job = { file: f, record: ID + '-c' + uuid(), type: kindOf(f), state: 'wait' };
       job.li = el('li', { class: 'tile sending' });
       grid.insertBefore(job.li, grid.firstChild);
       jobs.push(job);
       if(room <= 0) return failed(job, t('full'), false);
       room--;
-      if(job.type === 'video' && f.size > MAX_BYTES) return failed(job, t('tooBig'), false);
+      if(job.type !== 'photo' && f.size > MAX_BYTES) return failed(job, t('tooBig'), false);
     });
     next();
   }
@@ -215,6 +235,7 @@
       job.li.textContent = '';
       job.li.className = 'tile sending';
       if(job.thumbURL) job.li.appendChild(el('img', { src: job.thumbURL, alt: '' }));
+      else if(job.type === 'pdf') job.li.appendChild(paper(job.file.name));
       job.bar = el('progress', { max: '1', value: '0', 'aria-label': job.file.name });
       job.li.appendChild(job.bar);
       if(DEMO) return;
@@ -226,12 +247,12 @@
         job.itemReceipt = r;
         return again(function(){
           return fetch(API + ID + '/item', { method: 'POST', headers: headers({ 'content-type': 'application/json' }),
-            body: JSON.stringify({ record: job.record, type: job.type, by: by, name: '', item: job.itemReceipt, thumb: job.thumbReceipt }) }).then(check);
+            body: JSON.stringify({ record: job.record, type: job.type, by: by, name: job.type === 'pdf' ? job.file.name : '', item: job.itemReceipt, thumb: job.thumbReceipt }) }).then(check);
         });
       });
     }).then(function(){
       job.state = 'done'; untold++;
-      job.li.replaceWith(tile({ type: job.type, by: by, thumb: job.thumbURL || '', url: '', waits: info.review }));
+      job.li.replaceWith(tile({ type: job.type, by: by, name: job.type === 'pdf' ? job.file.name : '', thumb: job.thumbURL || '', url: '', waits: waits(job.type) }));
       job.file = job.body = job.thumb = null;
     }).catch(function(e){
       var code = e && e.code;
@@ -268,7 +289,10 @@
     if(busy) out.push(t('sending', { done: done, total: done + busy }));
     else {
       if(done && info.review) out.push(t('sentReview'));
-      else if(done) out.push(done === 1 ? t('sent1') : t('sentN', { n: done }));
+      else if(done){
+        out.push(done === 1 ? t('sent1') : t('sentN', { n: done }));
+        if(jobs.some(function(j){ return j.state === 'done' && j.type === 'pdf'; })) out.push(t('pdfWait'));
+      }
       if(bad) out.push(bad === 1 ? t('failed1') : t('failedN', { n: bad }));
     }
     status.textContent = out.join(' ');
@@ -309,9 +333,10 @@
   }
 
   // Photos are redrawn at 2,048 px, as the app sends them; the copy carries
-  // no location or camera details. Videos go as they are.
+  // no location or camera details. Videos and PDFs go as they are.
   function prepare(job){
     if(job.body) return Promise.resolve();
+    if(job.type === 'pdf') return isPDF(job.file).then(function(ok){ if(!ok) throw err('read'); job.body = job.file; });
     return (job.type === 'video' ? poster(job.file) : picture(job.file)).then(function(src){
       if(!src) { job.body = job.file; return; }
       return draw(src, 480, .6).then(function(b){
@@ -320,6 +345,9 @@
         return draw(src, 2048, .85).then(function(full){ job.body = full; });
       }).then(function(){ if(src.close) src.close(); if(src._url) URL.revokeObjectURL(src._url); });
     });
+  }
+  function isPDF(file){
+    return file.slice(0, 5).arrayBuffer().then(function(b){ return String.fromCharCode.apply(null, new Uint8Array(b)) === '%PDF-'; }, function(){ return false; });
   }
   function picture(file){
     return new Promise(function(ok, no){
@@ -360,8 +388,8 @@
     function pic(a, b){ return 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9 9"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="' + a + '"/><stop offset="1" stop-color="' + b + '"/></linearGradient></defs><rect width="9" height="9" fill="url(#g)"/></svg>'); }
     var q = new URLSearchParams(location.search).get('demo');
     return { title: 'Lena and Marco, 12 June', from: 'Lena', expiresAt: Date.now() + 20 * 864e5, open: q !== 'ended', review: q === 'review', room: 290, full: q === 'full',
-      items: q === 'empty' ? [] : [['Anna', 'photo', '#e8a05c', '#8c3b4a'], ['Tom', 'photo', '#5c9ee8', '#2d3b7a'], ['', 'photo', '#9ed08a', '#2c6b57'], ['Grandma Rosalinde and Grandpa', 'video', '#d58ad0', '#5a2c6b']]
-        .map(function(r, i){ return { id: 'd' + i, by: r[0], type: r[1], thumb: pic(r[2], r[3]), url: '' }; }) };
+      items: q === 'empty' ? [] : [['Anna', 'photo', '#e8a05c', '#8c3b4a'], ['Tom', 'photo', '#5c9ee8', '#2d3b7a'], ['', 'photo', '#9ed08a', '#2c6b57'], ['Grandma Rosalinde and Grandpa', 'video', '#d58ad0', '#5a2c6b'], ['Lena', 'pdf', '', '', 'Seating plan and menu.pdf']]
+        .map(function(r, i){ return { id: 'd' + i, by: r[0], type: r[1], name: r[4] || '', thumb: r[2] && pic(r[2], r[3]), url: '' }; }) };
   }
   load();
 })();
