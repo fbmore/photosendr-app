@@ -1149,7 +1149,8 @@
       var isPdf = type === 'pdf';
       var isFile = type === 'file';
       var isAudio = type === 'audio';
-      var given = cleanName(names[i]) || cleanText(addedBy[i], 60);
+      // A PDF someone added has a name of its own, and says who added it too.
+      var given = [cleanName(names[i]), cleanText(addedBy[i], 60)].filter(Boolean).join(' · ');
       var name = cleanName(names[i]) || (isPdf ? (title.replace(/[^\w\- ]+/g,'').trim() || 'document')+(pdfEntries.length ? '-'+(pdfEntries.length+1) : '')+'.pdf'
                        : isFile ? 'file-'+(i+1)
                        : isAudio ? 'audio-'+(i+1)+'.m4a'
@@ -1533,7 +1534,9 @@
   function loadPdfDoc(url){
     if(pdfDocs[url]) return pdfDocs[url];
     pdfDocs[url] = Promise.all([loadPdfLib(), fetchAsset(url)]).then(function(r){
-      return r[0].getDocument({ data: r[1] }).promise;
+      // No eval: this pdf.js would let a crafted font run code on the page
+      // (CVE-2024-4367), and PDFs here can come from people the owner invited.
+      return r[0].getDocument({ data: r[1], isEvalSupported: false }).promise;
     });
     pdfDocs[url].catch(function(){ delete pdfDocs[url]; });
     return pdfDocs[url];
