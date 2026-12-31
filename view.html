@@ -34,6 +34,14 @@
     display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px;overflow:hidden}
   .from .avatar img{width:100%;height:100%;object-fit:cover;display:block}
   .from .fromname{font-weight:600;font-size:15px;margin-top:2px}
+  .others{display:flex;align-items:center;gap:8px;margin-top:4px;color:var(--muted);font-size:14px}
+  .others .faces{display:flex;flex:none}
+  .others .face{width:24px;height:24px;box-sizing:content-box;border:2px solid var(--canvas);border-radius:50%;background:#48484a;color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:600;font-size:11px;overflow:hidden}
+  .others .face + .face{margin-left:-7px}
+  .others .face:first-child{margin-left:-2px}
+  .others .face img{width:100%;height:100%;object-fit:cover;display:block}
+  .others .face svg{width:14px;height:14px}
   .from .note{margin:2px 0 0;color:rgba(255,255,255,.85);font-size:15px;white-space:pre-line;overflow-wrap:anywhere}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
   .grid a{display:block;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--surface);align-self:start}
@@ -466,7 +474,7 @@
     slideshowBtn:'Slideshow', downloading:'Downloading…', downloadFailed:'Couldn’t download — tap to retry',
     copyLink:'Copy link', copied:'Link copied', copyFailed:'Copy the link below', copyLinkTo:'Copy link to this {kind}',
     linkField:'Link to this item', titleSuffix:' - shared via PhotoSendr',
-    from:'From {name}', saveToPhotos:'Save to Photos', saveToPhotosN:'Save to Photos ({n})',
+    from:'From {name}', otherOne:'+ 1 other', others:'+ {n} others', saveToPhotos:'Save to Photos', saveToPhotosN:'Save to Photos ({n})',
     shareItem:'Share…', sharePhotos:'Share photos…', shareReady:'Ready — tap again to save',
     shareFailed:'Couldn’t share — use Download instead', preparingN:'Preparing… {done}/{total}',
     loading:'Loading photos, videos and files…',
@@ -534,7 +542,7 @@
       slideshowBtn:'Presentazione', downloading:'Download…', downloadFailed:'Download non riuscito — tocca per riprovare',
       copyLink:'Copia link', copied:'Link copiato', copyFailed:'Copia il link qui sotto', copyLinkTo:'Copia il link ({kind})',
       linkField:'Link a questo elemento', titleSuffix:' — condiviso con PhotoSendr',
-      from:'Da {name}', saveToPhotos:'Salva in Foto', saveToPhotosN:'Salva in Foto ({n})',
+      from:'Da {name}', otherOne:'+ 1 altra persona', others:'+ altre {n} persone', saveToPhotos:'Salva in Foto', saveToPhotosN:'Salva in Foto ({n})',
       shareItem:'Condividi…', sharePhotos:'Condividi foto…', shareReady:'Pronto — tocca di nuovo per salvare',
       shareFailed:'Condivisione non riuscita — usa Scarica', preparingN:'Preparazione… {done}/{total}',
       loading:'Caricamento di foto, video e file…',
@@ -601,7 +609,7 @@
       slideshowBtn:'Diaporama', downloading:'Téléchargement…', downloadFailed:'Échec du téléchargement — touchez pour réessayer',
       copyLink:'Copier le lien', copied:'Lien copié', copyFailed:'Copiez le lien ci-dessous', copyLinkTo:'Copier le lien ({kind})',
       linkField:'Lien vers cet élément', titleSuffix:' — partagé via PhotoSendr',
-      from:'De {name}', saveToPhotos:'Enregistrer dans Photos', saveToPhotosN:'Enregistrer dans Photos ({n})',
+      from:'De {name}', otherOne:'+ 1 autre', others:'+ {n} autres', saveToPhotos:'Enregistrer dans Photos', saveToPhotosN:'Enregistrer dans Photos ({n})',
       shareItem:'Partager…', sharePhotos:'Partager les photos…', shareReady:'Prêt — touchez à nouveau pour enregistrer',
       shareFailed:'Échec du partage — utilisez Télécharger', preparingN:'Préparation… {done}/{total}',
       loading:'Chargement des photos, vidéos et fichiers…',
@@ -668,7 +676,7 @@
       slideshowBtn:'Diashow', downloading:'Wird geladen…', downloadFailed:'Laden fehlgeschlagen — zum Wiederholen tippen',
       copyLink:'Link kopieren', copied:'Link kopiert', copyFailed:'Kopiere den Link unten', copyLinkTo:'Link kopieren ({kind})',
       linkField:'Link zu diesem Element', titleSuffix:' — geteilt mit PhotoSendr',
-      from:'Von {name}', saveToPhotos:'In Fotos sichern', saveToPhotosN:'In Fotos sichern ({n})',
+      from:'Von {name}', otherOne:'+ 1 weitere Person', others:'+ {n} weitere', saveToPhotos:'In Fotos sichern', saveToPhotosN:'In Fotos sichern ({n})',
       shareItem:'Teilen…', sharePhotos:'Fotos teilen…', shareReady:'Bereit — zum Sichern erneut tippen',
       shareFailed:'Teilen fehlgeschlagen — nutze stattdessen Laden', preparingN:'Wird vorbereitet… {done}/{total}',
       loading:'Fotos, Videos und Dateien werden geladen…',
@@ -735,7 +743,7 @@
       slideshowBtn:'Pase', downloading:'Descargando…', downloadFailed:'No se pudo descargar — toca para reintentar',
       copyLink:'Copiar enlace', copied:'Enlace copiado', copyFailed:'Copia el enlace de abajo', copyLinkTo:'Copiar enlace ({kind})',
       linkField:'Enlace a este elemento', titleSuffix:' — compartido con PhotoSendr',
-      from:'De {name}', saveToPhotos:'Guardar en Fotos', saveToPhotosN:'Guardar en Fotos ({n})',
+      from:'De {name}', otherOne:'+ 1 más', others:'+ {n} más', saveToPhotos:'Guardar en Fotos', saveToPhotosN:'Guardar en Fotos ({n})',
       shareItem:'Compartir…', sharePhotos:'Compartir fotos…', shareReady:'Listo — toca otra vez para guardar',
       shareFailed:'No se pudo compartir — usa Descargar', preparingN:'Preparando… {done}/{total}',
       loading:'Cargando fotos, vídeos y archivos…',
@@ -833,6 +841,8 @@
       linkField:'Link para este item',
       titleSuffix:' — compartilhado com o PhotoSendr',
       from:'De {name}',
+      otherOne:'+ 1 pessoa',
+      others:'+ {n} pessoas',
       saveToPhotos:'Salvar nas Fotos',
       saveToPhotosN:'Salvar nas Fotos ({n})',
       shareItem:'Compartilhar…',
@@ -1052,6 +1062,40 @@
     }).catch(function(){ state(STR.renderError); });
   }
 
+  // "+ 3 others" under the owner's name: a few faces, a photo or an initial
+  // each. One person alone is named. Screen readers hear every name sent.
+  function othersRow(people, total){
+    var row = document.createElement('div'); row.className = 'others';
+    var faces = document.createElement('span'); faces.className = 'faces'; faces.setAttribute('aria-hidden', 'true');
+    var names = people.map(function(p){ return cleanText(p.name, 60); });
+    people.slice(0, 4).forEach(function(p, i){
+      var face = document.createElement('span'); face.className = 'face';
+      function initial(){
+        if(names[i]) face.textContent = Array.from(names[i])[0].toUpperCase();
+        else face.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.5"/><path d="M3.5 21a8.5 7 0 0 1 17 0z"/></svg>';
+      }
+      if(/^https:|^data:image\//.test(p.photo || '')){
+        var im = document.createElement('img'); im.alt = '';
+        im.onerror = initial;
+        im.src = p.photo.replace('${f}', 'sender.jpg'); face.appendChild(im);
+      } else initial();
+      faces.appendChild(face);
+    });
+    var label = document.createElement('span');
+    var known = names.filter(Boolean);
+    if(total === 1) label.textContent = known.length ? '+ ' + known[0] : STR.otherOne;
+    else {
+      label.textContent = t('others', { n: total });
+      if(known.length){
+        row.title = known.join(', ');
+        var all = document.createElement('span'); all.className = 'vh'; all.textContent = ': ' + known.join(', ');
+        label.appendChild(all);
+      }
+    }
+    row.appendChild(faces); row.appendChild(label);
+    return row;
+  }
+
   function render(rec){
     var f = rec.fields || {};
     var title = (f.title && f.title.value) || STR.sharedWithYou;
@@ -1073,9 +1117,14 @@
     var message = cleanText(f.message && f.message.value, 600);
     var senderPhoto = (f.senderPhoto && f.senderPhoto.value && f.senderPhoto.value.downloadURL || '').replace('${f}', 'sender.jpg');
 
+    // Who else added to the gallery (contribute.js): names, and photos of
+    // those who added from the app with one in their profile.
+    var people = (f.people && f.people.value) || [];
+    var peopleTotal = Math.max(people.length, (f.people && f.people.total) || 0);
+
     var photoEntries = [], videoEntries = [], pdfEntries = [], fileEntries = [], audioEntries = [], fullEntries = [], viewables = [];
     var html = '<h1></h1><div class="meta"></div>' +
-               ((senderName || message) ? '<div class="from"><span class="avatar" aria-hidden="true"></span><div><div class="fromname"></div><p class="note"></p></div></div>' : '') +
+               ((senderName || message || peopleTotal) ? '<div class="from"><span class="avatar" aria-hidden="true"></span><div><div class="fromname"></div><p class="note"></p></div></div>' : '') +
                '<div class="dlrow"></div><div class="grid">';
     // thumbs[] + thumbFor[]: a small copy per photo, keyed by item index.
     // Optional — records made before the app wrote them simply have none.
@@ -1188,6 +1237,7 @@
       if(senderName) fn.textContent = t('from', { name: senderName }); else fn.hidden = true;
       var nt = fromRow.querySelector('.note');
       if(message) nt.textContent = message; else nt.hidden = true;
+      if(peopleTotal) fromRow.lastChild.insertBefore(othersRow(people, peopleTotal), nt);
     }
     Array.prototype.forEach.call(content.querySelectorAll('.pdfwrap'), function(wrap){
       var dl = wrap.querySelector('.pdfdl');
@@ -2691,6 +2741,12 @@
     render({ fields: { title: { value: 'Weekend at the lake' }, expiresAt: { value: Date.now() + 6 * 86400000 },
                        items: { value: items }, itemTypes: { value: types }, itemNames: { value: names } } });
   }
+  // ?demo&people=N: a gallery N others added to.
+  function demoPeople(photo){
+    var n = parseInt((location.search.match(/[?&]people=(\d+)/) || [])[1], 10) || 0;
+    return { total: n, value: ['Anna', 'Marco', '', 'Zoë', 'Tom', 'Li'].slice(0, n).map(function(name, i){
+      return { name: name, photo: i === 1 ? photo : '' }; }) };
+  }
   function renderDemo(){
     if(PITCH){ renderPitch(); return; }
     var items = [], types = [];
@@ -2725,6 +2781,7 @@
                        senderName: { value: 'Francesco' },
                        message: { value: 'Photos from the weekend — the video is from the terrace.\nSave the ones you like!' },
                        senderPhoto: { value: { downloadURL: av.toDataURL('image/jpeg', 0.8) } },
+                       people: demoPeople(av.toDataURL('image/jpeg', 0.8)),
                        items: { value: items }, itemTypes: { value: types },
                        itemNames: { value: demoNames } } });
   }
