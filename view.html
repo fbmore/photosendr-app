@@ -486,7 +486,7 @@
     printSelectAll:'Select all', printSelectNone:'Select none', printCount:'{n} of {total} selected',
     printContinue:'Continue to Walgreens ({n})', printContinueAnyway:'Continue to Walgreens', printCancel:'Cancel',
     printPreparing:'Preparing…', printLowRes:'Low resolution for {size} — may print blurry', printTooSmall:'Too small to print at {size}', fmtSize:'Size', printPhotoN:'Photo {n}',
-    printErrExpired:'This link has expired, so it can’t be printed.',
+    printErrChanged:'A photo you chose is no longer in this gallery. Reload the page and choose again.', printErrExpired:'This link has expired, so it can’t be printed.',
     printErrBusy:'Too many print requests for this share. Try again in an hour.',
     printErrNone:'None of these photos are in the share any more.',
     printErrFailed:'Couldn’t reach Walgreens. Try again.',
@@ -554,7 +554,7 @@
       printSelectAll:'Seleziona tutto', printSelectNone:'Deseleziona tutto', printCount:'{n} di {total} selezionate',
       printContinue:'Continua su Walgreens ({n})', printContinueAnyway:'Continua su Walgreens', printCancel:'Annulla',
       printPreparing:'Preparazione…', printLowRes:'Bassa risoluzione per {size} — la stampa potrebbe essere sfocata', printTooSmall:'Troppo piccola per stampare in {size}', fmtSize:'Formato', printPhotoN:'Foto {n}',
-      printErrExpired:'Questo link è scaduto e non può essere stampato.',
+      printErrChanged:'Una foto che hai scelto non è più in questa galleria. Ricarica la pagina e scegli di nuovo.', printErrExpired:'Questo link è scaduto e non può essere stampato.',
       printErrBusy:'Troppe richieste di stampa per questa condivisione. Riprova tra un’ora.',
       printErrNone:'Nessuna di queste foto è ancora nella condivisione.',
       printErrFailed:'Impossibile contattare Walgreens. Riprova.',
@@ -621,7 +621,7 @@
       printSelectAll:'Tout sélectionner', printSelectNone:'Tout désélectionner', printCount:'{n} sur {total} sélectionnées',
       printContinue:'Continuer vers Walgreens ({n})', printContinueAnyway:'Continuer vers Walgreens', printCancel:'Annuler',
       printPreparing:'Préparation…', printLowRes:'Basse résolution pour {size} — le tirage risque d’être flou', printTooSmall:'Trop petite pour un tirage {size}', fmtSize:'Format', printPhotoN:'Photo {n}',
-      printErrExpired:'Ce lien a expiré et ne peut pas être imprimé.',
+      printErrChanged:'Une photo choisie n’est plus dans cette galerie. Rechargez la page et choisissez à nouveau.', printErrExpired:'Ce lien a expiré et ne peut pas être imprimé.',
       printErrBusy:'Trop de demandes d’impression pour ce partage. Réessayez dans une heure.',
       printErrNone:'Aucune de ces photos n’est encore dans le partage.',
       printErrFailed:'Impossible de joindre Walgreens. Réessayez.',
@@ -688,7 +688,7 @@
       printSelectAll:'Alle auswählen', printSelectNone:'Auswahl aufheben', printCount:'{n} von {total} ausgewählt',
       printContinue:'Weiter zu Walgreens ({n})', printContinueAnyway:'Weiter zu Walgreens', printCancel:'Abbrechen',
       printPreparing:'Wird vorbereitet…', printLowRes:'Geringe Auflösung für {size} — Abzug kann unscharf werden', printTooSmall:'Zu klein für einen Abzug in {size}', fmtSize:'Größe', printPhotoN:'Foto {n}',
-      printErrExpired:'Dieser Link ist abgelaufen und kann nicht gedruckt werden.',
+      printErrChanged:'Ein ausgewähltes Foto ist nicht mehr in dieser Galerie. Lade die Seite neu und wähle noch einmal aus.', printErrExpired:'Dieser Link ist abgelaufen und kann nicht gedruckt werden.',
       printErrBusy:'Zu viele Druckanfragen für diese Freigabe. Versuch es in einer Stunde erneut.',
       printErrNone:'Keines dieser Fotos ist noch in der Freigabe.',
       printErrFailed:'Walgreens ist nicht erreichbar. Bitte erneut versuchen.',
@@ -755,7 +755,7 @@
       printSelectAll:'Seleccionar todo', printSelectNone:'No seleccionar ninguna', printCount:'{n} de {total} seleccionadas',
       printContinue:'Continuar en Walgreens ({n})', printContinueAnyway:'Continuar en Walgreens', printCancel:'Cancelar',
       printPreparing:'Preparando…', printLowRes:'Baja resolución para {size} — la copia puede salir borrosa', printTooSmall:'Demasiado pequeña para imprimir en {size}', fmtSize:'Tamaño', printPhotoN:'Foto {n}',
-      printErrExpired:'Este enlace ha caducado y no se puede imprimir.',
+      printErrChanged:'Una foto que elegiste ya no está en esta galería. Recarga la página y vuelve a elegir.', printErrExpired:'Este enlace ha caducado y no se puede imprimir.',
       printErrBusy:'Demasiadas solicitudes de impresión para este enlace. Inténtalo en una hora.',
       printErrNone:'Ninguna de estas fotos sigue en el enlace.',
       printErrFailed:'No se pudo conectar con Walgreens. Inténtalo de nuevo.',
@@ -871,7 +871,7 @@
       printTooSmall:'Pequena demais para imprimir em {size}',
       fmtSize:'Tamanho',
       printPhotoN:'Foto {n}',
-      printErrExpired:'Este link expirou, então não pode ser impresso.',
+      printErrChanged:'Uma foto que você escolheu não está mais nesta galeria. Recarregue a página e escolha de novo.', printErrExpired:'Este link expirou, então não pode ser impresso.',
       printErrBusy:'Pedidos de impressão demais para este compartilhamento. Tente de novo daqui a uma hora.',
       printErrNone:'Nenhuma destas fotos está mais no compartilhamento.',
       printErrFailed:'Não foi possível falar com a Walgreens. Tente de novo.',
@@ -1165,7 +1165,7 @@
                 '<button class="vdl audiodl" data-a="'+audioEntries.length+'"></button></div>';
         audioEntries.push({ url: url, name: name, label: given });
       } else {
-        photoEntries.push({ url: url, name: name, label: given, index: i });
+        photoEntries.push({ url: url, name: name, label: given, index: i, sum: it.fileChecksum || (it.value && it.value.fileChecksum) || '' });
         viewables.push({ url: url, type: 'photo', name: name, index: i });
         html += '<button type="button" class="tile" data-v="'+(viewables.length-1)+'" aria-haspopup="dialog">'+
                 '<img src="'+(thumbURL || url)+'" alt="'+esc(given || t('printPhotoN', { n: i+1 }))+'" loading="lazy" decoding="async">'+
@@ -2587,7 +2587,7 @@
     return out;
   }
 
-  function orderByMail(idx){
+  function orderByMail(idx, sums){
     var a = null;
     if(!PAY.on){
       a = addressOrNull();
@@ -2599,7 +2599,7 @@
     psBusy(true, STR.mailPlacing);
     fetch(PRINT_API + '/print/order' + printAs(), {
       method: 'POST', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ shareId: DEMO ? 'demo' : recordName, indexes: idx, address: a,
+      body: JSON.stringify({ shareId: DEMO ? 'demo' : recordName, indexes: idx, prints: sums, address: a,
                              format: a.format, finish: a.finish, size: a.size })
     }).then(function(r){ return r.json().then(function(d){ return { status: r.status, d: d }; }); })
       .then(function(res){
@@ -2620,6 +2620,7 @@
         }
         psError(res.status === 502 ? STR.mailErrPayment
               : res.status === 429 ? STR.mailErrLimit
+              : res.status === 409 ? STR.printErrChanged
               : res.status === 410 || res.status === 404 ? STR.printErrExpired
               : res.status === 400 && res.d.missing ? STR.mailErrAddress
               : STR.mailErrFailed);
@@ -2630,15 +2631,15 @@
   psGo.addEventListener('click', function(){
     if(P.busy || P.done) return;
     if(P.checkoutUrl){ location.assign(P.checkoutUrl); return; }
-    var boxes = psChecks(), idx = [];
-    boxes.forEach(function(c, k){ if(c.checked) idx.push(P.photos[k].index); });
+    var boxes = psChecks(), idx = [], sums = [];   // sums: which file each is, should the gallery change
+    boxes.forEach(function(c, k){ if(c.checked){ idx.push(P.photos[k].index); sums.push(P.photos[k].sum); } });
     if(!idx.length) return;
     psStatus.textContent = '';
-    if(P.mode === 'familink'){ orderByMail(idx); return; }
+    if(P.mode === 'familink'){ orderByMail(idx, sums); return; }
     psBusy(true);
     fetch(PRINT_API + '/print', {
       method: 'POST', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ shareId: DEMO ? 'demo' : recordName, indexes: idx })
+      body: JSON.stringify({ shareId: DEMO ? 'demo' : recordName, indexes: idx, prints: sums })
     }).then(function(r){ return r.json().then(function(d){ return { status: r.status, d: d }; }); })
       .then(function(res){
         var d = res.d;
