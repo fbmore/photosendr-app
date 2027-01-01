@@ -251,7 +251,7 @@
         });
       });
     }).then(function(){
-      job.state = 'done'; untold++;
+      job.state = 'done'; untold = job.record;
       job.li.replaceWith(tile({ type: job.type, by: by, name: job.type === 'pdf' ? job.file.name : '', thumb: job.thumbURL || '', url: '', waits: waits(job.type) }));
       job.file = job.body = job.thumb = null;
     }).catch(function(e){
@@ -262,11 +262,11 @@
   }
   // The owner's devices get one notification for the lot; it goes even when
   // the page is closed before everything was sent.
-  var untold = 0;
+  var untold = '';   // the last one sent since
   function tellOwner(){
     if(!untold || DEMO) return;
-    untold = 0;
-    fetch(API + ID + '/done', { method: 'POST', headers: headers(), keepalive: true }).catch(function(){});
+    var last = untold; untold = '';
+    fetch(API + ID + '/done?record=' + encodeURIComponent(last), { method: 'POST', headers: headers(), keepalive: true }).catch(function(){});
   }
   addEventListener('pagehide', tellOwner);
   function failed(job, text, canRetry){
