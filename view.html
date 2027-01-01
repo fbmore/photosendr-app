@@ -1484,7 +1484,7 @@
   function loadPdfDoc(url){
     if(pdfDocs[url]) return pdfDocs[url];
     pdfDocs[url] = Promise.all([loadPdfLib(), fetchAsset(url)]).then(function(r){
-      return r[0].getDocument({ data: r[1] }).promise;
+      return r[0].getDocument({ data: r[1], isEvalSupported: false }).promise;
     });
     pdfDocs[url].catch(function(){ delete pdfDocs[url]; });
     return pdfDocs[url];
