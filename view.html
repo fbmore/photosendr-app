@@ -1022,7 +1022,6 @@
   var deepIndex = parseInt(hashParts[1], 10);
   var DEMO = /[?&]demo(=|&|$)/.test(location.search);
   var TRACK = { id: null, t: '', sent: [] };   // see track()
-  var autoPrint = false;   // the app's ?print=1 opening the print sheet itself
   // ?demo&pitch — the marketing capture: gradient mock photos, icon-only
   // PDF and file cards, no sender note (5.0 cannot write one).
   var PITCH = DEMO && /[?&]pitch(=|&|$)/.test(location.search);
@@ -2392,8 +2391,8 @@
         // away, or say why it can't when printing isn't offered here.
         if(/[?&]print=1(&|$)/.test(location.search)){
           var mailBtn = dlrow.querySelector('[data-print-mode="familink"]');
-          // The sender's own app opened this, so it isn't a viewer's click.
-          if(mailBtn){ autoPrint = true; mailBtn.click(); autoPrint = false; }
+          // Counted like any other opening: the same visit counts as a view.
+          if(mailBtn) mailBtn.click();
           else {
             var note = document.createElement('p');
             note.className = 'printnote'; note.setAttribute('role', 'status');
@@ -2409,7 +2408,7 @@
           b.setAttribute('aria-haspopup', 'dialog');
           b.setAttribute('data-print-mode', mode);
           b.addEventListener('click', function(){
-            if(!autoPrint) track('print');
+            track('print');
             openPrint(photos, b, mode, country);
           });
           dlrow.appendChild(b);
